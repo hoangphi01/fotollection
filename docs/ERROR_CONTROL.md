@@ -117,6 +117,7 @@ The codes below are assigned; the app shows them from **v0.9.1**:
 | `ERR-FS-0012` | v0.9.1 | `project.write_failed` | `crates/core/src/bundle.rs:98` | The project could not be saved | The project could not be written (atomic save failed). | Save to another folder; the previous save and its .bak are untouched. |
 | `ERR-FS-0013` | v0.14.0 | `settings_bundle.write_failed` | `src-tauri/src/data.rs` (`export_settings`) | The settings file could not be written | The chosen folder cannot be written to, or the disk is full. | Choose another folder. |
 | `ERR-FS-0014` | v0.14.0 | `data.folder_missing` | `src-tauri/src/data.rs` (`open_data_folder`) | The folder could not be opened | The store's folder could not be made or shown. | Check the disk; report it with the diagnostics. |
+| `ERR-FS-0015` | v0.14.5 | `photo.file_gone` | `src-tauri/src/reveal.rs` (`reveal_photo`) | The photo's file is no longer there | *Show in Finder* / *Show in Explorer* on a photo whose file was moved, renamed or deleted, or on a drive no longer plugged in. | Refresh the folder; plug the drive in again. |
 
 ### PRJ: Project files (.fotollection)
 

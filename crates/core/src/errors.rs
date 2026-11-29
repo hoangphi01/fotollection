@@ -26,6 +26,7 @@ pub const CODES: &[(&str, &str)] = &[
     ("settings_bundle.too_large", "ERR-CFG-0017"),
     ("settings_bundle.write_failed", "ERR-FS-0013"),
     ("data.folder_missing", "ERR-FS-0014"),
+    ("photo.file_gone", "ERR-FS-0015"),
     ("ui.render_failed", "ERR-UI-0001"),
     ("ui.unhandled", "ERR-UI-0002"),
     ("camera.bad_answer", "ERR-DRV-0001"),

@@ -14,7 +14,7 @@ function browserKey(e: KeyboardEvent): boolean {
   const mod = e.metaKey || e.ctrlKey
   const key = e.key.toLowerCase()
   if (['f3', 'f5', 'f7', 'f12'].includes(key)) return true
-  // ⌘R reloads; ⇧⌘R is the app's *Reset settings* (FR-097) and passes.
+  // ⌘R would reload: refused here, and the app takes it for *Show in Finder* (FR-148); ⇧⌘R is the app's *Reset settings* (FR-097) and passes.
   if (mod && key === 'r' && !e.shiftKey && !e.altKey) return true
   if (mod && ['p', 'u', 'f', 'g'].includes(key) && !e.shiftKey && !e.altKey) return true
   // The developer tools' keys (off in releases anyway); Ctrl+Shift+C is the app's *Copy

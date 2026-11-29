@@ -102,6 +102,7 @@ Only the recording needs `tauri dev` quit (the app runs once at a time, and the 
 | UI-STATE-012 | A trip renamed, split and merged | In RollSense, a trip's ⋯ and a right click open Rename, Split…, Merge with the next trip; Rename edits the row, Enter keeps it; Split… opens the trip's page, a day chosen splits it in two; Merge on the page joins them back; the project saved and opened again keeps every change | M | release | Owner, 2026-11-18 (FR-012 S7c) |
 | UI-STATE-013 | After an update, only the new settings | A user who saw the welcome with no home time meets one page, the home time's, *New settings* with *Done*; with a home time, no welcome; a fresh install, the whole welcome (FR-146, owner 2026-11-20) | A `measureSidePanels` | every UI change | FR-146 |
 | UI-STATE-014 | RollSense's queue on the progress bar | With two or more folders asked for, the bar names the folder read and keeps its height when the *n waiting* button appears; its list shows the running row with a stop, the waiting rows with a remove, *Stop all* at the foot, both themes, Vietnamese and Hungarian lengths (owner, 2026-11-20) | M | release | FR-141 |
+| UI-STATE-015 | A photo's right-click menu | In the gallery, the preview and the filmstrip, a right click opens the photo menu where the pointer is: its groups split by hairlines, each row's key at its end, *Rating ▸* and *Flag ▸* opening beside it, the red *Reset settings* last; on a ticked photo the rows count every ticked photo (*Export 12 photos…*) and act on them, on another photo only on it, the ticks kept and the photo framed while the menu is open; *Show in Finder* selects the file, a moved file says `ERR-FS-0015`; both themes, Vietnamese and Hungarian lengths, at a window's edge | M | release | FR-148 (owner, 2026-11-29) |
 
 ### Stability
 
@@ -128,6 +129,7 @@ Only the recording needs `tauri dev` quit (the app runs once at a time, and the 
 | UI-A11Y-003 | Keys work where they should | Every main action has its key; single-letter keys stay quiet in a text field | P `isTyping` in each handler + M | release | WCAG 2.1.1, 2.1.4 |
 | UI-A11Y-004 | Dialogs behave | Esc closes (except the welcome), focus moves in and back | M | release | WAI-ARIA dialog pattern |
 | UI-A11Y-005 | Screen reader | VoiceOver reads the three main flows | M | per release | WCAG 4.1.2 |
+| UI-A11Y-006 | Menus by keyboard | Shift+F10 or the menu key opens the menu of the photo selected or the row in focus; → or Enter opens a submenu with its first row in focus, ← and Esc close it and give the focus back to its row; Esc closes the menu | M | release | WAI-ARIA menu pattern, FR-148 |
 
 ### Heuristics
 

@@ -248,7 +248,7 @@ const walkCode = (dir, out = []) => {
 const SELECT = /\bselect-(text|all)\b|user-select\s*:/
 const CONTEXT = /addEventListener\(\s*['"]contextmenu/
 const MENU_OK = new Set(['components/forms/row-menu.tsx', 'components/layout/filmstrip.tsx'])
-const ANCHOR_OK = new Set(['components/forms/row-menu.tsx', 'components/ui/popover.tsx'])
+const ANCHOR_OK = new Set(['components/forms/row-menu.tsx', 'components/forms/menu-content.tsx', 'components/ui/popover.tsx'])
 // One motion system (FR-100, docs/TRANS_ANIMATION.md): every pace and curve is a token of
 // index.css, taken through its utilities (`motion-control`, `motion-move`, `motion-fade`,
 // `motion-fold`, `motion-in`/`-out`) or as `duration-(--motion-*)`, `delay-(--delay-*)`. Refused:

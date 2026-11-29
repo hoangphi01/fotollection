@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { CalendarDays, CircleAlert, Clock, Crop, Download, Info, MapPin, Pipette, Printer, SlidersHorizontal, Star } from 'lucide-react'
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,9 @@ import type { ExportApi } from '@/features/export/use-export'
 import { MOD } from '@/lib/platform'
 import { SectionCard } from '@/components/layout/section-card'
 import { PanelNote } from '@/components/layout/panel-note'
+import { ErrorNotice, NoticeStack } from '@/components/layout/notice-stack'
+import { MenuTarget } from '@/components/forms/row-menu'
+import { PhotoMenu, type PhotoMenuTarget } from '@/features/library/photo-menu'
 import { InspectorSection } from '@/components/layout/inspector-section'
 import { KeyHints } from '@/components/layout/key-hints'
 import { StageNav } from '@/components/layout/stage-nav'
@@ -346,6 +349,10 @@ export function PreviewDialog({
   }
 
   const view = filter.queue ?? 'gallery'
+  // A photo's right-click menu (FR-148), on the stage or a filmstrip tile, and what it failed.
+  const [menuAt, setMenuAt] = useState<PhotoMenuTarget | null>(null)
+  const [menuError, setMenuError] = useState<string | null>(null)
+  const tickedSet = useMemo(() => new Set(ticked), [ticked])
   const send = (queue: Queue | null) => {
     if (photo) sendTo(photo.id, queue, view, () => go(1))
   }
@@ -384,6 +391,7 @@ export function PreviewDialog({
       below={
         cropping ? undefined : (
           <>
+          <NoticeStack>{menuError && <ErrorNotice key="menu" message={menuError} onDismiss={() => setMenuError(null)} />}</NoticeStack>
           {photo && <LookStrip photoId={photo.id} picker={looks} numbered={false} folding />}
           <PhotoFilmstrip
             photos={photos}
@@ -392,6 +400,17 @@ export function PreviewDialog({
             generation={generation}
             onPick={pick}
             collapsed={!ui.filmstrip}
+            onMenu={(p, at) => setMenuAt({ photo: p, at })}
+          />
+          <PhotoMenu
+            target={menuAt}
+            onClose={() => setMenuAt(null)}
+            ticked={tickedSet}
+            photos={photos}
+            view={view}
+            filter={filter}
+            collage={false}
+            onError={setMenuError}
           />
           </>
         )
@@ -527,7 +546,7 @@ export function PreviewDialog({
               }}
             />
           ) : (
-            <>
+            <MenuTarget onMenu={(at) => photo && setMenuAt({ photo, at })}>
               {compare !== 'off' && photo && shownSrc ? (
                 <CompareStage
                   mode={compare}
@@ -587,7 +606,7 @@ export function PreviewDialog({
               {/* Browse buttons for the mouse; they show while the pointer is over the stage. */}
               <StageNav to="previous" label={t('viewer.previous')} disabled={index === 0} onClick={() => go(-1)} />
               <StageNav to="next" label={t('viewer.next')} disabled={index === null || index >= photos.length - 1} onClick={() => go(1)} />
-            </>
+            </MenuTarget>
           )}
         </>
       }

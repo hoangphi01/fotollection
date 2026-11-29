@@ -37,10 +37,12 @@ pub enum Action {
     ResetSettings,
     /// The manual inside the app (FR-110), from the Help menu.
     Manual,
+    /// The photo shown, or the one in focus, in Finder (FR-148), ⌘R as in Lightroom.
+    ShowInFinder,
 }
 
 impl Action {
-    const ALL: [(Self, &'static str); 13] = [
+    const ALL: [(Self, &'static str); 14] = [
         (Self::New, "new"),
         (Self::Open, "open"),
         (Self::Save, "save"),
@@ -54,6 +56,7 @@ impl Action {
         (Self::PasteSettingsTicked, "paste_settings_ticked"),
         (Self::ResetSettings, "reset_settings"),
         (Self::Manual, "manual"),
+        (Self::ShowInFinder, "show_in_finder"),
     ];
 }
 
@@ -70,6 +73,8 @@ pub fn build<R: Runtime>(app: &AppHandle<R>, language: Language) -> tauri::Resul
         .separator()
         .item(&item("save", t.save, "CmdOrCtrl+S")?)
         .item(&item("save_as", t.save_as, "CmdOrCtrl+Shift+S")?)
+        .separator()
+        .item(&item("show_in_finder", t.show_in_finder, "CmdOrCtrl+R")?)
         .build()?;
     // The same predefined items as Tauri's default menu, so text fields keep native
     // undo and copy/paste while the app's own undo stays on Cmd+Z in the library.

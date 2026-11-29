@@ -21,6 +21,7 @@ mod open_with;
 mod places;
 mod prefetch;
 mod protocol;
+mod reveal;
 mod settings_copy;
 mod sorting;
 mod state;
@@ -79,6 +80,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             commands::start_export,
             commands::export_name_example,
             commands::open_export_folder,
+            reveal::reveal_photo,
             commands::estimate_export,
             commands::prefetch_previews,
             commands::cancel_job,

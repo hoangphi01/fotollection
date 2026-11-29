@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { Filmstrip } from '@/components/layout/filmstrip'
+import type { Point } from '@/components/forms/row-menu'
 import { CullBadges } from '@/features/culling/cull-badges'
 import { BasketBadge } from '@/features/library/basket-badge'
 import { RawBadge } from '@/features/library/raw-badge'
@@ -17,6 +18,8 @@ type PhotoFilmstripProps = {
   onPick: (index: number) => void
   /** Only the header line: the strip hidden (FR-090). */
   collapsed?: boolean
+  /** A right click on a tile (FR-148): the photo's menu. */
+  onMenu?: (photo: PhotoSummary, at: Point) => void
 }
 
 /**
@@ -24,7 +27,7 @@ type PhotoFilmstripProps = {
  * thumbnails (no new decode), with the tiles' rating, basket and RAW marks. A click goes the
  * way ← → go, so the photo picked develops first and the one left stops (FR-091).
  */
-export function PhotoFilmstrip({ photos, index, thumbVersions, generation, onPick, collapsed = false }: PhotoFilmstripProps) {
+export function PhotoFilmstrip({ photos, index, thumbVersions, generation, onPick, collapsed = false, onMenu }: PhotoFilmstripProps) {
   const shown = index === null ? undefined : photos[index]
   return (
     <Filmstrip
@@ -41,6 +44,7 @@ export function PhotoFilmstrip({ photos, index, thumbVersions, generation, onPic
       items={photos}
       current={index}
       onPick={(_, i) => onPick(i)}
+      onMenu={onMenu}
       hint={(photo) => `${photo.fileName} · ${formatCapture(photo.capture)}`}
       cell={(photo) => (
         <>

@@ -219,6 +219,8 @@ export const commands = {
 	 *  *Open folder*). The path is the one Rust kept, never one from the webview.
 	 */
 	openExportFolder: () => typedError<null, IpcError>(__TAURI_INVOKE("open_export_folder")),
+	/**  Shows photo `id`'s file in Finder or Explorer, selected. */
+	revealPhoto: (id: PhotoId) => typedError<null, IpcError>(__TAURI_INVOKE("reveal_photo", { id })),
 	/**
 	 *  What the export will weigh, before it runs (FR-053): the originals' total and an estimate
 	 *  from a few photos encoded in memory with the current settings. Nothing is written.
@@ -1003,7 +1005,9 @@ export type Action = "new" | "open" | "save" | "saveAs" |
  */
 "copySettings" | "pasteSettings" | "pasteSettingsTicked" | "resetSettings" | 
 /**  The manual inside the app (FR-110), from the Help menu. */
-"manual";
+"manual" | 
+/**  The photo shown, or the one in focus, in Finder (FR-148), ⌘R as in Lightroom. */
+"showInFinder";
 
 /**  An address on a Japanese or Korean card. */
 export type Address = {

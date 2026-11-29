@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverTrigger } from '@/components/ui/popover'
 import { MenuContent } from './menu-content'
 
-type Point = { x: number; y: number }
+export type Point = { x: number; y: number }
 
 /** A point to open a menu from: where the right click was (fixed, so it follows no scroll). */
 function PointAnchor({ at }: { at: Point }) {
@@ -69,7 +69,7 @@ export function RowMenu({ label, menu, onOpenChange, children }: RowMenuProps) {
             </Button>
           </PopoverTrigger>
           {at && <PointAnchor at={at} />}
-          <MenuContent align={at ? 'start' : 'end'}>{menu(() => change(false))}</MenuContent>
+          <MenuContent align={at ? 'start' : 'end'} side={at ? 'right' : undefined}>{menu(() => change(false))}</MenuContent>
         </Popover>
       )}
     </div>
@@ -84,7 +84,35 @@ export function PointMenu({ at, onClose, children }: { at: Point | null; onClose
   return (
     <Popover open={at !== null} onOpenChange={(next) => !next && onClose()}>
       {at && <PointAnchor at={at} />}
-      <MenuContent align="start">{children}</MenuContent>
+      <MenuContent align="start" side="right">
+        {children}
+      </MenuContent>
     </Popover>
+  )
+}
+
+/**
+ * What a menu opens on (FR-117, FR-148): a photo of the gallery, the photo in the preview. A right
+ * click opens it where the pointer is, Shift+F10 or the menu key on the focused one at its
+ * middle; the caller holds one `PointMenu` for all of them. It adds no box of its own.
+ */
+export function MenuTarget({ onMenu, children }: { onMenu: (at: Point) => void; children: ReactNode }) {
+  return (
+    <div
+      className="contents"
+      onContextMenu={(e) => {
+        e.preventDefault()
+        onMenu({ x: e.clientX, y: e.clientY })
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+          e.preventDefault()
+          const r = (e.target as Element).getBoundingClientRect()
+          onMenu({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+        }
+      }}
+    >
+      {children}
+    </div>
   )
 }

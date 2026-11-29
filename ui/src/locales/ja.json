@@ -536,7 +536,8 @@
       "invalid_selection": "1から10,000枚の写真を選んでください。",
       "unknown": "不明な写真です。",
       "nothing_copied": "先に写真から設定をコピーしてください。",
-      "not_on_photo": "写真そのものをクリックしてください。"
+      "not_on_photo": "写真そのものをクリックしてください。",
+      "file_gone": "写真のファイルが見つかりません。"
     },
     "look": {
       "no_name": "ルックに名前を付けてください。",
@@ -1762,5 +1763,17 @@
     "search": "国または都市",
     "readIn": "タイムゾーンのない時計は {{zone}} として読み取ります。",
     "differs": "このコンピューターのタイムゾーンは {{zone}} です。"
+  },
+  "photoMenu": {
+    "open": "プレビューで開く",
+    "flag": "フラグ",
+    "pick": "採用",
+    "reject": "除外",
+    "unflag": "フラグなし",
+    "noRating": "レーティングなし",
+    "copy": "設定をコピー…",
+    "export_other": "{{count}}枚を書き出す…",
+    "finder": "Finderで表示",
+    "explorer": "エクスプローラーで表示"
   }
 }

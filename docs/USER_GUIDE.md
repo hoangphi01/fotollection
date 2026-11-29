@@ -54,6 +54,8 @@ Mark photos as you look through them, then show only the ones you want ([FR-022]
 
 What the filters show is also what *Export* writes (chapter 12). Stars and rejects from Lightroom and other apps come in by themselves (§10.1).
 
+**Right-click a photo** in the gallery, the preview or the filmstrip (or press **Shift+F10** or the menu key) for its actions, as in Lightroom ([FR-148](PRD.md#fr-148--the-desktop-conventions-a-user-expects)): **Open in preview**; **Rating ▸** and **Flag ▸**; **Print basket**, **Set aside**, **Rotate left / right**; **Copy settings…**, **Paste settings**, **Date and place…**; **Export…** and **Show in Finder** (**Show in Explorer** on Windows); **Mark to delete**, and the red **Reset settings** last. Each row shows its key. On a ticked photo the menu acts on every ticked photo (*Export 12 photos…*); on any other photo it acts on that one alone and your ticks stay.
+
 <!-- chapter: best-shot -->
 
 ## 3. Best shot
@@ -532,6 +534,8 @@ These cards change a photo's colour slider by slider (Faves, the Color mixer and
 | Gallery, preview | **0**–**5** | Stars |
 | Gallery, preview | **P** / **X** / **U** | Pick / reject / clear the flag |
 | Gallery, preview | **[** / **]** | Turn a quarter left / right |
+| Gallery, preview | right-click, **Shift+F10** | The photo's menu (chapter 2) |
+| Gallery, preview | **Cmd/Ctrl R** | Show the photo in Finder or Explorer |
 | Preview | **← →** | Previous / next photo |
 | Preview | **↑** | Put in the print basket, next photo |
 | Preview | **↓** | Set aside, next photo |

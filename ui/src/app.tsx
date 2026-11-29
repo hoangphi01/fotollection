@@ -56,6 +56,7 @@ import { useManualMenu } from '@/features/manual/manual-store'
 import { WelcomeDialog } from '@/features/welcome/welcome-dialog'
 import { pasteSettings, useSettingsCopy } from '@/features/develop/settings-copy'
 import { useSettingsKeys } from '@/features/develop/use-settings-keys'
+import { useRevealKey } from '@/features/library/use-reveal-key'
 import { useSettingsShortcut } from '@/features/settings-window/use-settings-window'
 import { CollagePanel } from '@/features/collage/collage-panel'
 import { CollageView } from '@/features/collage/collage-view'
@@ -72,6 +73,9 @@ import { SenseBar } from '@/features/rollsense/sense-bar'
 import { useRollSense } from '@/features/rollsense/use-rollsense'
 import { SortingQueueMenu } from '@/features/rollsense/sorting-queue-menu'
 import { sameScope, useSortingQueue } from '@/features/rollsense/use-sorting-queue'
+
+/** No ticks: outside select mode a right click acts on the photo clicked (FR-148). */
+const NO_TICKS: ReadonlySet<number> = new Set()
 
 export function App() {
   const { t } = useTranslation()
@@ -166,7 +170,7 @@ export function App() {
   // ticked photos for a paste to many.
   const ticked = useMemo(() => [...select.checked], [select.checked])
   useSettingsKeys(ticked, mode === 'collage')
-  const { copied } = useSettingsCopy()
+  const { copied, target: shownPhoto } = useSettingsCopy()
   /** The ticked photos whose date and place are being set (FR-032). */
   const [datePlaceIds, setDatePlaceIds] = useState<number[] | null>(null)
   // Ticks follow the user across folder tabs (FR-056), so photos from several folders can be
@@ -275,7 +279,10 @@ export function App() {
   const startupNotice = useStartupNotice()
   // The main view's error. A dismissed one stays hidden while it lasts; once it clears, the
   // same error from a new attempt (another Connect) shows again.
-  const mainError = error ?? bestShots.error ?? (capture.phase === 'connected' ? null : capture.error) ?? startupNotice
+  // A photo menu's failure (a file moved away from *Show in Finder*, FR-148).
+  const [menuError, setMenuError] = useState<string | null>(null)
+  useRevealKey(shownPhoto?.photo ?? (mode === 'professional' ? photos[current]?.id : undefined), setMenuError)
+  const mainError = error ?? menuError ?? bestShots.error ?? (capture.phase === 'connected' ? null : capture.error) ?? startupNotice
   const [dismissedError, setDismissedError] = useState<string | null>(null)
   if (mainError === null && dismissedError !== null) setDismissedError(null)
   const shownError = mainError !== dismissedError ? mainError : null
@@ -329,7 +336,10 @@ export function App() {
       </div>
       <main className="flex min-w-0 flex-1 flex-col">
         <NoticeStack>
-          {shownError && <ErrorNotice message={shownError} onDismiss={() => setDismissedError(shownError)} />}
+          {shownError && <ErrorNotice message={shownError} onDismiss={() => {
+                setDismissedError(shownError)
+                setMenuError(null)
+              }} />}
           {sessionTab !== null && (
             <CameraSessionBanner
               count={folders.find((f) => f.id === sessionTab)?.count ?? 0}
@@ -525,6 +535,14 @@ export function App() {
                 onToggleAll={select.tickAll}
                 onHover={setHovered}
                 sections={grid.sections}
+                menu={{
+                  ticked: selectMode ? select.checked : NO_TICKS,
+                  view: filter.queue ?? 'gallery',
+                  filter: viewFilter,
+                  collage: false,
+                  onDatePlace: setDatePlaceIds,
+                  onError: setMenuError,
+                }}
               />
             )}
           </>

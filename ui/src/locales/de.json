@@ -536,7 +536,8 @@
       "invalid_selection": "Wähle 1 bis 10.000 Fotos aus.",
       "unknown": "Unbekanntes Foto.",
       "nothing_copied": "Kopiere zuerst die Einstellungen eines Fotos.",
-      "not_on_photo": "Klicke auf das Foto selbst."
+      "not_on_photo": "Klicke auf das Foto selbst.",
+      "file_gone": "Die Datei des Fotos ist nicht mehr da."
     },
     "look": {
       "no_name": "Gib dem Look einen Namen.",
@@ -1770,5 +1771,18 @@
     "search": "Land oder Stadt",
     "readIn": "Uhren ohne Zeitzone gelten in {{zone}}.",
     "differs": "Dieser Computer ist auf {{zone}} eingestellt."
+  },
+  "photoMenu": {
+    "open": "In der Vorschau öffnen",
+    "flag": "Markierung",
+    "pick": "Auswählen",
+    "reject": "Verwerfen",
+    "unflag": "Keine Markierung",
+    "noRating": "Keine Bewertung",
+    "copy": "Einstellungen kopieren …",
+    "export_one": "{{count}} Foto exportieren …",
+    "export_other": "{{count}} Fotos exportieren …",
+    "finder": "Im Finder zeigen",
+    "explorer": "Im Explorer zeigen"
   }
 }

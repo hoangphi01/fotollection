@@ -5,3 +5,6 @@ export const isMac = navigator.userAgent.includes('Mac')
 
 /** The modifier key as the keyboard hints write it. */
 export const MOD = isMac ? '⌘' : 'Ctrl'
+
+/** Shift as the keyboard hints write it. */
+export const SHIFT = isMac ? '⇧' : 'Shift'

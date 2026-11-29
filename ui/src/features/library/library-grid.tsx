@@ -6,6 +6,8 @@ import type { PhotoSummary } from '@/ipc/bindings'
 import { handleCullKey } from '@/features/culling/cull-keys'
 import type { GridSection } from '@/features/rollsense/use-gallery-sections'
 import { GridSectionHeader } from '@/components/layout/grid-section-header'
+import { MenuTarget } from '@/components/forms/row-menu'
+import { PhotoMenu, type PhotoMenuProps, type PhotoMenuTarget } from './photo-menu'
 import { ThumbTile } from './thumb-tile'
 
 /** Ids of the photos ticked in select mode (FR-050). */
@@ -36,6 +38,8 @@ type LibraryGridProps = {
   onHover: (index: number | null) => void
   /** Runs of photos under a header each (RollSense's time picks, FR-141 C2); none, one grid. */
   sections?: GridSection[]
+  /** What a photo's right-click menu needs beyond the photo (FR-148). */
+  menu: Omit<PhotoMenuProps, 'target' | 'onClose' | 'photos' | 'onOpen'>
 }
 
 /** Virtualized thumbnail grid (FR-003, NFR-001): only visible rows are in the DOM. */
@@ -52,8 +56,10 @@ export function LibraryGrid({
   onToggleAll,
   onHover,
   sections = [],
+  menu,
 }: LibraryGridProps) {
   const { t } = useTranslation()
+  const [menuAt, setMenuAt] = useState<PhotoMenuTarget | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
 
@@ -134,6 +140,12 @@ export function LibraryGrid({
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
       onOpen(selected)
+    } else if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+      // The menu key opens the selected photo's menu at its middle (FR-148), as a right click.
+      event.preventDefault()
+      const photo = photos[selected]
+      const r = photo && scrollRef.current?.querySelector(`[data-photo="${photo.id}"]`)?.getBoundingClientRect()
+      if (photo && r) setMenuAt({ photo, at: { x: r.left + r.width / 2, y: r.top + r.height / 2 } })
     } else if (handleCullKey(event, photos[selected]?.id)) {
       event.preventDefault()
     }
@@ -167,8 +179,8 @@ export function LibraryGrid({
               {photos.slice(row.start, row.end).map((photo, i) => {
                 const index = row.start + i
                 return (
+                  <MenuTarget key={photo.id} onMenu={(at) => setMenuAt({ photo, at })}>
                   <ThumbTile
-                    key={photo.id}
                     photo={photo}
                     version={thumbVersions[photo.id] ?? 0}
                     generation={generation}
@@ -182,13 +194,25 @@ export function LibraryGrid({
                     }}
                     onOpen={() => onOpen(index)}
                     onHover={(over) => onHover(over ? index : null)}
+                    menuOpen={menuAt?.photo.id === photo.id}
                   />
+                  </MenuTarget>
                 )
               })}
             </div>
           )
         })}
       </div>
+      <PhotoMenu
+        {...menu}
+        target={menuAt}
+        onClose={() => setMenuAt(null)}
+        photos={photos}
+        onOpen={() => {
+          const index = menuAt ? photos.findIndex((p) => p.id === menuAt.photo.id) : -1
+          if (index >= 0) onOpen(index)
+        }}
+      />
     </div>
   )
 }

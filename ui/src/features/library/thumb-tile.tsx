@@ -21,6 +21,8 @@ type ThumbTileProps = {
   /** Select mode (FR-050): a tick circle on every photo; `checked` when ticked. */
   selectMode?: boolean
   checked?: boolean
+  /** Its right-click menu is open (FR-148): framed as the selected one, so the target shows. */
+  menuOpen?: boolean
   onSelect: (event: MouseEvent) => void
   onOpen: () => void
   /** The pointer is over this photo (for Quick-preview, FR-059). */
@@ -36,6 +38,7 @@ export const ThumbTile = memo(function ThumbTile({
   selected,
   selectMode = false,
   checked = false,
+  menuOpen = false,
   onSelect,
   onOpen,
   onHover,
@@ -47,6 +50,7 @@ export const ThumbTile = memo(function ThumbTile({
   return (
     <button
       type="button"
+      data-photo={photo.id}
       data-hint={`${photo.fileName} · ${formatCapture(photo.capture)}`}
       onClick={onSelect}
       onDoubleClick={selectMode ? undefined : onOpen}
@@ -57,7 +61,7 @@ export const ThumbTile = memo(function ThumbTile({
         'group relative shrink-0 overflow-hidden rounded-md bg-muted outline-none',
         // The selected photo is framed in the theme colour (teal in light, wood in dark);
         // in select mode, the ticked ones are.
-        (selectMode ? checked : selected) && 'ring-[3px] ring-primary ring-offset-2 ring-offset-background',
+        ((selectMode ? checked : selected) || menuOpen) && 'ring-[3px] ring-primary ring-offset-2 ring-offset-background',
       )}
       style={{ width: size, height: size }}
     >

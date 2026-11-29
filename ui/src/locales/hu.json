@@ -536,7 +536,8 @@
       "invalid_selection": "Jelölj ki 1–10 000 fotót.",
       "unknown": "Ismeretlen fotó.",
       "nothing_copied": "Előbb másold egy fotó beállításait.",
-      "not_on_photo": "Magára a fotóra kattints."
+      "not_on_photo": "Magára a fotóra kattints.",
+      "file_gone": "A fotó fájlja már nincs a helyén."
     },
     "look": {
       "no_name": "Adj nevet a looknak.",
@@ -1770,5 +1771,18 @@
     "search": "Ország vagy város",
     "readIn": "Az időzóna nélküli órák időzónája: {{zone}}.",
     "differs": "A számítógép időzónája: {{zone}}."
+  },
+  "photoMenu": {
+    "open": "Megnyitás előnézetben",
+    "flag": "Jelölő",
+    "pick": "Kiválasztás",
+    "reject": "Elvetés",
+    "unflag": "Nincs jelölő",
+    "noRating": "Nincs értékelés",
+    "copy": "Beállítások másolása…",
+    "export_one": "{{count}} fotó exportálása…",
+    "export_other": "{{count}} fotó exportálása…",
+    "finder": "Megjelenítés a Finderben",
+    "explorer": "Megjelenítés az Intézőben"
   }
 }
