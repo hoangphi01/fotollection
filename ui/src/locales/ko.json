@@ -592,6 +592,9 @@
       "too_large": "설정 파일이 너무 큽니다.",
       "write_failed": "설정 파일을 쓰지 못했습니다."
     },
+    "folder": {
+      "gone": "폴더가 더 이상 없습니다."
+    },
     "data": {
       "folder_missing": "폴더를 열지 못했습니다."
     }
@@ -1775,5 +1778,9 @@
     "export_other": "사진 {{count}}장 내보내기…",
     "finder": "Finder에서 보기",
     "explorer": "탐색기에서 보기"
+  },
+  "folderMenu": {
+    "rollsense": "RollSense로 정리",
+    "export": "이 폴더 내보내기…"
   }
 }

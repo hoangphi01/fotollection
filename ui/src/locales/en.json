@@ -592,6 +592,9 @@
       "too_large": "The settings file is too large.",
       "write_failed": "The settings file could not be written."
     },
+    "folder": {
+      "gone": "The folder is no longer there."
+    },
     "data": {
       "folder_missing": "The folder could not be opened."
     }
@@ -1784,5 +1787,9 @@
     "export_other": "Export {{count}} photos…",
     "finder": "Show in Finder",
     "explorer": "Show in Explorer"
+  },
+  "folderMenu": {
+    "rollsense": "Sort with RollSense",
+    "export": "Export this folder…"
   }
 }

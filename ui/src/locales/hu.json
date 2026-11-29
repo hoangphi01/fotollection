@@ -592,6 +592,9 @@
       "too_large": "A beállításfájl túl nagy.",
       "write_failed": "A beállításfájlt nem sikerült kiírni."
     },
+    "folder": {
+      "gone": "A mappa már nincs a helyén."
+    },
     "data": {
       "folder_missing": "A mappát nem sikerült megnyitni."
     }
@@ -1784,5 +1787,9 @@
     "export_other": "{{count}} fotó exportálása…",
     "finder": "Megjelenítés a Finderben",
     "explorer": "Megjelenítés az Intézőben"
+  },
+  "folderMenu": {
+    "rollsense": "Rendezés RollSense-szel",
+    "export": "A mappa exportálása…"
   }
 }

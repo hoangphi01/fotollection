@@ -572,6 +572,9 @@
       "too_large": "Tệp cài đặt quá lớn.",
       "write_failed": "Không ghi được tệp cài đặt."
     },
+    "folder": {
+      "gone": "Thư mục không còn ở đó."
+    },
     "data": {
       "folder_missing": "Không mở được thư mục."
     }
@@ -1713,5 +1716,9 @@
     "export_other": "Xuất {{count}} ảnh…",
     "finder": "Hiện trong Finder",
     "explorer": "Hiện trong Explorer"
+  },
+  "folderMenu": {
+    "rollsense": "Lọc bằng RollSense",
+    "export": "Xuất thư mục này…"
   }
 }

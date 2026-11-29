@@ -222,6 +222,11 @@ export const commands = {
 	/**  Shows photo `id`'s file in Finder or Explorer, selected. */
 	revealPhoto: (id: PhotoId) => typedError<null, IpcError>(__TAURI_INVOKE("reveal_photo", { id })),
 	/**
+	 *  Shows folder `folder` of the library in Finder or Explorer, selected in its parent, as
+	 *  VS Code's *Reveal in Finder* (FR-148).
+	 */
+	revealFolder: (folder: number) => typedError<null, IpcError>(__TAURI_INVOKE("reveal_folder", { folder })),
+	/**
 	 *  What the export will weigh, before it runs (FR-053): the originals' total and an estimate
 	 *  from a few photos encoded in memory with the current settings. Nothing is written.
 	 */

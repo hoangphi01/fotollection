@@ -13,11 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Highlights
 
 - Security: the macOS app is signed and notarized by Apple, so it opens without the Privacy & Security step.
-- New: a right-click menu on photos, in the gallery, the preview and the filmstrip, as Lightroom's.
+- New: right-click menus on photos and folders, as in Lightroom and VS Code.
 
 ### Added
 
 - A right-click menu on a photo in the gallery, the preview and the filmstrip (or **Shift+F10** and the menu key): open it, its rating and flag in submenus, the print basket, set aside and turns, copy, paste and reset settings, date and place, export and **Show in Finder** / **Show in Explorer** (also **Cmd/Ctrl+R** and in the File menu), mark to delete. Each row shows its key; on a ticked photo it acts on every ticked photo, on any other on that photo alone.
+- A right-click menu on a folder of the library: **Show in Finder** / **Show in Explorer** (also **⌥⌘R** / **Ctrl+Alt+R**), refresh, sort it with RollSense, export it, and remove it from the library (the files stay).
 
 ### Changed
 

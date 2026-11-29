@@ -592,6 +592,9 @@
       "too_large": "Die Einstellungsdatei ist zu groß.",
       "write_failed": "Die Einstellungsdatei konnte nicht geschrieben werden."
     },
+    "folder": {
+      "gone": "Der Ordner ist nicht mehr da."
+    },
     "data": {
       "folder_missing": "Der Ordner konnte nicht geöffnet werden."
     }
@@ -1784,5 +1787,9 @@
     "export_other": "{{count}} Fotos exportieren …",
     "finder": "Im Finder zeigen",
     "explorer": "Im Explorer zeigen"
+  },
+  "folderMenu": {
+    "rollsense": "Mit RollSense sortieren",
+    "export": "Diesen Ordner exportieren …"
   }
 }

@@ -8,3 +8,6 @@ export const MOD = isMac ? '⌘' : 'Ctrl'
 
 /** Shift as the keyboard hints write it. */
 export const SHIFT = isMac ? '⇧' : 'Shift'
+
+/** Alt / Option as the keyboard hints write it. */
+export const ALT = isMac ? '⌥' : 'Alt'

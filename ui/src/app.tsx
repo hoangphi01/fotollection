@@ -12,6 +12,7 @@ import { GroupsView } from '@/features/best-shot/groups-view'
 import { useBestShots } from '@/features/best-shot/use-best-shots'
 import { CullFilterBar } from '@/features/culling/cull-filter-bar'
 import { ALL_PHOTOS } from '@/features/culling/filter'
+import { showExportDialog } from '@/features/export/use-export-dialog'
 import { commands, events, type CullFilter, type OpenPhoto, type SortPick } from '@/ipc/bindings'
 import { LibraryEmptyState } from '@/features/library/library-empty-state'
 import { useGallerySections } from '@/features/rollsense/use-gallery-sections'
@@ -281,7 +282,11 @@ export function App() {
   // same error from a new attempt (another Connect) shows again.
   // A photo menu's failure (a file moved away from *Show in Finder*, FR-148).
   const [menuError, setMenuError] = useState<string | null>(null)
-  useRevealKey(shownPhoto?.photo ?? (mode === 'professional' ? photos[current]?.id : undefined), setMenuError)
+  useRevealKey(
+    shownPhoto?.photo ?? (mode === 'professional' ? photos[current]?.id : undefined),
+    filter.folders?.length === 1 ? filter.folders[0] : undefined,
+    setMenuError,
+  )
   const mainError = error ?? menuError ?? bestShots.error ?? (capture.phase === 'connected' ? null : capture.error) ?? startupNotice
   const [dismissedError, setDismissedError] = useState<string | null>(null)
   if (mainError === null && dismissedError !== null) setDismissedError(null)
@@ -331,6 +336,17 @@ export function App() {
         project={project}
         onShowRelink={() => setRelinkHiddenFor(null)}
         cameraAction={<ConnectCameraButton capture={capture} />}
+        folderMenu={{
+          onRollSense:
+            mode === 'professional'
+              ? (id) => {
+                  setFilter({ ...filter, folders: [id], queue: 'gallery' })
+                  setView('rollsense')
+                }
+              : undefined,
+          onExport: (f) => showExportDialog({ filter: { ...ALL_PHOTOS, folders: [f.id] }, count: f.count, only: null, ticked: [], collage: false, folderCount: 1 }),
+          onError: setMenuError,
+        }}
       />
       </PartBoundary>
       </div>

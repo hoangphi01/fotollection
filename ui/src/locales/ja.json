@@ -592,6 +592,9 @@
       "too_large": "設定ファイルが大きすぎます。",
       "write_failed": "設定ファイルを書き込めませんでした。"
     },
+    "folder": {
+      "gone": "フォルダが見つかりません。"
+    },
     "data": {
       "folder_missing": "フォルダーを開けませんでした。"
     }
@@ -1775,5 +1778,9 @@
     "export_other": "{{count}}枚を書き出す…",
     "finder": "Finderで表示",
     "explorer": "エクスプローラーで表示"
+  },
+  "folderMenu": {
+    "rollsense": "RollSenseで整理",
+    "export": "このフォルダを書き出す…"
   }
 }

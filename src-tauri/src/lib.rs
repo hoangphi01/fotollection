@@ -81,6 +81,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             commands::export_name_example,
             commands::open_export_folder,
             reveal::reveal_photo,
+            reveal::reveal_folder,
             commands::estimate_export,
             commands::prefetch_previews,
             commands::cancel_job,

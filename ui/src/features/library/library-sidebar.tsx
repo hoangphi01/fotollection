@@ -39,6 +39,9 @@ import { FieldLabel } from '@/components/forms/field'
 import { PanelNote } from '@/components/layout/panel-note'
 import { CHOSEN_ROW, ROW_HOVER, ROW_ICON, ROW_LAYOUT } from '@/components/forms/list-row'
 
+import { MenuTarget } from '@/components/forms/row-menu'
+import { FolderMenu, type FolderMenuExtras, type FolderMenuTarget } from './folder-menu'
+
 type LibrarySidebarProps = {
   /** Every source folder with its own count (FR-056). */
   folders: FolderSummary[]
@@ -61,6 +64,8 @@ type LibrarySidebarProps = {
   cameraAction?: ReactNode
   /** RollSense's queue (FR-141): a folder being read shows a spinner, a waiting one a clock. */
   sorting?: SortingQueue | null
+  /** What a folder's right-click menu does beyond refresh and remove (FR-148). */
+  folderMenu: FolderMenuExtras
 }
 
 export function LibrarySidebar({
@@ -78,8 +83,10 @@ export function LibrarySidebar({
   onShowRelink,
   cameraAction,
   sorting,
+  folderMenu,
 }: LibrarySidebarProps) {
   const { t } = useTranslation()
+  const [menuAt, setMenuAt] = useState<FolderMenuTarget | null>(null)
   const total = folders.reduce((sum, f) => sum + f.count, 0)
   // Select mode: a tick box per folder, for showing or exporting several at once.
   const [selecting, setSelecting] = useState(false)
@@ -305,6 +312,7 @@ export function LibrarySidebar({
                     lifted && 'bg-sidebar lifted transition-none',
                   )}
                 >
+                  <MenuTarget onMenu={(at) => setMenuAt({ folder, at })}>
                   <button
                     type="button"
                     className={cn(rowClass(active), folderDrag.dragging === null ? 'cursor-grab' : 'cursor-grabbing')}
@@ -331,6 +339,7 @@ export function LibrarySidebar({
                       )}
                     </span>
                   </button>
+                  </MenuTarget>
                   {/* Like closing a browser tab: shown on hover, the files stay on disk. */}
                   {folderDrag.dragging === null && (
                     <RemoveButton
@@ -366,6 +375,7 @@ export function LibrarySidebar({
         <p className="text-xs text-muted-foreground">{t('library.dropTip')}</p>
         <ThemeSwitch />
       </div>
+      <FolderMenu {...folderMenu} target={menuAt} onClose={() => setMenuAt(null)} onRefresh={onRefresh} onRemove={onRemoveFolder} />
     </aside>
   )
 }

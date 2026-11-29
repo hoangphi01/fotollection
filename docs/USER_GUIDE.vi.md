@@ -54,6 +54,8 @@ Những gì bộ lọc hiện cũng là những gì *Xuất ảnh* ghi ra (chư�
 
 **Chuột phải vào một ảnh** trong gallery, bản xem trước hoặc dải ảnh (hoặc bấm **Shift+F10** hay phím menu) để mở các thao tác của ảnh, như Lightroom ([FR-148](PRD.md#fr-148--the-desktop-conventions-a-user-expects)): **Mở trong xem trước**; **Đánh giá ▸** và **Cờ ▸**; **Giỏ in**, **Để riêng**, **Xoay trái / phải**; **Sao chép thiết lập…**, **Dán thiết lập**, **Ngày và địa điểm…**; **Xuất…** và **Hiện trong Finder** (**Hiện trong Explorer** trên Windows); **Đánh dấu xoá**, và nút đỏ **Đặt lại thiết lập** ở cuối. Mỗi dòng ghi phím tắt của nó. Chuột phải vào một ảnh đã tick thì menu tác động lên mọi ảnh đã tick (*Xuất 12 ảnh…*); vào ảnh khác thì chỉ tác động ảnh đó, các dấu tick vẫn giữ nguyên.
 
+**Chuột phải vào một thư mục** trong danh sách thư viện để có **Hiện trong Finder** (**Hiện trong Explorer**), **Làm mới thư mục**, **Lọc bằng RollSense** (chế độ Chuyên nghiệp), **Xuất thư mục này…** (mọi ảnh của thư mục, bất kể bộ lọc) và nút đỏ **Gỡ … khỏi thư viện**, tệp vẫn giữ nguyên trên đĩa.
+
 <!-- chapter: best-shot -->
 
 ## 3. Ảnh đẹp nhất
@@ -534,6 +536,8 @@ Các thẻ này chỉnh màu ảnh theo từng thanh trượt (Cơ bản, Trộn
 | Gallery, xem trước | **[** / **]** | Xoay một phần tư sang trái / phải |
 | Gallery, xem trước | chuột phải, **Shift+F10** | Menu của ảnh (chương 2) |
 | Gallery, xem trước | **Cmd/Ctrl R** | Hiện ảnh trong Finder hoặc Explorer |
+| Thư viện | chuột phải, **Shift+F10** | Menu của thư mục (chương 2) |
+| Thư viện | **⌥⌘R**, **Ctrl+Alt+R** | Hiện thư mục đang mở trong Finder hoặc Explorer |
 | Xem trước | **← →** | Tấm trước / tấm sau |
 | Xem trước | **↑** | Cho vào giỏ in, sang tấm sau |
 | Xem trước | **↓** | Để riêng, sang tấm sau |

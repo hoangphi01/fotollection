@@ -56,6 +56,8 @@ What the filters show is also what *Export* writes (chapter 12). Stars and rejec
 
 **Right-click a photo** in the gallery, the preview or the filmstrip (or press **Shift+F10** or the menu key) for its actions, as in Lightroom ([FR-148](PRD.md#fr-148--the-desktop-conventions-a-user-expects)): **Open in preview**; **Rating ▸** and **Flag ▸**; **Print basket**, **Set aside**, **Rotate left / right**; **Copy settings…**, **Paste settings**, **Date and place…**; **Export…** and **Show in Finder** (**Show in Explorer** on Windows); **Mark to delete**, and the red **Reset settings** last. Each row shows its key. On a ticked photo the menu acts on every ticked photo (*Export 12 photos…*); on any other photo it acts on that one alone and your ticks stay.
 
+**Right-click a folder** in the library list for **Show in Finder** (**Show in Explorer**), **Refresh folders**, **Sort with RollSense** (Pro mode), **Export this folder…** (all its photos, whatever the filters) and the red **Remove … from the library**, which keeps the files on the disk.
+
 <!-- chapter: best-shot -->
 
 ## 3. Best shot
@@ -536,6 +538,8 @@ These cards change a photo's colour slider by slider (Faves, the Color mixer and
 | Gallery, preview | **[** / **]** | Turn a quarter left / right |
 | Gallery, preview | right-click, **Shift+F10** | The photo's menu (chapter 2) |
 | Gallery, preview | **Cmd/Ctrl R** | Show the photo in Finder or Explorer |
+| Library | right-click, **Shift+F10** | The folder's menu (chapter 2) |
+| Library | **⌥⌘R**, **Ctrl+Alt+R** | Show the folder shown in Finder or Explorer |
 | Preview | **← →** | Previous / next photo |
 | Preview | **↑** | Put in the print basket, next photo |
 | Preview | **↓** | Set aside, next photo |
