@@ -15,6 +15,12 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 [build-dependencies]
 tauri-build = { version = "2.5", features = [] }
 
+[features]
+# The desktop reads RAW through rawler too (ADR-0029); the iOS app's shell turns it off
+# (default-features = false) so no LGPL code is linked (ADR-0008).
+default = ["rawlgpl"]
+rawlgpl = ["fotollection-core/rawlgpl"]
+
 [dependencies]
 fotollection-core.workspace = true
 # FR-062, FR-063: cameras over USB through the OS stack (ADR-0026, ADR-0028).

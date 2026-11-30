@@ -10,7 +10,8 @@ repository = "https://github.com/hoangphi01/fotollection"
 rust-version = "1.99"
 
 [workspace.dependencies]
-fotollection-core = { path = "crates/core" }
+# Features chosen by each app: the desktop shell turns `rawlgpl` on (src-tauri/Cargo.toml).
+fotollection-core = { path = "crates/core", default-features = false }
 fotollection-oscodec = { path = "crates/oscodec" }
 fotollection-oscamera = { path = "crates/oscamera" }
 quick-xml = "0.42"
