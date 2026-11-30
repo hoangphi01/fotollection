@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Developers: the core's new `rawlgpl` cargo feature (on by default) builds Fotollection without rawler, its only LGPL dependency, as the coming iPad and iPhone app needs (ADR-0008).
+- Developers: the core's new `rawlgpl` cargo feature (on by default) builds Fotollection without rawler, its only LGPL dependency, and the app shell builds for iOS, its desktop-only parts behind `cfg(desktop)`, as the coming iPad and iPhone app needs (ADR-0008).
 - The macOS app and its `.dmg` are signed with a Developer ID and notarized by Apple: a downloaded copy opens at once, with no **Open Anyway** in Privacy & Security. Installed over an earlier version, its first launch may ask again for access to a folder; settings and projects stay.
 - The website shows what RollSense sorts by: the home page's picture ticks a subject and the grid shows only those photos, and the Features page lists the nine subjects and adds the screens of Clean up and of Where's map.
 

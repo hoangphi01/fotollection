@@ -534,6 +534,20 @@ pub struct TrashCheck {
     pub without_trash: u32,
 }
 
+/// The system's Trash (ADR-0055). Phones have none: there a file is kept, and the iOS app
+/// deletes through `PhotoKit`'s own confirmation instead (IOS-004).
+fn to_trash(path: &std::path::Path) -> bool {
+    #[cfg(not(any(target_os = "ios", target_os = "android")))]
+    {
+        trash::delete(path).is_ok()
+    }
+    #[cfg(any(target_os = "ios", target_os = "android"))]
+    {
+        let _ = path;
+        false
+    }
+}
+
 /// Whether `path`'s volume seems to have no Trash. macOS: a volume under `/Volumes` without
 /// `.Trashes` (network shares; a new USB drive may make one on its first delete). Windows: a
 /// network path (`\\server\share`). Elsewhere, and when unsure, a Trash is assumed: the move
@@ -664,7 +678,7 @@ async fn remove_photos(
             let done = if for_good {
                 std::fs::remove_file(path).is_ok()
             } else {
-                trash::delete(path).is_ok()
+                to_trash(path)
             };
             if done {
                 removed += 1;

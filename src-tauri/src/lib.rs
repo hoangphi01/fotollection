@@ -357,6 +357,27 @@ fn log_panics() {
     }));
 }
 
+/// What only a desktop app has: one instance, a second launch handing its paths to this one
+/// (FR-054), first as the plugin asks; and the menu bar's clicks. A phone app has neither
+/// (the iOS app, D-027 in its repo).
+fn desktop_parts(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
+    #[cfg(desktop)]
+    {
+        builder
+            .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
+                open_with::focus(app);
+                for path in open_with::from_args(argv) {
+                    open_with::route(app, path);
+                }
+            }))
+            .on_menu_event(|app, event| menu::on_event(app, &event))
+    }
+    #[cfg(mobile)]
+    {
+        builder
+    }
+}
+
 pub fn run() {
     timing::start();
     // macOS's RAW develop runs in this executable started again (ADR-0060).
@@ -370,14 +391,7 @@ pub fn run() {
         eprintln!("failed to export TypeScript bindings: {e}");
     }
 
-    let result = tauri::Builder::default()
-        // First, as the plugin asks: a second launch hands its paths to this instance (FR-054).
-        .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
-            open_with::focus(app);
-            for path in open_with::from_args(argv) {
-                open_with::route(app, path);
-            }
-        }))
+    let result = desktop_parts(tauri::Builder::default())
         .plugin(tauri_plugin_dialog::init())
         // Opens the update installer in the browser, from Rust only (FR-061); the webview gets
         // no opener permission.
@@ -463,7 +477,6 @@ pub fn run() {
                 timing::mark(&timing::PAGE_LOADED, "page loaded");
             }
         })
-        .on_menu_event(|app, event| menu::on_event(app, &event))
         .on_window_event(on_window_event)
         .build(context());
 

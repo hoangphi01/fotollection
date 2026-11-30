@@ -27,8 +27,6 @@ specta.workspace = true
 specta-typescript.workspace = true
 tauri = { version = "2.12", features = [] }
 tauri-plugin-dialog = "2.8"
-# FR-054: a second launch ("Open with" while running) hands its paths to this one.
-tauri-plugin-single-instance = "2"
 # FR-061: "Check for updates", only when the user clicks: one HTTPS request to GitHub, and the
 # download page opened in the browser from Rust (never a URL from the webview).
 semver = "1"
@@ -37,6 +35,11 @@ ureq = { version = "3", default-features = false, features = ["rustls"] }
 tauri-specta.workspace = true
 # FR-124: the first launch speaks the machine's language (MIT OR Apache-2.0).
 sys-locale = "0.3"
+
+# Desktop only: phones have no Trash (the iOS app deletes through PhotoKit, IOS-004).
+[target.'cfg(not(any(target_os = "ios", target_os = "android")))'.dependencies]
+# FR-054: a second launch ("Open with" while running) hands its paths to this one.
+tauri-plugin-single-instance = "2"
 # FR-141, ADR-0055: RollSense moves the photos the user deletes to the system's Trash (MIT).
 trash = "5"
 

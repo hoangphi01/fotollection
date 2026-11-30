@@ -145,8 +145,8 @@ crates/
   oscamera/              † # cameras over USB (ADR-0026, ADR-0028): `ptp` (pure, tested on hand-made answers), `vendor/sony.rs` (Sony's handshake, shutter, settings block and live view from `docs/cameras/sony.md`; pure, tested), `macos` (ImageCaptureCore: browse, session, any PTP operation, events), `windows` (WPD through its MTP extension commands, the same API, one thread per open camera); `examples/probe_camera.rs` (Step 0, macOS) and `examples/sony_remote.rs` (handshake, shot, live view). Used by the app through `src-tauri/src/camera.rs`; the other maker drivers come next. The other crate allowed `unsafe`
   addassistdata/         † # build-time packer for AddAssist's postal tables (scripts/addassist/fetch-and-pack.sh); never shipped
   geodata/               † # build-time packers for the GeoNames dataset, its zone index (`zones`, FR-145) and the country outlines (scripts/geodata/fetch-and-pack.sh); never shipped
-src-tauri/               † # app shell: commands, protocol, capabilities
-  src/lib.rs             † # tauri-specta builder + bindings export
+src-tauri/               † # app shell: commands, protocol, capabilities; it also builds for iOS (the private iPad and iPhone app calls it): what only a desktop has (single instance, the menu bar, the folder picker, the Trash, unminimize) sits behind `cfg(desktop)`, and every command stays registered so the bindings are the same
+  src/lib.rs             † # tauri-specta builder + bindings export; `desktop_parts` adds single instance and the menu bar
   src/commands.rs        † # IPC commands (§6)
   src/state.rs           † # shared app state (library, settings, jobs); heavy work never on the UI thread (NFR-005)
   src/prefetch.rs        † # the prefetch's queue and its one worker thread: the latest request wins (FR-091)

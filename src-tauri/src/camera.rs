@@ -975,10 +975,7 @@ pub async fn save_camera_session(
         if let Ok(pictures) = app.path().picture_dir() {
             dialog = dialog.set_directory(pictures);
         }
-        let Some(dest) = dialog
-            .blocking_pick_folder()
-            .and_then(|p| p.into_path().ok())
-        else {
+        let Some(dest) = crate::commands::pick_folder(dialog) else {
             return Ok(None);
         };
         let camera = app.state::<CameraState>();

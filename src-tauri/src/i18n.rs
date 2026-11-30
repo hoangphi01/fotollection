@@ -4,6 +4,8 @@
 
 use fotollection_core::settings::Language;
 
+// The menu's strings are read only where there is a menu bar (the desktop).
+#[cfg_attr(mobile, allow(dead_code))]
 pub struct Strings {
     pub file: &'static str,
     pub new: &'static str,

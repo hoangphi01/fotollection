@@ -78,6 +78,7 @@ pub fn route(app: &AppHandle, path: PathBuf) {
 /// Brings the main window forward, as a viewer opened from Finder or Explorer should be.
 pub fn focus(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
+        #[cfg(desktop)]
         let _ = window.unminimize();
         let _ = window.set_focus();
     }

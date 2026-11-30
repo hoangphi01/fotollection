@@ -6,11 +6,15 @@
 use fotollection_core::settings::Language;
 use serde::{Deserialize, Serialize};
 use specta::Type;
+#[cfg(desktop)]
 use tauri::menu::{Menu, MenuBuilder, MenuEvent, MenuItemBuilder, SubmenuBuilder};
 use tauri::{AppHandle, Runtime};
+#[cfg(desktop)]
 use tauri_specta::Event;
 
+#[cfg(desktop)]
 use crate::events::MenuAction;
+#[cfg(desktop)]
 use crate::i18n::strings;
 
 /// Commands the UI runs when their menu item is chosen.
@@ -42,6 +46,7 @@ pub enum Action {
 }
 
 impl Action {
+    #[cfg(desktop)]
     const ALL: [(Self, &'static str); 14] = [
         (Self::New, "new"),
         (Self::Open, "open"),
@@ -60,6 +65,7 @@ impl Action {
     ];
 }
 
+#[cfg(desktop)]
 pub fn build<R: Runtime>(app: &AppHandle<R>, language: Language) -> tauri::Result<Menu<R>> {
     let t = strings(language);
     let item = |id: &str, text: &str, accel: &str| {
@@ -145,6 +151,9 @@ pub fn build<R: Runtime>(app: &AppHandle<R>, language: Language) -> tauri::Resul
 
 /// Rebuilds the menu after a language change. macOS only (see module docs).
 pub fn refresh<R: Runtime>(app: &AppHandle<R>, language: Language) {
+    #[cfg(mobile)]
+    let _ = (app, language);
+    #[cfg(desktop)]
     if cfg!(target_os = "macos") {
         match build(app, language) {
             Ok(menu) => {
@@ -156,6 +165,7 @@ pub fn refresh<R: Runtime>(app: &AppHandle<R>, language: Language) {
 }
 
 /// Forwards File and View menu clicks to the UI.
+#[cfg(desktop)]
 pub fn on_event<R: Runtime>(app: &AppHandle<R>, event: &MenuEvent) {
     if let Some((action, _)) = Action::ALL.iter().find(|(_, id)| event.id() == *id) {
         let _ = MenuAction { action: *action }.emit(app);
