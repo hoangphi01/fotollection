@@ -39,5 +39,5 @@ Fotollection is an offline desktop app (Tauri 2 + Rust core + React/shadcn UI) t
 ## Repository facts
 
 - Remote: `github.com/hoangphi01/fotollection` (public), default branch `main`.
-- The mobile app (iPad and iPhone) lives in the private sibling repo `github.com/hoangphi01/fotollection-ios` (`~/Desktop/fotollection-ios`), with its own CLAUDE.md. Label each request desktop/website or mobile first, and name the repo and branch before editing.
+- The mobile app (iPad and iPhone) lives in the private sibling repo `github.com/hoangphi01/fotollection-ios` (`~/Desktop/fotollection-ios`), with its own CLAUDE.md. Label each request desktop/website or mobile first, and name the repo and branch before editing. **Two STATUS files, never mixed (owner, 2026-12-01):** this repo's [docs/STATUS.md](docs/STATUS.md) tracks the desktop only; the mobile app's steps (even a core or shell change made here for it) are ticked in the iOS repo's `docs/STATUS.md`, with one line here pointing at it.
 - Docs are written in English, except `README.vi.md` and `docs/USER_GUIDE.vi.md` (the Vietnamese manual, [ADR-0031](docs/adr/0031-manual-on-the-website-from-the-user-guide.md)). The project owner often discusses in Vietnamese.
