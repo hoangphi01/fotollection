@@ -11,9 +11,15 @@ publish = false
 # ADR-0029: the only crate with an LGPL dependency. rawler must be removed before any
 # relicensing (ADR-0008); `rawdb` (network access) stays off.
 [dependencies]
-image = { version = "0.25", default-features = false }
-rawler = { version = "0.8.0", default-features = false }
+image = { version = "0.25", default-features = false, optional = true }
+rawler = { version = "0.8.0", default-features = false, optional = true }
 thiserror.workspace = true
+
+# On by default (the desktop). Off, the crate keeps its API and refuses every file as
+# unsupported, so a build without any LGPL code (the App Store app, ADR-0008) still links.
+[features]
+default = ["rawler"]
+rawler = ["dep:rawler", "dep:image"]
 
 [lints]
 workspace = true

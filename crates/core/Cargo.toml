@@ -34,10 +34,17 @@ jpeg-decoder.workspace = true
 # XMP sidecars from Lightroom, Bridge, Capture One or darktable (FR-058), read only.
 quick-xml.workspace = true
 fotollection-oscodec.workspace = true
-# Camera RAW with nothing to install (ADR-0029); the only LGPL dependency, behind `raw`.
-fotollection-rawlgpl = { path = "../rawlgpl" }
+# Camera RAW with nothing to install (ADR-0029); the only LGPL dependency, behind the
+# `rawlgpl` feature (on for the desktop, off for the App Store app).
+fotollection-rawlgpl = { path = "../rawlgpl", default-features = false }
 # Our own RAW decoder, first for the formats that passed its quality gate (ADR-0030).
 fotollection-rawcore = { path = "../rawcore" }
+
+[features]
+default = ["rawlgpl"]
+# rawler (LGPL-2.1) for the RAW formats our own reader does not unpack yet. Off, those files
+# are left to the system's codec or refused as unsupported (ADR-0029, ADR-0008).
+rawlgpl = ["fotollection-rawlgpl/rawler"]
 
 [dev-dependencies]
 criterion.workspace = true

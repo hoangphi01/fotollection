@@ -7,12 +7,22 @@
 //! RAW files are untrusted input (SECURITY.md §3): the size is checked before pixels are
 //! developed, and a panic inside rawler is caught and reported as an error.
 
+//!
+//! Without the `rawler` feature (the App Store build), the API stays and every call answers
+//! `Unsupported`, so no LGPL code is linked.
+
+#[cfg(feature = "rawler")]
 use std::panic::{AssertUnwindSafe, catch_unwind};
+#[cfg(feature = "rawler")]
 use std::sync::OnceLock;
 
+#[cfg(feature = "rawler")]
 use image::DynamicImage;
+#[cfg(feature = "rawler")]
 use rawler::decoders::{RawDecodeParams, RawLoader};
+#[cfg(feature = "rawler")]
 use rawler::imgop::develop::RawDevelop;
+#[cfg(feature = "rawler")]
 use rawler::rawsource::RawSource;
 use thiserror::Error;
 
@@ -45,17 +55,20 @@ pub enum RawError {
     Panicked,
 }
 
+#[cfg(feature = "rawler")]
 /// Loading the camera list costs a few milliseconds: once per run.
 fn loader() -> &'static RawLoader {
     static LOADER: OnceLock<RawLoader> = OnceLock::new();
     LOADER.get_or_init(RawLoader::new)
 }
 
+#[cfg(feature = "rawler")]
 /// Runs `f`, turning a panic inside rawler into an error (needs `panic = "unwind"`).
 fn guarded<T>(f: impl FnOnce() -> Result<T, RawError>) -> Result<T, RawError> {
     catch_unwind(AssertUnwindSafe(f)).unwrap_or(Err(RawError::Panicked))
 }
 
+#[cfg(feature = "rawler")]
 fn to_rgb8(image: &DynamicImage) -> Rgb8 {
     let rgb = image.to_rgb8();
     Rgb8 {
@@ -65,6 +78,7 @@ fn to_rgb8(image: &DynamicImage) -> Rgb8 {
     }
 }
 
+#[cfg(feature = "rawler")]
 /// The developed size in pixels (after the camera's default crop), without developing.
 pub fn dimensions(bytes: &[u8]) -> Result<(u32, u32), RawError> {
     guarded(|| {
@@ -101,6 +115,7 @@ pub enum Filter {
     Mono,
 }
 
+#[cfg(feature = "rawler")]
 /// The sensor's filter and bit depth, read without developing (FR-071).
 pub fn sensor(bytes: &[u8]) -> Result<(Filter, u8), RawError> {
     use rawler::rawimage::RawPhotometricInterpretation as P;
@@ -161,6 +176,7 @@ pub struct Unpacked {
     pub matrices: Vec<(u16, [f64; 9])>,
 }
 
+#[cfg(feature = "rawler")]
 /// Unpacks a 2×2 RGB mosaic without developing it, refusing files with more than
 /// `max_pixels` first. Anything else (X-Trans, four colours, float or demosaiced data, a
 /// sensor turned 45°) is `Unsupported`, for another reader to take.
@@ -249,6 +265,7 @@ pub fn unpack(bytes: &[u8], max_pixels: u64) -> Result<Unpacked, RawError> {
     })
 }
 
+#[cfg(feature = "rawler")]
 /// rawler counts the filter pattern and the black levels from the whole image's corner;
 /// DNG, and our core, from the active area's (LESSONS: a repeating pattern has an origin).
 fn from_active_corner(
@@ -269,6 +286,7 @@ fn from_active_corner(
     (pattern, black)
 }
 
+#[cfg(feature = "rawler")]
 /// Develops the whole photo (demosaic, white balance, camera colour, sRGB), refusing files
 /// with more than `max_pixels` before any pixel is developed. Only for the formats our own
 /// core does not unpack yet (`unpack` refuses them): X-Trans until v0.11.0's session 18.
@@ -303,6 +321,7 @@ pub fn develop(bytes: &[u8], max_pixels: u64) -> Result<Rgb16, RawError> {
     })
 }
 
+#[cfg(feature = "rawler")]
 /// The largest image the camera embedded in the file (for thumbnails and analysis), when
 /// there is one.
 pub fn preview(bytes: &[u8]) -> Result<Option<Rgb8>, RawError> {
@@ -322,12 +341,45 @@ pub fn preview(bytes: &[u8]) -> Result<Option<Rgb8>, RawError> {
     })
 }
 
+/// The same API without rawler: every file is left to another reader.
+#[cfg(not(feature = "rawler"))]
+mod off {
+    use super::{Filter, RawError, Rgb8, Rgb16, Unpacked};
+
+    fn off() -> RawError {
+        RawError::Unsupported("rawler is not built into this version".to_owned())
+    }
+
+    pub fn dimensions(_bytes: &[u8]) -> Result<(u32, u32), RawError> {
+        Err(off())
+    }
+
+    pub fn sensor(_bytes: &[u8]) -> Result<(Filter, u8), RawError> {
+        Err(off())
+    }
+
+    pub fn unpack(_bytes: &[u8], _max_pixels: u64) -> Result<Unpacked, RawError> {
+        Err(off())
+    }
+
+    pub fn develop(_bytes: &[u8], _max_pixels: u64) -> Result<Rgb16, RawError> {
+        Err(off())
+    }
+
+    pub fn preview(_bytes: &[u8]) -> Result<Option<Rgb8>, RawError> {
+        Err(off())
+    }
+}
+#[cfg(not(feature = "rawler"))]
+pub use off::{develop, dimensions, preview, sensor, unpack};
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     /// An active area from row 1, column 1 of an RGGB image starts on blue: the pattern and
     /// the black levels both move with it.
+    #[cfg(feature = "rawler")]
     #[test]
     fn fr_072_pattern_counts_from_the_active_corner() {
         let rggb = |y: usize, x: usize| [[0, 1], [1, 2]][y % 2][x % 2];
