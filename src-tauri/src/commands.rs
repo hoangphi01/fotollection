@@ -459,30 +459,13 @@ pub async fn refresh_library(app: AppHandle) -> Result<ImportSummary, IpcError> 
     .map_err(|e| IpcError::internal(e.to_string()))?
 }
 
-/// The system's folder picker. Desktop only: a phone has no folders, so there it picks
-/// nothing and the caller does as if cancelled (the iOS app takes photos from Photos instead).
-pub(crate) fn pick_folder<R: tauri::Runtime>(
-    dialog: tauri_plugin_dialog::FileDialogBuilder<R>,
-) -> Option<std::path::PathBuf> {
-    #[cfg(desktop)]
-    {
-        dialog
-            .blocking_pick_folder()
-            .and_then(|p| p.into_path().ok())
-    }
-    #[cfg(mobile)]
-    {
-        let _ = dialog;
-        None
-    }
-}
-
 /// Opens a folder dialog and imports the chosen folder. `None` if the user cancelled.
 #[tauri::command]
 #[specta::specta]
 pub async fn pick_and_import_folder(app: AppHandle) -> Result<Option<ImportSummary>, IpcError> {
     tauri::async_runtime::spawn_blocking(move || {
-        let picked = pick_folder(app.dialog().file().set_title("Open a folder of photos"));
+        let picked =
+            crate::picker::pick_folder(app.dialog().file().set_title("Open a folder of photos"));
         let Some(path) = picked else {
             return Ok(None);
         };
@@ -1100,7 +1083,8 @@ pub fn apply_window_theme(app: &AppHandle, theme: fotollection_core::settings::T
 #[specta::specta]
 pub async fn pick_export_folder(app: AppHandle) -> Result<Option<String>, IpcError> {
     tauri::async_runtime::spawn_blocking(move || {
-        let picked = pick_folder(app.dialog().file().set_title("Choose where to export"));
+        let picked =
+            crate::picker::pick_folder(app.dialog().file().set_title("Choose where to export"));
         let Some(path) = picked else {
             return Ok(None);
         };

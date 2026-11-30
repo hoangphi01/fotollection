@@ -147,6 +147,7 @@ crates/
   geodata/               † # build-time packers for the GeoNames dataset, its zone index (`zones`, FR-145) and the country outlines (scripts/geodata/fetch-and-pack.sh); never shipped
 src-tauri/               † # app shell: commands, protocol, capabilities; it also builds for iOS (the private iPad and iPhone app calls it): what only a desktop has (single instance, the menu bar, the folder picker, the Trash, unminimize) sits behind `cfg(desktop)`, and every command stays registered so the bindings are the same
   src/lib.rs             † # tauri-specta builder + bindings export; `desktop_parts` adds single instance and the menu bar
+  src/picker.rs          † # the system's folder picker, for every command that asks for a folder (none on a phone)
   src/commands.rs        † # IPC commands (§6)
   src/state.rs           † # shared app state (library, settings, jobs); heavy work never on the UI thread (NFR-005)
   src/prefetch.rs        † # the prefetch's queue and its one worker thread: the latest request wins (FR-091)

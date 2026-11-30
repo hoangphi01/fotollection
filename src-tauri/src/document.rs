@@ -749,7 +749,7 @@ pub async fn relink_folder(
         if let Some(parent) = Path::new(&saved).parent().filter(|p| p.is_dir()) {
             dialog = dialog.set_directory(parent);
         }
-        let Some(folder) = crate::commands::pick_folder(dialog) else {
+        let Some(folder) = crate::picker::pick_folder(dialog) else {
             return Ok(None);
         };
         let _guard = state.document_lock.lock().map_err(poisoned)?;

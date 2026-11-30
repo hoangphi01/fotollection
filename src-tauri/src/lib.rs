@@ -18,6 +18,7 @@ mod i18n;
 mod looks;
 mod menu;
 mod open_with;
+mod picker;
 mod places;
 mod prefetch;
 mod protocol;
