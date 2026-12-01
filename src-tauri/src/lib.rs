@@ -358,6 +358,26 @@ fn log_panics() {
     }));
 }
 
+/// On Apple systems, `WebKit` may end the page's web content process (memory, mostly on a
+/// phone); the window would stay blank, so it reloads at once and the log keeps
+/// `ERR-DRV-0006`. Other systems have no such event.
+fn apple_parts(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
+    #[cfg(any(target_os = "macos", target_os = "ios"))]
+    {
+        builder.on_web_content_process_terminate(|webview| {
+            fotollection_core::error_log::record(
+                "webview.terminated",
+                "the web content process ended; the window reloaded",
+            );
+            let _ = webview.reload();
+        })
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "ios")))]
+    {
+        builder
+    }
+}
+
 /// What only a desktop app has: one instance, a second launch handing its paths to this one
 /// (FR-054), first as the plugin asks; and the menu bar's clicks. A phone app has neither
 /// (the iOS app, D-027 in its repo).
@@ -400,7 +420,7 @@ pub fn run_with(context: tauri::Context, on_setup: fn(&tauri::App)) {
         eprintln!("failed to export TypeScript bindings: {e}");
     }
 
-    let result = desktop_parts(tauri::Builder::default())
+    let result = apple_parts(desktop_parts(tauri::Builder::default()))
         .plugin(tauri_plugin_dialog::init())
         // Opens the update installer in the browser, from Rust only (FR-061); the webview gets
         // no opener permission.

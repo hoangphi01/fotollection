@@ -90,6 +90,7 @@ The codes below are assigned; the app shows them from **v0.9.1**:
 | `ERR-DRV-0003` | v0.9.1 | `camera.refused` | `src-tauri/src/camera.rs:240` | The camera refused. Check that it is in PC Remote mode | The camera refused the PTP command. | Check it is in PC Remote mode. |
 | `ERR-DRV-0004` | v0.9.1 | `camera.unavailable_platform` | `src-tauri/src/camera.rs:741` | Connecting a camera works on Windows for now | Camera capture has no driver on this system yet (Windows only for now, none on Linux, ADR-0034). | Use Windows for capture. |
 | `ERR-DRV-0005` | v0.9.1 | `camera.unsupported` | `src-tauri/src/camera.rs:1414` | This camera is not supported yet: Sony bodies come first | The camera answered but is not supported (Sony bodies first). | Report the model. |
+| `ERR-DRV-0006` | v0.14.5 | `webview.terminated` | `src-tauri/src/lib.rs` (`apple_parts`) | Nothing: the window reloads by itself (log only) | WebKit ended the page's web content process on macOS or iOS, mostly for memory on a phone. | If it repeats, report what was open and the device; check memory (iOS: IOS-NFR-001, IOS-NFR-009). |
 
 ### EXT: Extensions and outside codecs
 

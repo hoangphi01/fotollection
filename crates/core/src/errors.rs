@@ -35,6 +35,7 @@ pub const CODES: &[(&str, &str)] = &[
     ("camera.refused", "ERR-DRV-0003"),
     ("camera.unavailable_platform", "ERR-DRV-0004"),
     ("camera.unsupported", "ERR-DRV-0005"),
+    ("webview.terminated", "ERR-DRV-0006"),
     ("export.cancelled", "ERR-EXP-0001"),
     ("export.empty", "ERR-EXP-0002"),
     ("export.no_destination", "ERR-EXP-0003"),
