@@ -1465,12 +1465,14 @@
     "step": "{{n}}. lépés / {{count}}",
     "next": "Tovább",
     "back": "Vissza",
+    "skip": "Kihagyás",
     "start": "Kezdés",
     "everyStart": "Megjelenítés minden indításkor",
     "again": "Üdvözlő oldalak újra",
     "againHint": "Újra megjeleníti a nyelvválasztást és az öt bevezető oldalt.",
     "language": {
-      "title": "Nyelv"
+      "title": "Nyelv",
+      "text": "A Fotollection az Ön nyelvén szól. A Beállításokban bármikor módosíthatja."
     },
     "welcome": {
       "title": "Nyisd meg a fotóidat",
@@ -1774,12 +1776,10 @@
   "homeZone": {
     "label": "Otthoni idő",
     "computer": "Ez a számítógép",
-    "device": "Ez az eszköz",
     "other": "Másik hely",
     "search": "Ország vagy város",
     "readIn": "Az időzóna nélküli órák időzónája: {{zone}}.",
-    "differs": "A számítógép időzónája: {{zone}}.",
-    "differsDevice": "Az eszköz időzónája: {{zone}}."
+    "differs": "A számítógép időzónája: {{zone}}."
   },
   "photoMenu": {
     "open": "Megnyitás előnézetben",

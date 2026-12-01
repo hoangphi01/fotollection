@@ -381,12 +381,13 @@ fn desktop_parts(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::W
 
 /// The desktop app, with this crate's own `tauri.conf.json`.
 pub fn run() {
-    run_with(context());
+    run_with(context(), |_| {});
 }
 
 /// The app with the caller's configuration: the iOS app's thin shell (its private repo,
-/// D-027 there) passes its own bundle id, window and frontend; every command is the same.
-pub fn run_with(context: tauri::Context) {
+/// D-027 there) passes its own bundle id, window and frontend, and `on_setup` for what only
+/// it does natively (the webview's edge-to-edge insets); every command is the same.
+pub fn run_with(context: tauri::Context, on_setup: fn(&tauri::App)) {
     timing::start();
     // macOS's RAW develop runs in this executable started again (ADR-0060).
     if let Ok(exe) = std::env::current_exe() {
@@ -477,6 +478,7 @@ pub fn run_with(context: tauri::Context) {
                     || {},
                 );
             }
+            on_setup(app);
             timing::mark(&timing::SETUP_DONE, "setup done");
             Ok(())
         })

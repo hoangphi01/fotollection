@@ -1414,12 +1414,14 @@
     "step": "Bước {{n}} / {{count}}",
     "next": "Tiếp",
     "back": "Quay lại",
+    "skip": "Bỏ qua",
     "start": "Bắt đầu",
     "everyStart": "Hiện mỗi lần khởi động",
     "again": "Xem lại màn chào mừng",
     "againHint": "Hiện lại bước chọn ngôn ngữ và 5 trang giới thiệu.",
     "language": {
-      "title": "Ngôn ngữ"
+      "title": "Ngôn ngữ",
+      "text": "Fotollection nói ngôn ngữ của bạn. Bạn có thể đổi bất cứ lúc nào trong Cài đặt."
     },
     "welcome": {
       "title": "Mở thư mục ảnh",
@@ -1704,12 +1706,10 @@
   "homeZone": {
     "label": "Giờ nhà",
     "computer": "Theo máy tính",
-    "device": "Theo thiết bị",
     "other": "Nơi khác",
     "search": "Nước hoặc thành phố",
     "readIn": "Giờ máy ảnh không ghi múi giờ được đọc theo {{zone}}.",
-    "differs": "Máy tính đang đặt múi giờ {{zone}}.",
-    "differsDevice": "Thiết bị đang đặt múi giờ {{zone}}."
+    "differs": "Máy tính đang đặt múi giờ {{zone}}."
   },
   "photoMenu": {
     "open": "Mở trong xem trước",

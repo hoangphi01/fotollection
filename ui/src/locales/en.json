@@ -1465,12 +1465,14 @@
     "step": "Step {{n}} of {{count}}",
     "next": "Next",
     "back": "Back",
+    "skip": "Skip",
     "start": "Start",
     "everyStart": "Show at every start",
     "again": "Show the welcome again",
     "againHint": "Shows the language choice and the five intro pages again.",
     "language": {
-      "title": "Language"
+      "title": "Language",
+      "text": "Fotollection speaks your language. You can change it any time in Settings."
     },
     "welcome": {
       "title": "Open your photos",
@@ -1774,12 +1776,10 @@
   "homeZone": {
     "label": "Home time",
     "computer": "This computer",
-    "device": "This device",
     "other": "Another place",
     "search": "Country or city",
     "readIn": "Clocks without a zone are read in {{zone}}.",
-    "differs": "This computer is set to {{zone}}.",
-    "differsDevice": "This device is set to {{zone}}."
+    "differs": "This computer is set to {{zone}}."
   },
   "photoMenu": {
     "open": "Open in preview",

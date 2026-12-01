@@ -2,10 +2,8 @@
 import { PartBoundary } from './part-boundary'
 import type { ReactNode } from 'react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
-import { isTouchDevice } from '@/lib/device'
 import { cn } from '@/lib/utils'
 
 type SettingsFrameProps = {
@@ -35,8 +33,6 @@ type SettingsFrameProps = {
   closable?: boolean
   /** A new key starts the cards' scroll at the top (the manual's next chapter, FR-110). */
   scrollKey?: string
-  /** On a phone or tablet, a bar under the heading filling as the steps pass (the welcome). */
-  step?: { n: number; count: number }
 }
 
 /**
@@ -58,7 +54,6 @@ export function SettingsFrame({
   full = false,
   closable = true,
   scrollKey,
-  step,
 }: SettingsFrameProps) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && closable && onClose()}>
@@ -93,7 +88,6 @@ export function SettingsFrame({
             <DialogTitle className="truncate text-base">{heading}</DialogTitle>
             <DialogDescription className="truncate text-xs" data-hint={description}>{description}</DialogDescription>
           </div>
-          {step && isTouchDevice && <Progress value={(step.n / step.count) * 100} className="mx-4 mb-2 w-auto" />}
           <Separator />
           {full ? (
             <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 compact:overflow-y-auto">

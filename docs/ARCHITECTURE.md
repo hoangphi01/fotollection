@@ -146,7 +146,7 @@ crates/
   addassistdata/         † # build-time packer for AddAssist's postal tables (scripts/addassist/fetch-and-pack.sh); never shipped
   geodata/               † # build-time packers for the GeoNames dataset, its zone index (`zones`, FR-145) and the country outlines (scripts/geodata/fetch-and-pack.sh); never shipped
 src-tauri/               † # app shell: commands, protocol, capabilities; it also builds for iOS (the private iPad and iPhone app calls it): what only a desktop has (single instance, the menu bar, the folder picker, the Trash, unminimize) sits behind `cfg(desktop)`, and every command stays registered so the bindings are the same
-  src/lib.rs             † # tauri-specta builder + bindings export; `desktop_parts` adds single instance and the menu bar; `run()` uses this crate's `tauri.conf.json`, `run_with(context)` the caller's (the iOS shell's bundle id, window and frontend). The shell's `rawlgpl` feature (default on) turns on the core's; the workspace takes the core with no default features
+  src/lib.rs             † # tauri-specta builder + bindings export; `desktop_parts` adds single instance and the menu bar; `run()` uses this crate's `tauri.conf.json`, `run_with(context, on_setup)` the caller's and its native setup (the iOS shell's bundle id, window and frontend). The shell's `rawlgpl` feature (default on) turns on the core's; the workspace takes the core with no default features
   src/picker.rs          † # the system's folder picker, for every command that asks for a folder (none on a phone)
   src/commands.rs        † # IPC commands (§6)
   src/state.rs           † # shared app state (library, settings, jobs); heavy work never on the UI thread (NFR-005)

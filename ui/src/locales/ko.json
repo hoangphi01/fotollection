@@ -1465,12 +1465,14 @@
     "step": "{{count}}단계 중 {{n}}단계",
     "next": "다음",
     "back": "이전",
+    "skip": "건너뛰기",
     "start": "시작",
     "everyStart": "시작할 때마다 보기",
     "again": "환영 화면 다시 보기",
     "againHint": "언어 선택과 기본 안내 다섯 페이지를 다시 표시합니다.",
     "language": {
-      "title": "언어"
+      "title": "언어",
+      "text": "Fotollection이 사용하는 언어로 표시됩니다. 설정에서 언제든지 바꿀 수 있습니다."
     },
     "welcome": {
       "title": "사진 열기",
@@ -1766,12 +1768,10 @@
   "homeZone": {
     "label": "홈 시간",
     "computer": "이 컴퓨터",
-    "device": "이 기기",
     "other": "다른 장소",
     "search": "국가 또는 도시",
     "readIn": "시간대가 없는 시계는 {{zone}} 기준으로 읽습니다.",
-    "differs": "이 컴퓨터의 시간대는 {{zone}}입니다.",
-    "differsDevice": "이 기기의 시간대는 {{zone}}입니다."
+    "differs": "이 컴퓨터의 시간대는 {{zone}}입니다."
   },
   "photoMenu": {
     "open": "미리 보기에서 열기",

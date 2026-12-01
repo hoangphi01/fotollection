@@ -24,6 +24,7 @@ Read this table in full before any task; then read in full every entry whose Are
 - Measure every new row, column, control or summary at 1180 px and the narrowest panel, in Vietnamese and Hungarian, with its longest text, before keeping it. Kept by: `MEASURE=1` (UI-LAYOUT-001).
 - Words in a flex row get `min-w-0`, `truncate` gets a width (`w-full min-w-0`), a button stops at its container (`max-w-full`). Kept by: UI-LAYOUT-001 and the long custom size stress fixture.
 - Nothing jumps: a box that holds something that comes and goes has a fixed size, and what a first change reveals is there from the start, off. Kept by: UI-STABLE-001.
+- What changes in turn (a photo behind a choice, a rotating word) stays mounted and only its opacity changes; never a `key` that remounts it to replay an animation: a remount flashes on a phone and moves what is centred. Kept by: no machine check yet.
 - A new control is pressed in a scene, not only shot: what was pressed stays within 1 px, no panel's foot or bar resizes, no scroll moves on its own for 2 s. Kept by: UI-STABLE-003 (`site/screenshots/side-panels.mjs`), the style-audit skill §4.
 - A bar or foot that holds actions is always there, its actions disabled until there is something to act on; a side panel keeps what the user looks at when content above it grows. Kept by: UI-STABLE-003; `SubToolbar`, `useScrollAnchor` in `SidePanel`.
 - A card whose height depends on an answer from Rust shows the last answer (`.data`, kept across remounts), never `return null` per photo. Kept by: no machine check yet.
@@ -151,6 +152,16 @@ Read this table in full before any task; then read in full every entry whose Are
 - A visual rule described in words is restated with numbers and gets a yes before coding. Kept by: no machine check yet.
 - A layout with a chosen board copies the board's measured numbers and has a test per part against them. Kept by: `fr_130_the_upright_card_matches_board_a` and its siblings.
 - When a feature moves to a new place, re-read the decisions that held only because of the old place. Kept by: no machine check yet.
+
+## 2026-12-01
+
+### The welcome flashed on an iPhone at every language tap, and every 2.4 s (UI)
+
+- **Area:** ui-layout
+- **Seen:** on the iPhone (the iOS app's WKWebView), tapping a language flashed the whole welcome, and so did the greeting changing on its own every 2.4 s.
+- **Why:** the backdrop `<img key={backdrop}>` and the greeting `<p key={turn}>` were remounted to replay a fade-in: the new photo started transparent over the dark stage while it loaded and its full-screen blur was drawn again, and each greeting had its own width, so the centred column moved under the frosted glass.
+- **Fix:** `LanguageBackdrop` keeps every country's photo mounted and crossfades the chosen one (`motion-fade`); the greetings share one grid cell, as wide as the longest, only the shown one opaque. The desktop welcome uses the same pieces.
+- **Rule:** see the Rules table (ui-layout): what changes in turn stays mounted, only its opacity changes.
 
 ## 2026-11-21
 

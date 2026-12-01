@@ -323,6 +323,7 @@ const OWN_SIZE = {
   'features/places/borrow-dialog.tsx': 'two photos side by side per place',
   'features/cameras/clock-match-dialog.tsx': 'a grid of photos to match a clock',
   'features/best-shot/compare-dialog.tsx': 'photos compared at full size',
+  'features/welcome/touch-welcome.tsx': 'the whole screen of a phone or tablet, a page not a pop-up',
 }
 for (const path of allTsx) {
   const rel = relative(join(root, 'src'), path).split(sep).join('/')

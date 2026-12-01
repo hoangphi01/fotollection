@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { ArrowLeft, ArrowRight, FolderOpen, Images, Languages, Layers, Printer, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FolderOpen, Languages, Layers, Printer, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isTouchDevice } from '@/lib/device'
@@ -12,8 +12,9 @@ import { Label } from '@/components/ui/label'
 import { useUiSettings } from '@/features/settings/use-ui-settings'
 import { languageInfo } from '@/i18n'
 import { useSystemZone } from '@/features/settings/use-system-zone'
-import { GlassPage, HomeZonePage } from './home-zone-page'
+import { HomeZonePage } from './home-zone-page'
 import { LanguagePage } from './language-page'
+import { TouchWelcome } from './touch-welcome'
 import { pendingSettings, WELCOME_SETTINGS } from './welcome-settings'
 import { closeWelcome, decideWelcome, useWelcomeMode } from './welcome-store'
 
@@ -25,13 +26,6 @@ const PAGES = [
   { key: 'choose', icon: Sparkles },
   { key: 'develop', icon: SlidersHorizontal },
   { key: 'print', icon: Printer },
-] as const
-
-/** A phone or tablet: the language, then where the photos come from; the desktop's pictures and
- * keys do not apply there. */
-const TOUCH_PAGES = [
-  { key: 'language', icon: Languages },
-  { key: 'phone', icon: Images },
 ] as const
 
 /**
@@ -50,7 +44,7 @@ export function WelcomeDialog() {
   const open = mode !== null
   // After an update, only the settings the old version lacked (FR-146); else the whole welcome.
   const settingsOnly = mode?.kind === 'settings'
-  const pages = settingsOnly ? WELCOME_SETTINGS.filter((s) => mode.keys.includes(s.key)) : isTouchDevice ? TOUCH_PAGES : PAGES
+  const pages = settingsOnly ? WELCOME_SETTINGS.filter((s) => mode.keys.includes(s.key)) : PAGES
   const [page, setPage] = useState(0)
   // The tick follows the saved choice until the user changes it, then is theirs until Start.
   const [tick, setTick] = useState<boolean | null>(null)
@@ -71,6 +65,9 @@ export function WelcomeDialog() {
   const lang = languageInfo(i18n.language).assets
   const theme = useDarkTheme() ? 'dark' : 'light'
 
+  // A phone or tablet has its own full-screen welcome (Techcombank's layout, owner 2026-12-01).
+  if (isTouchDevice && !settingsOnly) return <TouchWelcome open={open} page={page} onPage={setPage} onClose={close} />
+
   return (
     <SettingsFrame
       open={open}
@@ -78,9 +75,7 @@ export function WelcomeDialog() {
       title={settingsOnly ? t('welcome.newSettings') : t('welcome.title')}
       full
       closable={false}
-      // A phone or tablet: no step list, a bar under the heading instead.
-      step={{ n: page + 1, count: pages.length }}
-      nav={!isTouchDevice && pages.map((p, i) => (
+      nav={pages.map((p, i) => (
         <ListRow key={p.key} icon={<p.icon />} chosen={i === page} current="step" onClick={() => setPage(i)}>
           {title(p.key)}
         </ListRow>
@@ -89,7 +84,7 @@ export function WelcomeDialog() {
       description={t('welcome.step', { n: page + 1, count: pages.length })}
       actions={
         <>
-          {last && !settingsOnly && !isTouchDevice && (
+          {last && !settingsOnly && (
             <>
               <Checkbox id={tickId} checked={everyStart} onCheckedChange={(v) => setEveryStart(v === true)} />
               <Label htmlFor={tickId} className="text-xs font-normal text-muted-foreground">
@@ -97,16 +92,16 @@ export function WelcomeDialog() {
               </Label>
             </>
           )}
-          <div className="ml-auto flex gap-2 compact:w-full">
+          <div className="ml-auto flex gap-2">
             {page > 0 && (
-              <Button variant="outline" className="compact:min-w-24" onClick={() => setPage(page - 1)}>
+              <Button variant="outline" onClick={() => setPage(page - 1)}>
                 <ArrowLeft data-icon="inline-start" /> {t('welcome.back')}
               </Button>
             )}
             {last ? (
-              <Button className="compact:ml-auto compact:min-w-24" onClick={close}>{settingsOnly ? t('welcome.done') : t('welcome.start')}</Button>
+              <Button onClick={close}>{settingsOnly ? t('welcome.done') : t('welcome.start')}</Button>
             ) : (
-              <Button className="compact:ml-auto compact:min-w-24" onClick={() => setPage(page + 1)}>
+              <Button onClick={() => setPage(page + 1)}>
                 {t('welcome.next')} <ArrowRight data-icon="inline-end" />
               </Button>
             )}
@@ -118,13 +113,6 @@ export function WelcomeDialog() {
         <HomeZonePage />
       ) : current.key === 'language' ? (
         <LanguagePage />
-      ) : current.key === 'phone' ? (
-        <GlassPage>
-          <div className="flex flex-col gap-2">
-            <h2 className="text-xl font-semibold">{t('welcome.phone.title')}</h2>
-            <p className="text-base leading-relaxed">{t('welcome.phone.text')}</p>
-          </div>
-        </GlassPage>
       ) : (
       /* The picture fills the page; the words sit on it in frosted glass, the picture blurred
          behind them (owner, 2026-11-07). */

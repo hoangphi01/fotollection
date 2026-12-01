@@ -10,7 +10,6 @@ import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useUiSettings } from '@/features/settings/use-ui-settings'
 import { commands, type ZoneHit } from '@/ipc/bindings'
-import { isTouchDevice } from '@/lib/device'
 import { useSystemZone } from './use-system-zone'
 
 const DEBOUNCE_MS = 120
@@ -99,7 +98,7 @@ export function HomeZoneSetting() {
   const [other, setOther] = useState(false)
   const away = ui.homeZone !== null && system !== null && ui.homeZone !== system
   const mode = other || away ? 'other' : 'computer'
-  const hint = away && system ? t(isTouchDevice ? 'homeZone.differsDevice' : 'homeZone.differs', { zone: system.replaceAll('_', ' ') }) : home ? t('homeZone.readIn', { zone: zoneLabel(home, i18n.language) }) : undefined
+  const hint = away && system ? t('homeZone.differs', { zone: system.replaceAll('_', ' ') }) : home ? t('homeZone.readIn', { zone: zoneLabel(home, i18n.language) }) : undefined
   // Two 32 px controls, the toggle and the place it opens, are two rows 12 px apart, never one
   // field's 6 px (owner, 2026-11-20); the place folds away with the computer's zone.
   return (
@@ -108,7 +107,7 @@ export function HomeZoneSetting() {
         <SegmentedToggle<'computer' | 'other'>
           value={mode}
           options={[
-            { value: 'computer', label: isTouchDevice ? t('homeZone.device') : t('homeZone.computer') },
+            { value: 'computer', label: t('homeZone.computer') },
             { value: 'other', label: t('homeZone.other') },
           ]}
           onChange={(v) => {

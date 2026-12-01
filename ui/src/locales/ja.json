@@ -1465,12 +1465,14 @@
     "step": "ステップ{{n}} / {{count}}",
     "next": "次へ",
     "back": "戻る",
+    "skip": "スキップ",
     "start": "はじめる",
     "everyStart": "起動時に毎回表示",
     "again": "ようこそ画面をもう一度表示",
     "againHint": "言語の選択と5ページの紹介をもう一度表示します。",
     "language": {
-      "title": "言語"
+      "title": "言語",
+      "text": "Fotollection をお使いの言語で表示します。設定でいつでも変更できます。"
     },
     "welcome": {
       "title": "写真を開く",
@@ -1766,12 +1768,10 @@
   "homeZone": {
     "label": "ホームタイム",
     "computer": "このコンピューター",
-    "device": "このデバイス",
     "other": "別の場所",
     "search": "国または都市",
     "readIn": "タイムゾーンのない時計は {{zone}} として読み取ります。",
-    "differs": "このコンピューターのタイムゾーンは {{zone}} です。",
-    "differsDevice": "このデバイスのタイムゾーンは {{zone}} です。"
+    "differs": "このコンピューターのタイムゾーンは {{zone}} です。"
   },
   "photoMenu": {
     "open": "プレビューで開く",

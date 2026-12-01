@@ -1465,12 +1465,14 @@
     "step": "Schritt {{n}} von {{count}}",
     "next": "Weiter",
     "back": "Zurück",
+    "skip": "Überspringen",
     "start": "Starten",
     "everyStart": "Bei jedem Start anzeigen",
     "again": "Willkommensseiten erneut anzeigen",
     "againHint": "Zeigt die Sprachauswahl und die fünf Einführungsseiten erneut.",
     "language": {
-      "title": "Sprache"
+      "title": "Sprache",
+      "text": "Fotollection spricht Ihre Sprache. Sie können sie jederzeit in den Einstellungen ändern."
     },
     "welcome": {
       "title": "Fotos öffnen",
@@ -1774,12 +1776,10 @@
   "homeZone": {
     "label": "Heimatzeit",
     "computer": "Dieser Computer",
-    "device": "Dieses Gerät",
     "other": "Anderer Ort",
     "search": "Land oder Stadt",
     "readIn": "Uhren ohne Zeitzone gelten in {{zone}}.",
-    "differs": "Dieser Computer ist auf {{zone}} eingestellt.",
-    "differsDevice": "Dieses Gerät ist auf {{zone}} eingestellt."
+    "differs": "Dieser Computer ist auf {{zone}} eingestellt."
   },
   "photoMenu": {
     "open": "In der Vorschau öffnen",
