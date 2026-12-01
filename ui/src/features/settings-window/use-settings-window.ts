@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { isTouchDevice } from '@/lib/device'
 import { useEffect, useSyncExternalStore } from 'react'
 import { events } from '@/ipc/bindings'
 import { isMac } from '@/lib/platform'
 
 /** The sections of the Settings window, in the order of its list (FR-086). */
-export const SECTIONS = ['general', 'export', 'memory', 'data', 'updates', 'manual', 'report', 'whatsNew'] as const
-export type Section = (typeof SECTIONS)[number]
+const ALL_SECTIONS = ['general', 'export', 'memory', 'data', 'updates', 'manual', 'report', 'whatsNew'] as const
+export type Section = (typeof ALL_SECTIONS)[number]
+/** The sections shown. A phone or tablet has no *Updates*: its app store updates it, and Rust
+ * never asks GitHub there (`UpdateSource::AppStore`). */
+export const SECTIONS: readonly Section[] = isTouchDevice ? ALL_SECTIONS.filter((s) => s !== 'updates') : ALL_SECTIONS
 
 // Which section is open, or none: one copy for the app, so the gear, the version badge and
 // Cmd+, open the same window from any mode.

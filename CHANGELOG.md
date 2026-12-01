@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- A switch's knob has a ring in the theme's colour, so it stands out from the track when on.
 - The window reloads by itself if macOS ends its web content (a blank window before); the log keeps `ERR-DRV-0006`.
 - Developers: the core's new `rawlgpl` cargo feature (on by default) builds Fotollection without rawler, its only LGPL dependency, and the app shell builds for iOS, its desktop-only parts behind `cfg(desktop)`, as the coming iPad and iPhone app needs (ADR-0008).
 - Developers: the interface adapts on touch devices for the coming iPad and iPhone app: larger controls and type, the notch and home indicator kept clear, full-screen dialogs and a full-screen two-page welcome, with no home time on a phone or tablet (`ui/src/lib/device.ts`, STYLE_RULE §4). The desktop is unchanged, except that the welcome's photo and greeting now crossfade instead of flashing.

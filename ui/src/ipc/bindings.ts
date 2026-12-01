@@ -3148,7 +3148,12 @@ export type UpdateSource =
 /**  The installers from the project's releases (`.dmg`, `.msi`, `.deb`, the `AppImage`). */
 "releases" | 
 /**  A Flatpak: its software centre (Flathub) brings each new version. */
-"softwareCentre";
+"softwareCentre" | 
+/**
+ *  A phone or tablet: its app store brings each new version, and the app makes no network
+ *  call of its own (the iOS app's SECURITY §1; Apple allows no update check of its own).
+ */
+"appStore";
 
 /**
  *  A row of the `fonts` table in `settings.json` (DATABASE.md §6). The file lives at

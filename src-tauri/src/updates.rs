@@ -39,6 +39,9 @@ pub enum UpdateSource {
     Releases,
     /// A Flatpak: its software centre (Flathub) brings each new version.
     SoftwareCentre,
+    /// A phone or tablet: its app store brings each new version, and the app makes no network
+    /// call of its own (the iOS app's SECURITY §1; Apple allows no update check of its own).
+    AppStore,
 }
 
 impl UpdateSource {
@@ -52,6 +55,9 @@ impl UpdateSource {
     }
 
     fn this() -> Self {
+        if cfg!(any(target_os = "ios", target_os = "android")) {
+            return Self::AppStore;
+        }
         Self::of(
             std::env::var_os("FLATPAK_ID").as_deref(),
             cfg!(target_os = "linux") && std::path::Path::new("/.flatpak-info").exists(),
@@ -287,10 +293,10 @@ fn fetch_github() -> Result<Vec<u8>, IpcError> {
 
 /// One check: GitHub's latest release read, and its installer and page kept for the buttons.
 fn check_now(app: &AppHandle) -> Result<UpdateCheck, IpcError> {
-    if UpdateSource::this() == UpdateSource::SoftwareCentre {
+    if UpdateSource::this() != UpdateSource::Releases {
         return Err(IpcError::new(
             "update.managed",
-            "this copy is updated by its software centre",
+            "this copy is updated by its software centre or app store",
         ));
     }
     let json = fetch()?;
@@ -322,7 +328,7 @@ pub async fn check_for_update_at_start(app: AppHandle) -> Result<Option<UpdateCh
         .ui
         .read()
         .is_ok_and(|ui| ui.check_updates_at_start);
-    if !on || UpdateSource::this() == UpdateSource::SoftwareCentre {
+    if !on || UpdateSource::this() != UpdateSource::Releases {
         return Ok(None);
     }
     tauri::async_runtime::spawn_blocking(move || check_now(&app).ok().filter(|c| c.newer))
