@@ -171,6 +171,20 @@ Every view below runs the A cases of §3 at each width (`overflowViews`, `measur
 
 The approved pictures live in `site/screenshots/baselines/`. After an intended change, `UPDATE_BASELINES=1` approves the new ones, and the commit shows them; a failure writes `<name>-diff.png` into the run's output.
 
+### Touch (the iPad and iPhone app)
+
+`TOUCH=1 MEASURE_ENGINE=webkit node site/screenshots/shoot.mjs <dump> <out>`: the touch screens in WebKit with an iPhone's user agent, `isMobile` and `hasTouch`, at 320×568, 375×667, 402×874 and 440×956 (scale 3), in en-light and vi-dark, the phone's safe areas set (62/34, 20/0 on the two small ones) and `app_info.os` as iOS. The numbers are MOBILE_STYLE_RULE's (in the iOS repo); a box is judged where it shows, cut by the lists that scroll. **Not yet in `scripts/ui-check.sh`:** it fails on today's ×1.375 density by design (shown failing first, 2026-12-01, 272 off-step values) and joins the matrix in the iOS app's slice 1, when the touch values are set.
+
+| ID | Check | Pass rule | How | When | Source |
+|---|---|---|---|---|---|
+| UI-TOUCH-000 | The page is a touch device | `<html data-device="touch">` | A `touchMeasure` | slice 1 on | `lib/device.ts` |
+| UI-TOUCH-001 | Every padding and gap on the 4 px step | No padding, gap or column gap off a multiple of 4 (the safe area's own padding excepted) | A `touchMeasure` | slice 1 on | MOBILE_STYLE_RULE §3, L-003 there |
+| UI-TOUCH-002 | Controls are 44 | Every button, tab, input and select is 44 px high | A `touchMeasure` | slice 1 on | MOBILE_STYLE_RULE §3 |
+| UI-TOUCH-003 | Clear of the safe areas | No text or control within the safe area + 8 px at the top or bottom | A `touchMeasure` | slice 1 on | MOBILE_STYLE_RULE §4 |
+| UI-TOUCH-004 | The 16 px gutter | No text or control within 16 px of a side | A `touchMeasure` | slice 1 on | MOBILE_STYLE_RULE §4 |
+| UI-TOUCH-005 | Type sizes | No text under 12 px; no input under 16 px (WebKit zooms in) | A `touchMeasure` | slice 1 on | MOBILE_STYLE_RULE §5 |
+| UI-TOUCH-006 | No sideways scroll | The page is no wider than the screen | A `touchMeasure` | slice 1 on | MOBILE_STYLE_RULE §4 |
+
 ### By hand, once per release
 
 | ID | Check | Steps |

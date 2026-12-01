@@ -117,6 +117,7 @@ Read this table in full before any task; then read in full every entry whose Are
 - Never chain on a piped gate: run a gate once on its own, then chain with `&&`. Kept by: no machine check yet.
 - A gate runs on every path its check reads, not only the folder it lives in. Kept by: the pre-push hook's UI lint and CI's paths on `site/_includes/manual-short-*`.
 - A harness waits only for what the screen shows (a lazy picture out of view never loads in WebKit), and a pass that stops early is read as a failure of every view after it. Kept by: `shoot.mjs` `open()`.
+- A measure finds a block by its own mark (a token class, `data-slot`, a role), never by a utility class a refactor may rename; a column that turns to "–" fails the table's diff, never passes as "nothing to measure". Kept by: the measure table compared before and after a refactor (no machine check yet).
 
 ### docs
 
@@ -154,6 +155,14 @@ Read this table in full before any task; then read in full every entry whose Are
 - When a feature moves to a new place, re-read the decisions that held only because of the old place. Kept by: no machine check yet.
 
 ## 2026-12-01
+
+### The measure lost a column without failing: it found Fields by `space-y-1.5` (checks)
+
+- **Area:** checks
+- **Seen:** after the blocks moved to density tokens, the `MEASURE=1` table's *fieldGap* read "–" on every view, and the UI cases still passed; the full matrix also re-approved six pictures, which a pixel compare against `HEAD` showed were only the version number (v0.14.3 → v0.14.4) and the CHANGELOG's new lines in *What's new*.
+- **Why:** `shoot.mjs` found a Field's stack by its utility class (`section .space-y-1\.5`), which became `space-y-field`; a column with nothing found prints "–", which no rule failed. Pictures that show the version or the CHANGELOG change with every release and every note.
+- **Fix:** the selector reads `.space-y-field`; the table was diffed against the run before the refactor, identical. The pictures were approved after the pixel compare.
+- **Rule:** see the Rules table (checks): find a block by its own mark, and diff the measure table around a refactor; a "zero diff" claim is checked pixel by pixel against `HEAD`, not by the harness's tolerance.
 
 ### The welcome flashed on an iPhone at every language tap, and every 2.4 s (UI)
 

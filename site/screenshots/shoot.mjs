@@ -9,7 +9,7 @@
 // network: every request outside the two local hosts is refused.
 
 import { axeChecks, baseline, fitReport, layoutChecks, stableChecks } from './checks.mjs'
-import { measureSidePanels, senseAnswers, shootRollSense } from './side-panels.mjs'
+import { measureSidePanels, senseAnswers, shootRollSense, touchMeasure } from './side-panels.mjs'
 import { readFile } from 'node:fs/promises'
 import { existsSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
@@ -388,7 +388,7 @@ const TRIP_QUEUES = (() => {
 })()
 const NO_QUEUES = { print: [], aside: [] }
 
-async function open({ scenario, language, theme, width = Number(process.env.DEMO_WIDTH) || 1440, height = 900, scale = 2, tabs = false, source = trip, queues, mode = 'professional', ui = {}, update = null, settingsPatch = null, fault = null, verdict = null, os = process.env.DEMO_OS }) {
+async function open({ scenario, language, theme, width = Number(process.env.DEMO_WIDTH) || 1440, height = 900, scale = 2, tabs = false, source = trip, queues, mode = 'professional', ui = {}, update = null, settingsPatch = null, fault = null, verdict = null, os = process.env.DEMO_OS, touch = null }) {
   const { dump } = source
   // DEMO_WIDTH=1000 checks narrow windows (the screenshots for the site stay at 1440).
   const context = await browser.newContext({
@@ -396,7 +396,7 @@ async function open({ scenario, language, theme, width = Number(process.env.DEMO
     deviceScaleFactor: scale,
     colorScheme: theme,
     // WebView2-style image URLs (http://fotothumb.localhost), which a test browser can serve.
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36', ...touch?.context, // touch: an iPhone (touch-measure.mjs)
     locale: { vi: 'vi-VN', hu: 'hu-HU', de: 'de-DE', ja: 'ja-JP', ko: 'ko-KR' }[language] ?? 'en-GB',
   })
   await context.route('**/*', async (route) => {
@@ -442,7 +442,7 @@ async function open({ scenario, language, theme, width = Number(process.env.DEMO
   await context.addInitScript(bridge, { fixtures: source.fixtures, scenario, language, os, tabs, queues: queues ?? (source === trip ? TRIP_QUEUES : NO_QUEUES), mode, ui, update, settingsPatch, verdict, profile: { tabRules: PROFILE.tabRules, tabElse: PROFILE.tabElse, exportName: PROFILE.exportName, recent: PROFILE.recent, book: PROFILE.book } })
   const page = await context.newPage()
   page.on('pageerror', (e) => console.error('page error:', e.message))
-  await page.goto('http://app.localhost/')
+  await page.goto('http://app.localhost/').then(() => touch && page.addStyleTag({ content: touch.style }))
   // The gallery shows thumbnails; Simple mode a preview, Collage mode sheets (FR-048).
   // A part broken on purpose may be the one with the photos (UI-STATE-010).
   if (!fault) await page.waitForSelector('img[src*="/thumb/"], img[src*="/preview/"], img[src*="/sheet/"]')
@@ -691,8 +691,7 @@ async function measure(page, rootSel) {
     const cardGap = set([...new Set(sections.map((s) => s.parentElement))].flatMap((p) => gaps(p).filter((g) => g >= 0)))
     const bodies = sections.map((s) => s.querySelector(':scope > div > div > div')).filter(Boolean).filter(vis)
     const blockGap = set(bodies.flatMap(gaps))
-    // A Field's label and control: its gap is the `field` density token (STYLE_RULE §4).
-    const fields = [...root.querySelectorAll('section .space-y-field')].filter(vis)
+    const fields = [...root.querySelectorAll('section .space-y-field')].filter(vis) // a Field: the `field` density token
     const fieldGap = set(fields.flatMap(gaps))
     const odd = fields.filter((f) => gaps(f).some((g) => g > 7)).map((f) => f.textContent.slice(0, 40))
     const ctl = (sel) => set([...root.querySelectorAll(`section ${sel}`)].filter(vis).map((e) => r(e.getBoundingClientRect().height)))
@@ -1230,6 +1229,7 @@ async function measurePanels() {
   }
 }
 
+if (process.env.TOUCH) await touchMeasure({ open, outDir }).then(() => browser.close()).then(() => process.exit())
 if (process.env.MEASURE) {
   await measurePanels()
   // FR-125: what a translation made smaller or cut, for the translator (never a failure).

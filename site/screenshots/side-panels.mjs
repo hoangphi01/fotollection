@@ -4,6 +4,8 @@
 // of shoot.mjs (red in CODE_HEALTH, FR-139): shoot.mjs hands over the helpers it owns.
 import path from 'node:path'
 
+export { touchMeasure } from './touch-measure.mjs'
+
 /** IPC answers for RollSense's calendar and the home time, run in the page before the bridge,
  * which takes them in (`window.__senseAnswers`). */
 export function senseAnswers() {
