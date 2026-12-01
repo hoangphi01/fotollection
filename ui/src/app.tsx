@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { GalleryHorizontalEnd, Images, ScanSearch, Sparkles, Square } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KeysInfo } from '@/components/layout/keys-info'
 import { useStartupNotice } from '@/features/startup/use-startup-notices'
@@ -9,37 +9,29 @@ import { ErrorNotice, NoticeStack } from '@/components/layout/notice-stack'
 import { ToolbarButton } from '@/components/forms/toolbar-button'
 import { SegmentedToggle } from '@/components/forms/segmented-toggle'
 import { GroupsView } from '@/features/best-shot/groups-view'
-import { useBestShots } from '@/features/best-shot/use-best-shots'
 import { CullFilterBar } from '@/features/culling/cull-filter-bar'
 import { ALL_PHOTOS } from '@/features/culling/filter'
 import { showExportDialog } from '@/features/export/use-export-dialog'
-import { commands, events, type CullFilter, type OpenPhoto, type SortPick } from '@/ipc/bindings'
+import { commands, events, type OpenPhoto } from '@/ipc/bindings'
 import { LibraryEmptyState } from '@/features/library/library-empty-state'
-import { useGallerySections } from '@/features/rollsense/use-gallery-sections'
 import { LibraryGrid } from '@/features/library/library-grid'
 import { TaskProgressBar } from '@/features/library/task-progress-bar'
 import { useTaskProgress } from '@/features/library/use-task-progress'
 import { LibrarySidebar } from '@/features/library/library-sidebar'
 import { SelectionBar } from '@/features/library/selection-bar'
 import { DatePlaceDialog } from '@/features/places/date-place-dialog'
-import { useLibrary } from '@/features/library/use-library'
 import { SettingsPanel } from '@/features/settings/settings-panel'
-import { useRenderSettings } from '@/features/settings/use-render-settings'
 import { useLanguage } from '@/features/settings/use-language'
 import { useMotion } from '@/features/settings/use-motion'
 import { usePresence } from '@/lib/motion'
-import { useFrameConfig } from '@/features/frame/use-frame-config'
-import { useFonts } from '@/features/fonts/use-fonts'
 import { ExportDialog } from '@/features/export/export-dialog'
-import { useExport } from '@/features/export/use-export'
-import { useHistory } from '@/features/history/use-history'
 import { PreviewDialog } from '@/features/viewer/preview-dialog'
 import { QuickPreview } from '@/features/viewer/quick-preview'
 import { useQuickPreview } from '@/features/viewer/use-quick-preview'
 import { TitleBar } from '@/features/window/title-bar'
 import { NewProjectDialog, RelinkDialog, UnsavedDialog } from '@/features/project/project-dialogs'
-import { useProject } from '@/features/project/use-project'
 import { useStartupScreen } from '@/features/startup/use-startup-screen'
+import { useWorkspace } from '@/features/shell/use-workspace'
 import { useOpenWith } from '@/features/open-with/use-open-with'
 import { CameraSessionBanner } from '@/features/capture/camera-session-banner'
 import { CaptureDialog } from '@/features/capture/capture-dialog'
@@ -47,8 +39,6 @@ import { ConnectCameraButton } from '@/features/capture/connect-camera-button'
 import { DiscardSessionDialog, type SessionChoice } from '@/features/capture/discard-session-dialog'
 import { useCapture } from '@/features/capture/use-capture'
 import { SelectModeButton } from '@/features/library/select-mode-button'
-import { useSelectMode } from '@/features/library/use-select-mode'
-import { useAppMode } from '@/features/modes/use-app-mode'
 import { useModeShortcuts } from '@/features/modes/use-mode-shortcuts'
 import { SettingsWindow } from '@/features/settings-window/settings-window'
 import { UpdatePopup } from '@/features/about/update-popup'
@@ -62,7 +52,6 @@ import { useSettingsShortcut } from '@/features/settings-window/use-settings-win
 import { CollagePanel } from '@/features/collage/collage-panel'
 import { CollageView } from '@/features/collage/collage-view'
 import { tickedSheets } from '@/features/collage/sheet-cells'
-import { useCollage } from '@/features/collage/use-collage'
 import { SimplePanel } from '@/features/simple/simple-panel'
 import { SimpleView } from '@/features/simple/simple-view'
 import { RemoveButton } from '@/components/forms/danger-button'
@@ -71,9 +60,7 @@ import { FitText } from '@/components/forms/fit-text'
 import { PickChip } from '@/features/rollsense/pick-chip'
 import { RollSensePanel } from '@/features/rollsense/rollsense-panel'
 import { SenseBar } from '@/features/rollsense/sense-bar'
-import { useRollSense } from '@/features/rollsense/use-rollsense'
 import { SortingQueueMenu } from '@/features/rollsense/sorting-queue-menu'
-import { sameScope, useSortingQueue } from '@/features/rollsense/use-sorting-queue'
 
 /** No ticks: outside select mode a right click acts on the photo clicked (FR-148). */
 const NO_TICKS: ReadonlySet<number> = new Set()
@@ -84,67 +71,12 @@ export function App() {
   // The language applies in every mode, not only where its picker is (FR-020).
   useLanguage()
   useMotion()
-  // Simple mode shows one photo at a time and few settings (FR-048).
-  const { mode, setMode } = useAppMode()
-  useModeShortcuts(setMode)
   useSettingsShortcut()
   useManualMenu()
-  const simple = mode === 'simple'
-  const collageMode = mode === 'collage'
-  const [filter, setFilterState] = useState<CullFilter>(ALL_PHOTOS)
-  const [view, setView] = useState<'photos' | 'groups' | 'rollsense'>('photos')
-  // RollSense (FR-141, ADR-0057, owner 2026-11-18): its pick narrows Pro's grid in Photos too,
-  // so what was picked is edited, exported and printed; the toolbar's chip always names it and
-  // clears it. Session state only, never saved in the project.
-  const [picks, setPicks] = useState<SortPick[]>([])
-  const rollsense = mode === 'professional' && view === 'rollsense'
-  // Pro's own filter, the pick within it: what the grid, the preview, colour and export take.
-  const proFilter: CullFilter = { ...filter, sort: picks }
-  // Simple and Collage follow the sidebar only (folders, basket, set aside); Pro's star and
-  // flag filters and RollSense's pick stay in Pro, where they can be seen and cleared.
-  const viewFilter: CullFilter = mode === 'professional' ? proFilter : { ...filter, flag: 'all', minRating: 0 }
-  const { photos, total, folders, queueCounts, customStamps, thumbVersions, lastImport, error, importFolder, refresh, removeFolder } =
-    useLibrary(viewFilter)
-  // The grid's headers under RollSense's time picks (FR-141 C2).
-  const grid = useGallerySections(viewFilter, photos)
-  const { settings, revision: renderRevision, update, reload } = useRenderSettings()
-  // Render and frame changes bump the same Rust counter; the newest one wins.
-  const [frameRevision, setFrameRevision] = useState(0)
-  const frame = useFrameConfig(setFrameRevision)
-  const history = useHistory()
-  const fonts = useFonts()
-  // One export job and destination for the settings panel and the preview (FR-055).
-  const exporter = useExport()
-  const project = useProject()
-  const bestShots = useBestShots()
-  // RollSense's queue, as Rust keeps it (owner, 2026-11-20): one store for the bar, its list
-  // and the folder rows.
-  const sortingQueue = useSortingQueue()
-  const sense = useRollSense(filter.folders ?? [], rollsense, sortingQueue)
-  // RollSense reading: the window stays free and the cards fill as it reads; the red stop on
-  // the progress bar ends it, keeps nothing and goes back to Photos (owner, 2026-11-18).
-  const sorting = sense.running
-  const cancelSorting = () => {
-    sense.cancel()
-    setPicks([])
-    setView('photos')
-  }
-  // The scope being read stops and the next waiting one starts; when it was the one shown,
-  // RollSense keeps nothing of it and goes back to Photos, as before.
-  const stopSorting = () => {
-    const shown = sortingQueue?.running && sameScope(sortingQueue.running.folders, filter.folders ?? [])
-    void commands.stopSorting()
-    if (shown) {
-      setPicks([])
-      setView('photos')
-    }
-  }
-  // A scope's words: its folders' names, or the Workspace.
-  const scopeName = (ids: number[]) =>
-    ids.length === 0 ? t('library.allPhotos') : ids.map((id) => folders.find((f) => f.id === id)?.name ?? '').filter(Boolean).join(', ')
-  const waitingCount = sortingQueue?.waiting.length ?? 0
-  // The folder being read; the folders waiting are the list's button beside it.
-  const sortingDetail = sortingQueue?.running ? scopeName(sortingQueue.running.folders) : undefined
+  const {
+    mode, setMode, simple, collageMode, filter, setFilter, view, setView, picks, setPicks, rollsense, proFilter, viewFilter, photos, total, folders, queueCounts, customStamps, thumbVersions, lastImport, error, importFolder, refresh, removeFolder, grid, settings, update, reload, frame, history, fonts, exporter, project, bestShots, sortingQueue, sense, sorting, cancelSorting, stopSorting, scopeName, waitingCount, sortingDetail, revision, collage, setSelected, viewing, setViewing, current, select, senseTargets, selectMode, ticked, scopedShots, open,
+  } = useWorkspace(() => document.querySelector('[data-quick-preview]') !== null)
+  useModeShortcuts(setMode)
   // Tethered capture (FR-062, FR-063): the capture screen and the session tabs.
   // The camera went away by itself (unplugged, turned off): show the session's tab, as
   // closing the capture screen does (ADR-0028).
@@ -153,73 +85,15 @@ export function App() {
   const [discarding, setDiscarding] = useState<number | null>(null)
   // The Relink dialog opens by itself after Open; "Later" hides it until the next project.
   const [relinkHiddenFor, setRelinkHiddenFor] = useState<number | null>(null)
-  const revision = Math.max(renderRevision, frameRevision, history.revision)
-  // Two photos on one print (FR-035): the sheets of the photos shown.
-  const collage = useCollage(viewFilter, revision, collageMode)
-  const [selected, setSelected] = useState(0)
-  const [viewing, setViewing] = useState(false)
-  // A rating or flag change can drop the current photo out of the filter; stay in range.
-  const current = Math.max(0, Math.min(selected, photos.length - 1))
-  // Select mode (FR-050), like the Select button on an iPhone: photos are ticked by id.
   const [hovered, setHovered] = useState<number | null>(null)
-  // Esc closes Quick-preview first, and only then leaves select mode.
-  const select = useSelectMode(photos, () => document.querySelector('[data-quick-preview]') !== null)
-  // What RollSense's actions take: the photos ticked in select mode, else those the pick shows.
-  const senseTargets = select.checked.size > 0 ? photos.filter((p) => select.checked.has(p.id)).map((p) => p.id) : photos.map((p) => p.id)
-  const selectMode = select.active
-  // Copy, paste and reset of develop settings (FR-097): one set of keys and menu items, the
-  // ticked photos for a paste to many.
-  const ticked = useMemo(() => [...select.checked], [select.checked])
   useSettingsKeys(ticked, mode === 'collage')
   const { copied, target: shownPhoto } = useSettingsCopy()
   /** The ticked photos whose date and place are being set (FR-032). */
   const [datePlaceIds, setDatePlaceIds] = useState<number[] | null>(null)
-  // Ticks follow the user across folder tabs (FR-056), so photos from several folders can be
-  // gathered in one go; any other change of view starts again with none.
-  const setFilter = (next: CullFilter, keepTicks = false) => {
-    setFilterState(next)
-    setSelected(0)
-    // Another tab while RollSense is shown: back to Photos, its picks dropped; a press reads the
-    // new tab (owner, 2026-11-18: the button stayed pressed while nothing read the new folder).
-    // A folder ticked or unticked beside one kept stays in RollSense, over all the ticked ones.
-    // Another part of the library (basket, set aside, to delete) leaves RollSense too.
-    const was = filter.folders ?? []
-    const now = next.folders ?? []
-    const elsewhere = (next.queue ?? 'gallery') !== (filter.queue ?? 'gallery')
-    if (view === 'rollsense' && (elsewhere || (JSON.stringify(now) !== JSON.stringify(was) && !now.some((f) => was.includes(f))))) {
-      setView('photos')
-      setPicks([])
-    }
-    if (!keepTicks) select.reset()
-  }
   const quick = useQuickPreview(selectMode, photos.length, hovered, select.anchor ?? current, select.toggle)
   const quickPhoto = quick.index === null ? undefined : photos[quick.index]
   // Drawn for its fade out once released (FR-100).
   const quickShown = usePresence(quickPhoto ?? null)
-  // Another mode starts clean: no select mode, no preview, no Quick-preview left over from
-  // Pro (FR-048).
-  const [shownMode, setShownMode] = useState(mode)
-  if (shownMode !== mode) {
-    setShownMode(mode)
-    setViewing(false)
-    select.leave()
-  }
-
-  // Best-shot groups of the folders shown (FR-056): a group belongs to its first photo's folder.
-  const scopedShots = filter.folders?.length
-    ? {
-        ...bestShots,
-        groups: bestShots.groups.filter((g) => {
-          const folder = bestShots.photosById.get(g.id)?.folderId
-          return folder !== undefined && (filter.folders ?? []).includes(folder)
-        }),
-      }
-    : bestShots
-
-  const open = (index: number) => {
-    setSelected(index)
-    setViewing(true)
-  }
 
   // "Open with" (FR-054): the photo's folder tab, then its preview once that folder's photos
   // are listed (an older list would give the wrong index).
