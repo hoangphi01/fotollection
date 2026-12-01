@@ -27,9 +27,9 @@ export function SwitchField({ icon, label, checked, onChange, disabled, children
   const id = useId()
   const open = checked || !!alwaysOpen
   return (
-    <div className="space-y-1.5 [--stack-gap:--spacing(1.5)]">
+    <div className="space-y-field [--stack-gap:var(--spacing-field)]">
       <div className="flex items-center justify-between gap-2">
-        <Label htmlFor={id} className="flex items-center gap-2 text-sm font-normal [&_svg]:size-4 [&_svg]:text-muted-foreground">
+        <Label htmlFor={id} className="flex items-center gap-2 text-sm font-normal [&_svg]:size-icon [&_svg]:text-muted-foreground">
           {icon}
           {label}
         </Label>

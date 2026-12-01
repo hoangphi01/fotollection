@@ -31,7 +31,7 @@ type FieldProps = {
  */
 export function Field({ label, htmlFor, hint, children }: FieldProps) {
   return (
-    <div className="space-y-1.5 [--stack-gap:--spacing(1.5)]">
+    <div className="space-y-field [--stack-gap:var(--spacing-field)]">
       {label && <FieldLabel htmlFor={htmlFor}>{label}</FieldLabel>}
       {children}
       {hint && <Hint>{hint}</Hint>}
@@ -41,7 +41,7 @@ export function Field({ label, htmlFor, hint, children }: FieldProps) {
 
 /** A small form inside a card (a custom size being added): its own tinted box, fields 12 px apart. */
 export function Inset({ children }: { children: ReactNode }) {
-  return <div className="space-y-3 rounded-lg border bg-muted/30 p-3 [--stack-gap:--spacing(3)]">{children}</div>
+  return <div className="space-y-block rounded-lg border bg-muted/30 p-inset [--stack-gap:var(--spacing-block)]">{children}</div>
 }
 
 /** A fact and its value on one line, the value at the right (a print's DPI, how it is cropped). */
@@ -60,7 +60,7 @@ export function ValueRow({ label, icon, children }: { label: ReactNode; icon?: R
 /** Rows that each hold a control (a camera's clock, a place's name, an address), 12 px apart as
  * every row of controls (STYLE_RULE §4). */
 export function RowList({ children }: { children: ReactNode }) {
-  return <ul className="space-y-3">{children}</ul>
+  return <ul className="space-y-block">{children}</ul>
 }
 
 /** Lines of facts about a photo, 4 px apart, as an info card shows them. */
@@ -70,7 +70,7 @@ export function FactLines({ children }: { children: ReactNode }) {
 
 /** Blocks spaced as a card spaces them, 12 px, where no card holds them (a panel's footer). */
 export function Stack({ children }: { children: ReactNode }) {
-  return <div className="space-y-3 [--stack-gap:--spacing(3)]">{children}</div>
+  return <div className="space-y-block [--stack-gap:var(--spacing-block)]">{children}</div>
 }
 
 /**

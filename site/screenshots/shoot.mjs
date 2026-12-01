@@ -691,7 +691,8 @@ async function measure(page, rootSel) {
     const cardGap = set([...new Set(sections.map((s) => s.parentElement))].flatMap((p) => gaps(p).filter((g) => g >= 0)))
     const bodies = sections.map((s) => s.querySelector(':scope > div > div > div')).filter(Boolean).filter(vis)
     const blockGap = set(bodies.flatMap(gaps))
-    const fields = [...root.querySelectorAll('section .space-y-1\\.5')].filter(vis)
+    // A Field's label and control: its gap is the `field` density token (STYLE_RULE §4).
+    const fields = [...root.querySelectorAll('section .space-y-field')].filter(vis)
     const fieldGap = set(fields.flatMap(gaps))
     const odd = fields.filter((f) => gaps(f).some((g) => g > 7)).map((f) => f.textContent.slice(0, 40))
     const ctl = (sel) => set([...root.querySelectorAll(`section ${sel}`)].filter(vis).map((e) => r(e.getBoundingClientRect().height)))

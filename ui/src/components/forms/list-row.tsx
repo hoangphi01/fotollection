@@ -20,7 +20,7 @@ export const CHOSEN_ROW = 'bg-accent font-medium text-accent-foreground row-chos
  * list's own rows both take it from here.
  */
 // Only the row's own icon (a direct child): never a checkbox's tick or a button inside it.
-export const ROW_LAYOUT = 'gap-2 px-2 text-sm [&>svg]:size-4! [&>svg]:shrink-0'
+export const ROW_LAYOUT = 'gap-2 px-2 text-sm [&>svg]:size-icon! [&>svg]:shrink-0'
 export const ROW_ICON = (chosen: boolean) => (chosen ? '[&>svg]:text-primary' : '[&>svg]:text-muted-foreground')
 /** The row under the pointer: the ghost button's wash, so every list reacts the same. */
 export const ROW_HOVER = 'motion-control hover:bg-muted dark:hover:bg-muted/50'
@@ -58,7 +58,7 @@ export function ListRow({ icon, children, trailing, chosen = false, current = 't
       )}
       onClick={onClick}
     >
-      {icon ?? <span className="size-4 shrink-0" aria-hidden />}
+      {icon ?? <span className="size-icon shrink-0" aria-hidden />}
       {/* Words fit as a button's do (FR-125); other content keeps the row's own cut. */}
       {typeof children === 'string' ? (
         <span className="flex min-w-0 flex-1 text-left">

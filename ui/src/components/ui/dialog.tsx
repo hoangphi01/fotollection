@@ -91,7 +91,7 @@ function DialogContent({
                 deepens to burgundy under the pointer, in both themes. */}
             <Button
               variant="destructive"
-              className="absolute top-4 right-4 size-8 rounded-md [--lip:3px] compact:top-[calc(var(--safe-top)+1rem)]"
+              className="absolute top-4 right-4 size-control rounded-md [--lip:3px] compact:top-[calc(var(--safe-top)+1rem)]"
               size="icon-sm"
             >
               <XIcon

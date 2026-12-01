@@ -49,7 +49,7 @@ export function ToolbarButton({
         aria-busy={busy || undefined}
         disabled={disabled || busy}
         className={cn(
-          'w-8 px-0',
+          'w-control px-0',
           !iconOnly && (labelFrom === '5xl' ? '@5xl:w-auto @5xl:pr-2.5 @5xl:pl-1.5' : '@3xl:w-auto @3xl:pr-2.5 @3xl:pl-1.5'),
           className,
         )}

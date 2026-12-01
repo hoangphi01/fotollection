@@ -86,7 +86,7 @@ export function MenuSub({ icon, label, children }: { icon: ReactNode; label: str
             }
           }}
         >
-          <ListRow icon={icon} trailing={<ChevronRight className="ml-auto size-4 text-muted-foreground" />} onClick={() => show(true)}>
+          <ListRow icon={icon} trailing={<ChevronRight className="ml-auto size-icon text-muted-foreground" />} onClick={() => show(true)}>
             {label}
           </ListRow>
         </div>

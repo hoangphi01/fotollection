@@ -134,6 +134,20 @@
     /* The smallest type, for badges on thumbnails: one size instead of 10 and 11 px. */
     --text-2xs: 0.6875rem;
     --text-2xs--line-height: 1.5; /* room for Vietnamese marks on two lines, as text-xs (LESSONS) */
+
+    /* Density tokens (D-028 in the iOS repo): the measures the blocks share, read as
+       `h-control`, `size-icon`, `p-inset`… so a touch device sets them once (STYLE_RULE §4).
+       On the desktop each equals the literal it replaced; for now each still follows the
+       spacing step, so a touch device keeps its ×1.375 until its own values come (slice 1). */
+    --spacing-control: calc(var(--spacing) * 8); /* a button, input, select, toggle: 32 */
+    --spacing-hit: calc(var(--spacing) * 8); /* the tap area: = control on the desktop */
+    --spacing-row: calc(var(--spacing) * 8); /* a list or menu row: 32 */
+    --spacing-icon: calc(var(--spacing) * 4); /* an icon in a control: 16 */
+    --spacing-field: calc(var(--spacing) * 1.5); /* a label to its control: 6 */
+    --spacing-block: calc(var(--spacing) * 3); /* between a card's blocks: 12 */
+    --spacing-inset: calc(var(--spacing) * 3); /* a card's inset: 12 */
+    --spacing-card-head: calc(var(--spacing) * 11); /* a card's header: 44 */
+    --spacing-bar: calc(var(--spacing) * 12); /* a bar of actions: 48 */
 }
 
 /* Touch density (STYLE_RULE §4, MOBILE_STYLE_RULE §3): every block is sized on Tailwind's scale,
