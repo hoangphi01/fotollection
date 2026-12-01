@@ -16,6 +16,7 @@ type Checked = ReadonlySet<number>
 const TILE = 168
 const GAP = 8
 /** A section's header row (FR-141 C2, `GridSectionHeader`), 8 px of it the gap to its photos. */
+// TODO(M2): touch density (index.css) makes the header taller; read this from it on touch.
 const HEADER = 32
 
 /** A row of the grid: a section's header, or photos `start` to `end` (exclusive). */

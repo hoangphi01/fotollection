@@ -40,6 +40,10 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+/* Phones and tablets only (lib/device.ts sets both attributes on touch devices, never on the
+   desktop): `touch:` for any of them, `compact:` for a phone's width (< 600). */
+@custom-variant touch (&:where([data-device='touch'] *));
+@custom-variant compact (&:where([data-width='compact'] *));
 
 @theme inline {
     /* The folder list and the tools panel, the same width (STYLE_RULE §4); 300 px since the
@@ -116,9 +120,6 @@
        (owner, 2026-11-06, with Be Vietnam Pro). */
     --text-xs--line-height: 1.5;
     --text-sm--line-height: 1.5;
-    /* The smallest type, for badges on thumbnails: one size instead of 10 and 11 px. */
-    --text-2xs: 0.6875rem;
-    --text-2xs--line-height: 1.5; /* room for Vietnamese marks on two lines, as text-xs (LESSONS) */
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -126,6 +127,29 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Not inline, so touch devices can raise it (below): an inline token is written as a literal. */
+@theme {
+    /* The smallest type, for badges on thumbnails: one size instead of 10 and 11 px. */
+    --text-2xs: 0.6875rem;
+    --text-2xs--line-height: 1.5; /* room for Vietnamese marks on two lines, as text-xs (LESSONS) */
+}
+
+/* Touch density (STYLE_RULE §4, MOBILE_STYLE_RULE §3): every block is sized on Tailwind's scale,
+   so one step and the type sizes make them fit a finger, no block touched: a 32 px control
+   becomes 44, a 12 px gap 16.5, body text 16 (no zoom into a field). The desktop never has
+   `data-device`, so it keeps every measure. The safe areas are the notch and home indicator. */
+:root[data-device='touch'] {
+    --spacing: 0.34375rem;
+    --text-2xs: 0.75rem;
+    --text-xs: 0.875rem;
+    --text-sm: 1rem;
+    --text-base: 1.125rem;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
 }
 
 :root {
@@ -463,6 +487,19 @@
     }
   html {
     @apply font-sans;
+    }
+  /* A phone or tablet: no bounce past the page's end, no long-press callout or tap flash, no
+     double-tap zoom; fields keep their callout (paste). */
+  :root[data-device='touch'],
+  :root[data-device='touch'] body {
+    overscroll-behavior: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    }
+  :root[data-device='touch'] :is(input, textarea, .selectable) {
+    -webkit-touch-callout: default;
     }
   /* Thin scroll bars in the theme colour, like the website's (STYLE_RULE §4). WKWebView
      and WebView2 both read these; the track stays clear so card outlines are not cut. */

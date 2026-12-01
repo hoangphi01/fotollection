@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { isTouchDevice } from '@/lib/device'
 import { motionMs } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -53,6 +54,8 @@ export function HintLayer() {
       gone = window.setTimeout(() => setShown((s) => (s && 'leaving' in s ? null : s)), motionMs('motion-base-out'))
     }
     const over = (e: Event) => {
+      // A tap is a pointerover too: on touch it would leave the hint standing after the tap.
+      if (isTouchDevice && e.type === 'pointerover') return
       const el = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-hint]') : null
       if (el === target) return
       leave()

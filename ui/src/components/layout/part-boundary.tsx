@@ -86,7 +86,7 @@ export class AppBoundary extends Component<{ children: ReactNode }, { failed: bo
 function AppFailed() {
   const { t } = useTranslation()
   return (
-    <div data-slot="app-failed" className="flex h-screen items-center justify-center bg-background p-8">
+    <div data-slot="app-failed" className="flex h-screen touch:h-dvh items-center justify-center bg-background p-8">
       <div className="w-full max-w-md">
         <PanelNote
           icon={<TriangleAlert />}

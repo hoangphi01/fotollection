@@ -184,7 +184,7 @@ ui/                      † # Vite + React + TS frontend (npm workspace member)
     i18n/                † # i18next setup + typed keys (FR-020, ADR-0015); `LANGUAGES`, the one description of each language; pseudo.ts, the pseudo-locale en-XA of a `VITE_PSEUDO=1` build (FR-125); [LOCALIZATION.md](LOCALIZATION.md)
     locales/             † # en.json (default), de.json, hu.json, ja.json, ko.json, vi.json — bundled, never fetched
     ipc/bindings.ts      † # GENERATED from Rust types — do not edit
-    lib/                 † # small UI utilities (theme sync, shadcn's cn re-export; scroll-anchor.ts keeps what the user looks at in a side panel when content above it grows; manual.ts splits the bundled USER_GUIDE into chapters, FR-110)
+    lib/                 † # small UI utilities (theme sync, shadcn's cn re-export; scroll-anchor.ts keeps what the user looks at in a side panel when content above it grows; manual.ts splits the bundled USER_GUIDE into chapters, FR-110; device.ts marks a phone or tablet on <html>, data-device and data-width, before React draws, for the touch density of index.css, STYLE_RULE §4)
     index.css            † # Tailwind layers + shadcn theme tokens (CSS variables)
 scripts/                 † # bootstrap, clean, check-docs, release.sh (RELEASE.md §4), small-icons.py (≤ 64 px icons from assets/logo-small.png), text-widths.mjs (the dry check of translations' widths, FR-125)
 site/                    † # the website (Eleventy, GitHub Pages, ADR-0049; nine languages from _data/languages.yml); screenshots/ makes its images from the real app on CC0 demo photos (site/README.md)

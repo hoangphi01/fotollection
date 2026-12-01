@@ -1404,6 +1404,10 @@
     "next": "Tiếp"
   },
   "welcome": {
+    "phone": {
+      "title": "Ảnh của bạn",
+      "text": "Chọn một việc ở màn Home rồi chọn ảnh. Ảnh ở lại trên máy: không tải lên."
+    },
     "newSettings": "Cài đặt mới",
     "done": "Xong",
     "title": "Chào mừng",
@@ -1700,10 +1704,12 @@
   "homeZone": {
     "label": "Giờ nhà",
     "computer": "Theo máy tính",
+    "device": "Theo thiết bị",
     "other": "Nơi khác",
     "search": "Nước hoặc thành phố",
     "readIn": "Giờ máy ảnh không ghi múi giờ được đọc theo {{zone}}.",
-    "differs": "Máy tính đang đặt múi giờ {{zone}}."
+    "differs": "Máy tính đang đặt múi giờ {{zone}}.",
+    "differsDevice": "Thiết bị đang đặt múi giờ {{zone}}."
   },
   "photoMenu": {
     "open": "Mở trong xem trước",

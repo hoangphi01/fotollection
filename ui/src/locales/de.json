@@ -1455,6 +1455,10 @@
     "next": "Weiter"
   },
   "welcome": {
+    "phone": {
+      "title": "Deine Fotos",
+      "text": "Wähle auf der Startseite eine Aufgabe, dann ihre Fotos. Sie bleiben auf diesem Gerät: Nichts wird hochgeladen."
+    },
     "newSettings": "Neue Einstellungen",
     "done": "Fertig",
     "title": "Willkommen",
@@ -1770,10 +1774,12 @@
   "homeZone": {
     "label": "Heimatzeit",
     "computer": "Dieser Computer",
+    "device": "Dieses Gerät",
     "other": "Anderer Ort",
     "search": "Land oder Stadt",
     "readIn": "Uhren ohne Zeitzone gelten in {{zone}}.",
-    "differs": "Dieser Computer ist auf {{zone}} eingestellt."
+    "differs": "Dieser Computer ist auf {{zone}} eingestellt.",
+    "differsDevice": "Dieses Gerät ist auf {{zone}} eingestellt."
   },
   "photoMenu": {
     "open": "In der Vorschau öffnen",

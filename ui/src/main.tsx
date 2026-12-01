@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
+// First: a phone or tablet is marked on <html> before anything draws (lib/device.ts).
+import '@/lib/device'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HintLayer } from '@/components/layout/hint-layer'

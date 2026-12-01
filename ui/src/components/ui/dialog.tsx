@@ -70,7 +70,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 lifted-strong text-sm text-popover-foreground ring-1 ring-foreground/10 outline-none sm:max-w-lg data-open:animate-in data-open:motion-in-slow data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:motion-out-slow data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 lifted-strong text-sm text-popover-foreground ring-1 ring-foreground/10 outline-none sm:max-w-lg data-open:animate-in data-open:motion-in-slow data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:motion-out-slow data-closed:fade-out-0 data-closed:zoom-out-95 compact:inset-0 compact:h-dvh compact:w-full compact:max-w-none compact:translate-x-0 compact:translate-y-0 compact:content-start compact:overflow-y-auto compact:rounded-none compact:pt-[calc(var(--safe-top)+1rem)] compact:pb-[calc(var(--safe-bottom)+1rem)]",
           className
         )}
         onPointerDownOutside={(e) => {
@@ -91,7 +91,7 @@ function DialogContent({
                 deepens to burgundy under the pointer, in both themes. */}
             <Button
               variant="destructive"
-              className="absolute top-4 right-4 size-8 rounded-md [--lip:3px]"
+              className="absolute top-4 right-4 size-8 rounded-md [--lip:3px] compact:top-[calc(var(--safe-top)+1rem)]"
               size="icon-sm"
             >
               <XIcon

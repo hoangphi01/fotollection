@@ -63,7 +63,7 @@ export function RowMenu({ label, menu, onOpenChange, children }: RowMenuProps) {
               size="icon-sm"
               aria-label={label}
               data-hint={label}
-              className="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
+              className="opacity-0 group-hover/row:opacity-100 touch:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
             >
               <MoreHorizontal />
             </Button>

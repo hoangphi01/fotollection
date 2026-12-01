@@ -1455,6 +1455,10 @@
     "next": "Tovább"
   },
   "welcome": {
+    "phone": {
+      "title": "A fotóid",
+      "text": "Válassz egy feladatot a Kezdőlapon, majd a fotóit. A fotók az eszközön maradnak: semmi sem töltődik fel."
+    },
     "newSettings": "Új beállítások",
     "done": "Kész",
     "title": "Üdvözlünk",
@@ -1770,10 +1774,12 @@
   "homeZone": {
     "label": "Otthoni idő",
     "computer": "Ez a számítógép",
+    "device": "Ez az eszköz",
     "other": "Másik hely",
     "search": "Ország vagy város",
     "readIn": "Az időzóna nélküli órák időzónája: {{zone}}.",
-    "differs": "A számítógép időzónája: {{zone}}."
+    "differs": "A számítógép időzónája: {{zone}}.",
+    "differsDevice": "Az eszköz időzónája: {{zone}}."
   },
   "photoMenu": {
     "open": "Megnyitás előnézetben",

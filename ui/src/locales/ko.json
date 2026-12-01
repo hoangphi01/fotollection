@@ -1455,6 +1455,10 @@
     "next": "다음"
   },
   "welcome": {
+    "phone": {
+      "title": "내 사진",
+      "text": "홈에서 작업을 고른 다음 사진을 선택하세요. 사진은 이 기기에 남고 업로드되지 않습니다."
+    },
     "newSettings": "새 설정",
     "done": "완료",
     "title": "환영합니다",
@@ -1762,10 +1766,12 @@
   "homeZone": {
     "label": "홈 시간",
     "computer": "이 컴퓨터",
+    "device": "이 기기",
     "other": "다른 장소",
     "search": "국가 또는 도시",
     "readIn": "시간대가 없는 시계는 {{zone}} 기준으로 읽습니다.",
-    "differs": "이 컴퓨터의 시간대는 {{zone}}입니다."
+    "differs": "이 컴퓨터의 시간대는 {{zone}}입니다.",
+    "differsDevice": "이 기기의 시간대는 {{zone}}입니다."
   },
   "photoMenu": {
     "open": "미리 보기에서 열기",

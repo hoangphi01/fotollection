@@ -101,10 +101,10 @@ export function ViewerFrame({
         onKeyDown={onKeyDown}
         onEscapeKeyDown={onEscapeKeyDown}
         className={cn(
-          'flex max-w-none gap-0 overflow-hidden p-0',
+          'flex max-w-none gap-0 overflow-hidden p-0 compact:flex-col compact:pt-(--safe-top) compact:pb-(--safe-bottom)',
           layout === 'window'
             ? // The whole window under the Windows title bar (`--titlebar`, FR-052), square.
-              'top-(--titlebar,0px) left-0 h-[calc(100vh-var(--titlebar,0px))] w-screen translate-x-0 translate-y-0 rounded-none ring-0 sm:max-w-none data-open:zoom-in-100 data-closed:zoom-out-100'
+              'top-(--titlebar,0px) left-0 h-[calc(100vh-var(--titlebar,0px))] touch:h-[calc(100dvh-var(--titlebar,0px))] w-screen translate-x-0 translate-y-0 rounded-none ring-0 sm:max-w-none data-open:zoom-in-100 data-closed:zoom-out-100'
             : 'h-[90vh] w-[95vw] sm:max-w-[min(1400px,95vw)]',
         )}
       >
@@ -112,7 +112,7 @@ export function ViewerFrame({
           // Cards spaced as the inspector's, 12 px (STYLE_RULE §4).
           <aside
             className={cn(
-              'flex w-panel shrink-0 flex-col border-r bg-background',
+              'flex w-panel shrink-0 flex-col border-r bg-background compact:hidden',
               sideOver && 'absolute inset-y-0 left-0 z-20 lifted-strong',
             )}
           >
@@ -132,14 +132,14 @@ export function ViewerFrame({
         <div className="flex min-w-0 flex-1 flex-col">
           {/* The row owns no border; with the inspector hidden, the close button sits at its end. */}
           {toolbar && (
-            <div className={cn('shrink-0 border-b bg-background', !panels && 'pr-10')}>
+            <div className={cn('shrink-0 border-b bg-background compact:pr-14', !panels && 'pr-10')}>
               <PartBoundary part="toolbar">{toolbar}</PartBoundary>
             </div>
           )}
           {/* Stage */}
           <div
             ref={stageRef}
-            className="group/stage relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-stage p-8"
+            className="group/stage relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-stage p-8 compact:p-2"
             onPointerDown={onStagePointerDown}
             onPointerMove={onStagePointerMove}
             onPointerUp={onStagePointerUp}
@@ -151,7 +151,7 @@ export function ViewerFrame({
         </div>
 
         {/* Inspector */}
-        <aside className={cn('flex w-panel shrink-0 flex-col border-l bg-background', !panels && 'hidden')}>
+        <aside className={cn('flex w-panel shrink-0 flex-col border-l bg-background compact:h-[45dvh] compact:w-full compact:border-t compact:border-l-0', !panels && 'hidden')}>
           {/* As tall as the toolbar row beside it, its line meeting the toolbar's (owner,
               2026-11-06: one line across the columns). */}
           <div className="box-content flex h-header shrink-0 flex-col justify-center gap-0.5 border-b px-4 pr-14">

@@ -1455,6 +1455,10 @@
     "next": "Next"
   },
   "welcome": {
+    "phone": {
+      "title": "Your photos",
+      "text": "Choose a job on Home, then pick its photos. They stay on this device: nothing is uploaded."
+    },
     "newSettings": "New settings",
     "done": "Done",
     "title": "Welcome",
@@ -1770,10 +1774,12 @@
   "homeZone": {
     "label": "Home time",
     "computer": "This computer",
+    "device": "This device",
     "other": "Another place",
     "search": "Country or city",
     "readIn": "Clocks without a zone are read in {{zone}}.",
-    "differs": "This computer is set to {{zone}}."
+    "differs": "This computer is set to {{zone}}.",
+    "differsDevice": "This device is set to {{zone}}."
   },
   "photoMenu": {
     "open": "Open in preview",

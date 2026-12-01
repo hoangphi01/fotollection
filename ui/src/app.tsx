@@ -306,9 +306,9 @@ export function App() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground select-none">
+    <div className="flex h-screen touch:h-dvh flex-col overflow-hidden touch:pt-(--safe-top) touch:pr-(--safe-right) touch:pb-(--safe-bottom) touch:pl-(--safe-left) bg-background text-foreground select-none">
       <TitleBar name={project.document.name ?? t('project.untitled')} />
-      <div className="flex min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1 compact:flex-col compact:overflow-y-auto">
       {/* The folder list fails alone (ADR-0048). */}
       <div className="contents">
       <PartBoundary part="folders">
@@ -350,7 +350,7 @@ export function App() {
       />
       </PartBoundary>
       </div>
-      <main className="flex min-w-0 flex-1 flex-col">
+      <main className="flex min-w-0 flex-1 flex-col compact:min-h-[70dvh]">
         <NoticeStack>
           {shownError && <ErrorNotice message={shownError} onDismiss={() => {
                 setDismissedError(shownError)
@@ -417,7 +417,7 @@ export function App() {
             {/* Sized by the space between the sidebars, not the window: labels collapse to
                 icons first, then the filters wrap to a second row. */}
             {/* Always one line (STYLE_RULE §4): filters are dropdowns, hints hide when narrow. */}
-            <div className="@container box-content flex h-header shrink-0 flex-nowrap items-center gap-2 overflow-hidden border-b px-4 text-sm">
+            <div className="@container box-content flex h-header shrink-0 flex-nowrap items-center gap-2 overflow-hidden compact:overflow-x-auto border-b px-4 text-sm">
               {/* Best shot's cluster: its two views and its button (owner, 2026-11-18). */}
               <SegmentedToggle<'photos' | 'groups'>
                 fit

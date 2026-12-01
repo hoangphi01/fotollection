@@ -2,15 +2,18 @@
 import { PartBoundary } from './part-boundary'
 import type { ReactNode } from 'react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
+import { isTouchDevice } from '@/lib/device'
+import { cn } from '@/lib/utils'
 
 type SettingsFrameProps = {
   open: boolean
   onClose: () => void
   /** The window's name, at the top of the list. */
   title: string
-  /** The list of sections (FR-086). */
+  /** The list of sections (FR-086); none: no left column (the welcome on a phone or tablet). */
   nav: ReactNode
   /** Under the list: the version. */
   navFooter?: ReactNode
@@ -32,6 +35,8 @@ type SettingsFrameProps = {
   closable?: boolean
   /** A new key starts the cards' scroll at the top (the manual's next chapter, FR-110). */
   scrollKey?: string
+  /** On a phone or tablet, a bar under the heading filling as the steps pass (the welcome). */
+  step?: { n: number; count: number }
 }
 
 /**
@@ -53,6 +58,7 @@ export function SettingsFrame({
   full = false,
   closable = true,
   scrollKey,
+  step,
 }: SettingsFrameProps) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && closable && onClose()}>
@@ -60,9 +66,9 @@ export function SettingsFrame({
         showCloseButton={closable}
         onEscapeKeyDown={(e) => !closable && e.preventDefault()}
         onPointerDownOutside={(e) => !closable && e.preventDefault()}
-        className="flex h-[90vh] w-[95vw] max-w-none gap-0 overflow-hidden p-0 sm:max-w-[min(1100px,95vw)]"
+        className="flex h-[90vh] w-[95vw] max-w-none gap-0 overflow-hidden p-0 sm:max-w-[min(1100px,95vw)] compact:flex-col compact:overflow-hidden compact:pt-(--safe-top) compact:pr-(--safe-right) compact:pb-(--safe-bottom) compact:pl-(--safe-left) compact:ring-0"
       >
-        <aside className="flex w-64 shrink-0 flex-col border-r bg-muted/40">
+        <aside className={cn('flex w-64 shrink-0 flex-col border-r bg-muted/40 compact:max-h-[30dvh] compact:w-full compact:border-r-0 compact:border-b', !nav && 'hidden')}>
           {/* Both columns' heads and feet share one height, so their lines meet as one line
               across the window (owner, 2026-11-06), as the gallery's do. */}
           <div className="flex h-header shrink-0 items-center px-4">
@@ -87,9 +93,10 @@ export function SettingsFrame({
             <DialogTitle className="truncate text-base">{heading}</DialogTitle>
             <DialogDescription className="truncate text-xs" data-hint={description}>{description}</DialogDescription>
           </div>
+          {step && isTouchDevice && <Progress value={(step.n / step.count) * 100} className="mx-4 mb-2 w-auto" />}
           <Separator />
           {full ? (
-            <div className="flex min-h-0 flex-1 flex-col gap-3 p-3">
+            <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 compact:overflow-y-auto">
               <PartBoundary part="settings">{children}</PartBoundary>
             </div>
           ) : (
@@ -102,7 +109,7 @@ export function SettingsFrame({
           {actions ? (
             <>
               <Separator />
-              <div className="flex h-14 shrink-0 items-center gap-2 px-3">{actions}</div>
+              <div className="flex h-14 shrink-0 items-center gap-2 px-3 compact:h-auto compact:py-2">{actions}</div>
             </>
           ) : footer ? (
             <>

@@ -30,7 +30,7 @@ export function LanguagePage() {
   const backdrop = (LANGUAGES[Math.max(chosen, 0)] ?? LANGUAGES[0])?.backdrop ?? 'en'
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border lifted">
+    <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 overflow-hidden rounded-lg border lifted compact:min-h-fit compact:justify-start compact:py-4">
       {/* A photo of the chosen language's country behind the greeting, softened so the words
           stay first (owner, 2026-11-15), as the other pages' pictures under frosted glass. */}
       <img
@@ -44,12 +44,12 @@ export function LanguagePage() {
         key={reduced ? 'still' : turn}
         lang={shown?.value}
         aria-hidden
-        className="motion-in-slow animate-in fade-in relative text-6xl leading-[1.6] font-semibold tracking-tight text-stage-ink drop-shadow-lg"
+        className="motion-in-slow animate-in fade-in relative text-6xl leading-[1.6] font-semibold compact:text-5xl compact:leading-tight tracking-tight text-stage-ink drop-shadow-lg"
       >
         {shown?.hello}
       </p>
       {/* Liquid glass (owner, 2026-11-15: "the blur a little lighter"): the photo shows through, its colours kept. */}
-      <div className="relative w-72 rounded-2xl border bg-background/40 p-2 backdrop-blur-lg backdrop-saturate-150 lifted">
+      <div className="relative w-72 rounded-2xl border bg-background/40 p-2 backdrop-blur-lg backdrop-saturate-150 lifted compact:w-full compact:max-w-sm">
         <ListRows>
           {LANGUAGES.map((l) => (
             <ListRow
@@ -64,7 +64,7 @@ export function LanguagePage() {
         </ListRows>
       </div>
       {/* The home time (FR-145): the computer's, or a place's. */}
-      <div className="relative w-72 rounded-2xl border bg-background/40 p-3 backdrop-blur-lg backdrop-saturate-150 lifted">
+      <div className="relative w-72 rounded-2xl border bg-background/40 p-3 backdrop-blur-lg backdrop-saturate-150 lifted compact:w-full compact:max-w-sm">
         <HomeZoneSetting />
       </div>
     </div>

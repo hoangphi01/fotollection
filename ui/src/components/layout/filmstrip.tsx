@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 
 /** An open strip with its header line, less its own line: 28 px of header, 96 px of cells. The
  * viewer's footer beside it keeps this height, open or folded (owner, 2026-11-07). */
+// TODO(M2): touch density (index.css) makes the strip taller; follow it on touch.
 export const STRIP_OPEN = 124
 
 /** A cell's side and the gap between cells, in px (STYLE_RULE §4). */

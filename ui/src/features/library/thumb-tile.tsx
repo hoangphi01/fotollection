@@ -83,7 +83,7 @@ export const ThumbTile = memo(function ThumbTile({
         )}
       />
       <CullBadges rating={photo.rating} flag={photo.flag} className="absolute top-1 left-1" />
-      <div className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-stage-chip to-transparent px-1.5 pt-4 pb-1 text-2xs text-stage-ink opacity-0 motion-fade group-hover:opacity-100">
+      <div className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-stage-chip to-transparent px-1.5 pt-4 pb-1 text-2xs text-stage-ink opacity-0 motion-fade group-hover:opacity-100 touch:opacity-100">
         <span className="truncate">{formatCapture(photo.capture)}</span>
       </div>
       {selectMode && (

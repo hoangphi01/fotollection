@@ -25,7 +25,7 @@ export function SidePanel({ title, children, footer, tabs }: SidePanelProps) {
   const cards = useRef<HTMLDivElement>(null)
   useScrollAnchor(cards)
   return (
-    <aside className="flex w-panel shrink-0 flex-col border-l chrome-lit text-sidebar-foreground">
+    <aside className="flex w-panel shrink-0 flex-col border-l chrome-lit compact:h-[80dvh] compact:w-full compact:border-t compact:border-l-0 text-sidebar-foreground">
       <div className="flex h-header shrink-0 items-center px-4">
         <span className="text-sm font-semibold">{title}</span>
       </div>
