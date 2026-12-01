@@ -2,7 +2,7 @@
 import { useTranslation } from 'react-i18next'
 import { ApplyLookCard } from '@/features/look/apply-look-card'
 import { ColourPrintTabs } from '@/features/look/colour-print-tabs'
-import { useColourPrintTab } from '@/features/look/use-colour-print-tab'
+import { type ColourPrintTab, useColourPrintTab } from '@/features/look/use-colour-print-tab'
 import { PanelFooter } from '@/features/about/panel-footer'
 import { CameraClocksCard } from '@/features/cameras/camera-clocks-card'
 import { PlacesCard } from '@/features/places/places-card'
@@ -46,28 +46,39 @@ type SettingsPanelProps = {
 
 
 
+type ProCardsProps = Omit<SettingsPanelProps, 'exporter' | 'folderCount'> & {
+  tab: ColourPrintTab
+}
+
 /**
- * Pro mode's gallery panel in two tabs as the photo preview's inspector (owner, 2026-11-08):
- * **Colour**, a look, LUT or preset given to many photos at once (FR-114), and **Print**, the
- * print size, stamp, frame, clocks and places; the export stays under both.
+ * Pro's cards for one tab: **Colour**, a look, LUT or preset given to many photos at once
+ * (FR-114), or **Print**, the print size, stamp, frame, clocks and places. The desktop's side
+ * panel and the phone's Print sheet hold the same cards (MOBILE_UI_PLAN §2.3).
  */
-export function SettingsPanel({
-  settings,
-  onChange,
-  frame,
-  fonts,
-  exporter,
-  photoCount,
-  folderCount,
-  customStamps,
-  filter,
-  photo,
-  revision,
-  ticked,
-}: SettingsPanelProps) {
-  const { t } = useTranslation()
+export function ProCards({ tab, settings, onChange, frame, fonts, photoCount, customStamps, filter, photo, revision, ticked }: ProCardsProps) {
   const printSizes = useIpcQuery(commands.listPrintSizes)
   const advice = usePrintAdvice(photo?.id, settings)
+  if (tab === 'colour') {
+    return <ApplyLookCard filter={filter} ticked={ticked ? [...ticked] : undefined} photoCount={photoCount} photo={photo} revision={revision} />
+  }
+  return (
+    <>
+      <PrintSizeCard settings={settings} onChange={onChange} printSizes={printSizes} photo={photo} advice={advice} revision={revision} orientationIds={ticked?.length ? ticked : photo ? [photo.id] : undefined} />
+      <DateStampCard settings={settings} onChange={onChange} customStamps={customStamps} folders={filter.folders ?? []} />
+      <FrameSection frame={frame} fonts={fonts} />
+      <CameraClocksCard folders={filter.folders ?? []} />
+      <PlacesCard folders={filter.folders ?? []} />
+    </>
+  )
+}
+
+/**
+ * Pro mode's gallery panel in two tabs as the photo preview's inspector (owner, 2026-11-08):
+ * the cards of `ProCards`, and the export under both.
+ */
+export function SettingsPanel(props: SettingsPanelProps) {
+  const { settings, exporter, photoCount, folderCount, filter, revision, ticked } = props
+  const { t } = useTranslation()
   const [tab, openTab] = useColourPrintTab('gallery')
 
   return (
@@ -83,17 +94,7 @@ export function SettingsPanel({
         </>
       }
     >
-      {tab === 'colour' ? (
-        <ApplyLookCard filter={filter} ticked={ticked ? [...ticked] : undefined} photoCount={photoCount} photo={photo} revision={revision} />
-      ) : (
-        <>
-          <PrintSizeCard settings={settings} onChange={onChange} printSizes={printSizes} photo={photo} advice={advice} revision={revision} orientationIds={ticked?.length ? ticked : photo ? [photo.id] : undefined} />
-          <DateStampCard settings={settings} onChange={onChange} customStamps={customStamps} folders={filter.folders ?? []} />
-          <FrameSection frame={frame} fonts={fonts} />
-          <CameraClocksCard folders={filter.folders ?? []} />
-          <PlacesCard folders={filter.folders ?? []} />
-        </>
-      )}
+      <ProCards tab={tab} {...props} />
     </SidePanel>
   )
 }
