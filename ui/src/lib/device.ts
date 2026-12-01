@@ -29,6 +29,10 @@ function apply() {
 
 if (isTouchDevice) {
   document.documentElement.dataset.device = 'touch'
+  // A phone or tablet app: a pinch zooms the photo, never the page (MOBILE_STYLE_RULE §4.4);
+  // text grows with the system's text size instead. Set here, so the desktop's page keeps zoom.
+  const viewport = document.querySelector('meta[name="viewport"]')
+  viewport?.setAttribute('content', `${viewport.getAttribute('content') ?? ''}, user-scalable=no`)
   compact.addEventListener('change', apply)
   wide.addEventListener('change', apply)
   apply()
