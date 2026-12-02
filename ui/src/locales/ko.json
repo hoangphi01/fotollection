@@ -1788,5 +1788,11 @@
   "folderMenu": {
     "rollsense": "RollSense로 정리",
     "export": "이 폴더 내보내기…"
+  },
+  "touch": {
+    "close": "닫기",
+    "more": "더 보기",
+    "tools": "도구",
+    "chip": "{{mode}} 모드: 모드 바꾸기"
   }
 }

@@ -23,7 +23,7 @@ export function PickerTrigger({
 }: Omit<React.ComponentProps<'button'>, 'children'> & { icon?: React.ReactNode; label: string }) {
   return (
     <button type="button" role="combobox" aria-label={label} data-slot="picker-trigger" data-size="default" className={cn(triggerClass, 'w-full', className)} {...props}>
-      <span className="flex min-w-0 flex-1 items-center gap-1.5 text-left">
+      <span className="flex min-w-0 flex-1 items-center gap-1.5 touch:gap-2 text-left">
         {icon}
         {/* Fitted as a button's words (FR-125): a step smaller, then cut with the whole in a hint. */}
         <span className="flex min-w-0 flex-1">

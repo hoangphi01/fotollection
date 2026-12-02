@@ -54,6 +54,8 @@ run() {
   env MEASURE=1 "$@" node site/screenshots/shoot.mjs "$dump" "$work/out" || status=1
 }
 mkdir -p "$work/out"
+# The phone's touch screens by MOBILE_STYLE_RULE's numbers (UI-TOUCH-, docs/UI_TESTS.md), in WebKit.
+run TOUCH=1 MEASURE_ENGINE=webkit
 if [ "${QUICK:-}" = 2 ]; then
   # The pre-push hook (CONTRIBUTING §4): English, the source, and Hungarian, the longest words.
   run MEASURE_LANG=en MEASURE_THEME=light

@@ -1726,5 +1726,11 @@
   "folderMenu": {
     "rollsense": "Lọc bằng RollSense",
     "export": "Xuất thư mục này…"
+  },
+  "touch": {
+    "close": "Đóng",
+    "more": "Thêm",
+    "tools": "Công cụ",
+    "chip": "Chế độ {{mode}}: đổi chế độ"
   }
 }

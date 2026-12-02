@@ -1797,5 +1797,11 @@
   "folderMenu": {
     "rollsense": "Rendezés RollSense-szel",
     "export": "A mappa exportálása…"
+  },
+  "touch": {
+    "close": "Bezárás",
+    "more": "Továbbiak",
+    "tools": "Eszközök",
+    "chip": "{{mode}} mód: mód váltása"
   }
 }

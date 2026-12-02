@@ -1797,5 +1797,11 @@
   "folderMenu": {
     "rollsense": "Mit RollSense sortieren",
     "export": "Diesen Ordner exportieren …"
+  },
+  "touch": {
+    "close": "Schließen",
+    "more": "Mehr",
+    "tools": "Werkzeuge",
+    "chip": "Modus {{mode}}: Modus wechseln"
   }
 }

@@ -48,11 +48,11 @@ export function Inset({ children }: { children: ReactNode }) {
 export function ValueRow({ label, icon, children }: { label: ReactNode; icon?: ReactNode; children: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="flex items-center gap-1.5 text-xs text-muted-foreground [&_svg]:size-3.5">
+      <span className="flex items-center gap-1.5 touch:gap-2 text-xs text-muted-foreground [&_svg]:size-3.5">
         {icon}
         {label}
       </span>
-      <span className="flex items-center gap-1.5 text-xs tabular-nums">{children}</span>
+      <span className="flex items-center gap-1.5 touch:gap-2 text-xs tabular-nums">{children}</span>
     </div>
   )
 }

@@ -371,6 +371,7 @@ const GHOST_OK = {
   'components/forms/list-row.tsx': 'the rows of lists and menus',
   'features/library/library-sidebar.tsx': 'its icon buttons sit inside a raised ButtonGroup',
   'features/capture/connect-camera-button.tsx': "it sits inside the Library row's ButtonGroup",
+  'components/layout/touch-header.tsx': "the phone's header: nothing raised at the top, the dock holds the actions (D-030, iOS repo)",
 }
 for (const path of allTsx) {
   const rel = relative(join(root, 'src'), path).split(sep).join('/')

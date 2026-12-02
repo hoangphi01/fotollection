@@ -1788,5 +1788,11 @@
   "folderMenu": {
     "rollsense": "RollSenseで整理",
     "export": "このフォルダを書き出す…"
+  },
+  "touch": {
+    "close": "閉じる",
+    "more": "その他",
+    "tools": "ツール",
+    "chip": "{{mode}}モード：モードを切り替え"
   }
 }

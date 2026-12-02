@@ -8,7 +8,7 @@ import { AppBoundary } from '@/components/layout/part-boundary'
 import { commands } from '@/ipc/bindings'
 import { noWeb } from '@/lib/no-web'
 import { followSystemTheme } from '@/lib/theme'
-import { App } from './app'
+import { Shell } from '@/features/shell/shell'
 import './i18n'
 import './index.css'
 
@@ -48,7 +48,7 @@ createRoot(root, {
         a note with *Reload*, never a blank window. */}
     <AppBoundary>
       {/* Hints are `data-hint` and the HintLayer only (STYLE_RULE §4: one kind of tooltip). */}
-      <App />
+      <Shell />
     </AppBoundary>
     <HintLayer />
   </StrictMode>,

@@ -36,12 +36,12 @@ export function TouchWelcome({
         className="inset-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-0 bg-stage p-0 ring-0 compact:overflow-hidden compact:p-0"
       >
         <LanguageBackdrop className="scale-110 blur-md brightness-50" />
-        <div className="relative flex px-[16px] pt-[calc(var(--safe-top)+8px)]">
+        <div className="relative flex px-4 pt-[calc(var(--safe-top)+0.5rem)]">
           <Button variant="outline" onClick={onClose}>
             {t('welcome.skip')}
           </Button>
         </div>
-        <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-2 overflow-y-auto p-[16px]">
+        <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-2 overflow-y-auto p-4">
           {key === 'language' ? (
             <LanguagePage bare />
           ) : (
@@ -50,10 +50,10 @@ export function TouchWelcome({
             </div>
           )}
         </div>
-        {/* MOBILE_STYLE_RULE's numbers, not desktop units (the touch density scales those):
+        {/* MOBILE_STYLE_RULE's numbers (Tailwind's step is 4 px on touch too):
             a 16 px gutter, the safe area + 8, 8 between controls, body text 16, 8 px dots. */}
-        <div className="relative flex flex-col items-center gap-2 px-[16px] pb-[calc(var(--safe-bottom)+8px)] text-center">
-          <div className="flex flex-col items-center gap-1.5">
+        <div className="relative flex flex-col items-center gap-2 px-4 pb-[calc(var(--safe-bottom)+0.5rem)] text-center">
+          <div className="flex flex-col items-center gap-2">
             <DialogTitle className="text-2xl font-semibold text-balance text-stage-ink">
               {t(`welcome.${key}.title`)}
             </DialogTitle>
@@ -61,7 +61,7 @@ export function TouchWelcome({
               {t(`welcome.${key}.text`)}
             </DialogDescription>
           </div>
-          <div className="flex gap-1.5 py-[8px]" aria-hidden>
+          <div className="flex gap-2 py-2" aria-hidden>
             {TOUCH_PAGES.map((p, i) => (
               <span key={p} className={i === page ? 'h-1.5 w-4.5 rounded-full bg-primary' : 'size-1.5 rounded-full bg-stage-ink-muted'} />
             ))}

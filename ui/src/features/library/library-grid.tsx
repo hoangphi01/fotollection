@@ -9,15 +9,18 @@ import { GridSectionHeader } from '@/components/layout/grid-section-header'
 import { MenuTarget } from '@/components/forms/row-menu'
 import { PhotoMenu, type PhotoMenuProps, type PhotoMenuTarget } from './photo-menu'
 import { ThumbTile } from './thumb-tile'
+import { cn } from '@/lib/utils'
 
 /** Ids of the photos ticked in select mode (FR-050). */
 type Checked = ReadonlySet<number>
 
 const TILE = 168
-const GAP = 8
+const DESKTOP_GAP = 8
 /** A section's header row (FR-141 C2, `GridSectionHeader`), 8 px of it the gap to its photos. */
-// TODO(M2): touch density (index.css) makes the header taller; read this from it on touch.
-const HEADER = 32
+const DESKTOP_HEADER = 32
+
+/** A fixed number of columns filling the width, as the phone's grid (MOBILE_UI_PLAN §2.4). */
+export type GridFill = { columns: number; gap: number; header: number; className: string }
 
 /** A row of the grid: a section's header, or photos `start` to `end` (exclusive). */
 type Row = { header: GridSection } | { start: number; end: number }
@@ -41,6 +44,8 @@ type LibraryGridProps = {
   sections?: GridSection[]
   /** What a photo's right-click menu needs beyond the photo (FR-148). */
   menu: Omit<PhotoMenuProps, 'target' | 'onClose' | 'photos' | 'onOpen'>
+  /** Columns that fill the width instead of the desktop's 168 px tiles. */
+  fill?: GridFill
 }
 
 /** Virtualized thumbnail grid (FR-003, NFR-001): only visible rows are in the DOM. */
@@ -58,6 +63,7 @@ export function LibraryGrid({
   onHover,
   sections = [],
   menu,
+  fill,
 }: LibraryGridProps) {
   const { t } = useTranslation()
   const [menuAt, setMenuAt] = useState<PhotoMenuTarget | null>(null)
@@ -72,7 +78,10 @@ export function LibraryGrid({
     return () => observer.disconnect()
   }, [])
 
-  const columns = Math.max(1, Math.floor((width - GAP) / (TILE + GAP)))
+  const GAP = fill?.gap ?? DESKTOP_GAP
+  const HEADER = fill?.header ?? DESKTOP_HEADER
+  const columns = fill?.columns ?? Math.max(1, Math.floor((width - GAP) / (TILE + GAP)))
+  const tile = fill ? Math.max(1, Math.floor((width - GAP * (columns + 1)) / columns)) : TILE
   // Each section starts a new row under its header; without sections, one run of every photo.
   const model: Row[] = []
   for (const run of sections.length ? sections : [null]) {
@@ -87,12 +96,12 @@ export function LibraryGrid({
   const virtualizer = useVirtualizer({
     count: model.length,
     getScrollElement: () => scrollRef.current,
-    estimateSize: (i) => (model[i] && 'header' in model[i] ? HEADER : TILE + GAP),
+    estimateSize: (i) => (model[i] && 'header' in model[i] ? HEADER : tile + GAP),
     overscan: 4,
   })
   // The rows' heights change with the sections.
   const shape = sections.map((s) => s.count).join()
-  useEffect(() => virtualizer.measure(), [shape, columns, virtualizer])
+  useEffect(() => virtualizer.measure(), [shape, columns, tile, virtualizer])
 
   const selectedRow = rowOf(selected)
   // Scrolls only when the selected photo itself changes (or the columns do), never because
@@ -159,7 +168,7 @@ export function LibraryGrid({
       onKeyDown={onKeyDown}
       // 16 px from the toolbar, as from the sides: 8 px here and a row's own 8 px in from the
       // left (owner, 2026-11-20: the top was 8 px against the sides' 16).
-      className="flex-1 overflow-y-auto p-2 pt-4 outline-none"
+      className={cn('flex-1 overflow-y-auto p-2 pt-4 outline-none', fill?.className)}
       aria-label={t('library.gridLabel')}
     >
       <div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
@@ -185,7 +194,7 @@ export function LibraryGrid({
                     photo={photo}
                     version={thumbVersions[photo.id] ?? 0}
                     generation={generation}
-                    size={TILE}
+                    size={tile}
                     selected={index === selected}
                     selectMode={selectMode}
                     checked={checked.has(photo.id)}

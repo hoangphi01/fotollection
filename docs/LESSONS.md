@@ -1921,3 +1921,10 @@ Read this table in full before any task; then read in full every entry whose Are
 - **Seen:** after a day of RollSense features the owner sent two screenshots (2026-11-18): the select bar's basket a flat tan slab beside lipped cells, and the pressed Select button reading as raised; an audit then found 10 more slips (the pick chip carrying the column's violet lips into the toolbar, a mark-to-delete red in one place and neutral in another, a split toggle with no pressed look, notes with the wrong action size).
 - **Why:** each feature passed `tsc`, lint and ui-check, but no check knew these rules: a solid button inside a `ButtonGroup`, `aria-pressed` on an outline button, `theme-sense` outside its column, a note's action size; and the pressed face kept the plain accent, which in dark reads as an edge, not a hollow.
 - **Rule:** a UI feature is not done before the `style-audit` skill ran on it, even when features ship fast; every slip it finds that code can catch becomes a `check-lego` rule in the same commit (seven added that day), and the pressed look is one recipe, `bg-pressed`, for every control.
+
+### The touch measure kept judging text that scrolls, after the fix that skips it (UI)
+
+- **Area:** checks
+- **Seen:** the Print sheet's last cards were still flagged inside the home indicator (2026-12-02) after `scrolls(el)` was added to skip what a scroll moves clear; a debug line showed the scroll found (1,600 px in a 401 px viewport) and the row judged anyway.
+- **Why:** `!scrolls(el) && top < a || bottom > b` reads as `(… && …) || bottom > b`: the skip guarded only the top edge.
+- **Rule:** a guard added to an existing condition wraps the whole old condition in parentheses; a check's new exception is shown to drop exactly the cases it names (rerun and count), never assumed from the code.

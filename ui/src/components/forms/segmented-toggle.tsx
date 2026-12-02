@@ -77,10 +77,10 @@ export function SegmentedToggle<T extends string>({
           // *Không RAW* and *One colour* spilling into a 10 px padding. Dates set mono a size
           // smaller, so four fit.
           // Important: joined, shadcn gives each item 8 px a side, which would eat the words' room.
-          className={cn('text-xs focus-visible:ring-inset', small && 'px-1.5!', !fit && !small && 'min-w-0 flex-1 px-1!', (dense || mono) && 'px-1!', mono && 'font-mono text-2xs tracking-tight')}
+          className={cn('text-xs focus-visible:ring-inset', small && 'px-1.5! touch:px-2!', !fit && !small && 'min-w-0 flex-1 px-1!', (dense || mono) && 'px-1!', mono && 'font-mono text-2xs tracking-tight')}
         >
           {o.icon ? (
-            <span className="inline-flex items-center gap-1.5 [&>svg]:size-icon">
+            <span className="inline-flex items-center gap-1.5 touch:gap-2 [&>svg]:size-icon">
               {o.icon}
               <span>{o.label}</span>
             </span>

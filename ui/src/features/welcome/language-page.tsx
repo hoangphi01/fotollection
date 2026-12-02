@@ -73,7 +73,7 @@ export function LanguagePage({ bare = false }: { bare?: boolean }) {
     </div>
   )
   const list = (
-    <div className={cn('relative w-72 rounded-2xl border bg-background/40 p-2 backdrop-blur-lg backdrop-saturate-150 lifted', bare && 'w-full max-w-sm p-[16px]')}>
+    <div className={cn('relative w-72 rounded-2xl border bg-background/40 p-2 backdrop-blur-lg backdrop-saturate-150 lifted', bare && 'w-full max-w-sm p-4')}>
       <ListRows>
         {LANGUAGES.map((l) => (
           <ListRow

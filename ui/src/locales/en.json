@@ -1797,5 +1797,11 @@
   "folderMenu": {
     "rollsense": "Sort with RollSense",
     "export": "Export this folder…"
+  },
+  "touch": {
+    "close": "Close",
+    "more": "More",
+    "tools": "Tools",
+    "chip": "{{mode}} mode: change the mode"
   }
 }

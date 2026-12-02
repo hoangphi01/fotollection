@@ -150,16 +150,23 @@
     --spacing-bar: calc(var(--spacing) * 12); /* a bar of actions: 48 */
 }
 
-/* Touch density (STYLE_RULE §4, MOBILE_STYLE_RULE §3): every block is sized on Tailwind's scale,
-   so one step and the type sizes make them fit a finger, no block touched: a 32 px control
-   becomes 44, a 12 px gap 16.5, body text 16 (no zoom into a field). The desktop never has
-   `data-device`, so it keeps every measure. The safe areas are the notch and home indicator. */
+/* Touch density (STYLE_RULE §4, MOBILE_STYLE_RULE §3, D-028 in the iOS repo): the named sizes
+   the blocks read take a finger's values on a 4 px step, and Tailwind's step stays 4 px, so a
+   touch screen's `p-4` is 16 px. The desktop never has `data-device`, so it keeps every measure.
+   The safe areas are the notch and home indicator. */
 :root[data-device='touch'] {
-    --spacing: 0.34375rem;
+    --spacing-control: 2.75rem; /* 44 */
+    --spacing-hit: 3rem; /* 48 */
+    --spacing-row: 3rem; /* 48 */
+    --spacing-icon: 1.375rem; /* 22 */
+    --spacing-field: 0.5rem; /* 8 */
+    --spacing-block: 1rem; /* 16 */
+    --spacing-inset: 1rem; /* 16 */
+    --spacing-card-head: 3.25rem; /* 52 */
+    --spacing-bar: 3.5rem; /* 56: 6 + 44 + 6 */
     --text-2xs: 0.75rem;
     --text-xs: 0.875rem;
     --text-sm: 1rem;
-    --text-base: 1.125rem;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-right: env(safe-area-inset-right, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
