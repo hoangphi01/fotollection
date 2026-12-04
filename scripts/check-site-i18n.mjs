@@ -145,6 +145,14 @@ for (const f of readdirSync(path.join(site, 'assets/img'))) {
     else if (fact.minPx !== null && fact.minPx < 11) problems.push(`${crop}: its smallest text shows at ${fact.minPx} px on a phone, under 11 px (FR-135)`)
   }
 }
+// Pictures laid over each other match in shape (LESSONS 2026-12-04): the makeover's today layer
+// is `shot.html` with `wide=true`, the 16:10 window as its v0.12 layer under it; without it a
+// phone gets the 4:5 crop, taller than the frame (the Wiki on a phone, 2026-12-04).
+{
+  const makeover = readFileSync(path.join(site, '_includes/makeover.html'), 'utf8')
+  for (const m of makeover.matchAll(/\{%-?\s*include shot\.html[^%]*%\}/g))
+    if (!/\bwide=true\b/.test(m[0])) problems.push('site/_includes/makeover.html: its shot.html takes wide=true, the window\'s 16:10 as the layer under it, never a phone crop')
+}
 // A language with its own keynote cut (languages.yml `keynote`) has both cuts, both codecs and
 // both posters (site/screenshots/keynote.mjs --lang).
 for (const [c, k] of Object.entries(keynoteOf)) {

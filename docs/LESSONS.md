@@ -31,6 +31,7 @@ Read this table in full before any task; then read in full every entry whose Are
 - A box that clips is sized for everything it draws (rings, knobs, the scroll bar); a popup is placed after measuring it, the title bar a collision edge. Kept by: UI-LAYOUT-016, UI-LAYOUT-021.
 - A picture is checked in the frame that shows it, on the built page; a carousel picture is the whole window at 1600 × 1000. Kept by: `check-site-i18n` (carousel sizes).
 - A picture inside a popover or anything closed is inlined or loaded with the page, never lazy. Kept by: `check-site-i18n` (lazy in a popover).
+- Pictures laid over each other (a before and after) keep one shape at every width; a shared include that changes by width (`shot.html`'s phone crop) is checked on every page that includes it, at 390 px too. Kept by: `check-site-i18n` (the makeover's `wide=true`).
 - A crop of a picture shows what its caption says: read the caption, place the crop, then check its letters. Kept by: no machine check yet (UI-VISUAL-003 by eye).
 
 ### ui-blocks
@@ -153,6 +154,25 @@ Read this table in full before any task; then read in full every entry whose Are
 - A visual rule described in words is restated with numbers and gets a yes before coding. Kept by: no machine check yet.
 - A layout with a chosen board copies the board's measured numbers and has a test per part against them. Kept by: `fr_130_the_upright_card_matches_board_a` and its siblings.
 - When a feature moves to a new place, re-read the decisions that held only because of the old place. Kept by: no machine check yet.
+
+## 2026-12-04
+
+### The Wiki's makeover overflowed its frame on a phone: today's layer was the 4:5 phone crop (site)
+
+- **Area:** ui-layout
+- **Seen:** the owner, on a phone (2026-12-04): on the Wiki the v0.14 layer of the makeover ran far below its frame, over the caption, while the v0.12 layer under it kept the frame's 16:10. Measured at 390 px: the old layer 358 × 231, the new 358 × 443, served as `grid-phone-vi-dark.webp`.
+- **Why:** the makeover lays `shot.html name="grid"` over the v0.12 window. When `grid` got its phone crops for the landing page (FR-135, FR-141), `shot.html` began serving the 4:5 crop below 600 px everywhere it is included, the makeover too; nothing measured two layers against each other, and the website's phone checks look only at the landing and Features pages.
+- **Fix:** `shot.html` takes `wide=true` to keep the whole window, and the makeover passes it; both layers measure the same at 390 and 1280 px in Chromium and WebKit, and the old includes measured 231 against 443.
+- **Rule:** see the Rules table (ui-layout): pictures laid over each other keep one shape at every width; a shared include that changes by width is checked in every page that includes it.
+
+## 2026-12-02
+
+### The touch measure kept judging text that scrolls, after the fix that skips it (checks)
+
+- **Area:** checks
+- **Seen:** the Print sheet's last cards were still flagged inside the home indicator (2026-12-02) after `scrolls(el)` was added to skip what a scroll moves clear; a debug line showed the scroll found (1,600 px in a 401 px viewport) and the row judged anyway.
+- **Why:** `!scrolls(el) && top < a || bottom > b` reads as `(… && …) || bottom > b`: the skip guarded only the top edge.
+- **Rule:** a guard added to an existing condition wraps the whole old condition in parentheses; a check's new exception is shown to drop exactly the cases it names (rerun and count), never assumed from the code.
 
 ## 2026-12-01
 
@@ -1921,10 +1941,3 @@ Read this table in full before any task; then read in full every entry whose Are
 - **Seen:** after a day of RollSense features the owner sent two screenshots (2026-11-18): the select bar's basket a flat tan slab beside lipped cells, and the pressed Select button reading as raised; an audit then found 10 more slips (the pick chip carrying the column's violet lips into the toolbar, a mark-to-delete red in one place and neutral in another, a split toggle with no pressed look, notes with the wrong action size).
 - **Why:** each feature passed `tsc`, lint and ui-check, but no check knew these rules: a solid button inside a `ButtonGroup`, `aria-pressed` on an outline button, `theme-sense` outside its column, a note's action size; and the pressed face kept the plain accent, which in dark reads as an edge, not a hollow.
 - **Rule:** a UI feature is not done before the `style-audit` skill ran on it, even when features ship fast; every slip it finds that code can catch becomes a `check-lego` rule in the same commit (seven added that day), and the pressed look is one recipe, `bg-pressed`, for every control.
-
-### The touch measure kept judging text that scrolls, after the fix that skips it (UI)
-
-- **Area:** checks
-- **Seen:** the Print sheet's last cards were still flagged inside the home indicator (2026-12-02) after `scrolls(el)` was added to skip what a scroll moves clear; a debug line showed the scroll found (1,600 px in a 401 px viewport) and the row judged anyway.
-- **Why:** `!scrolls(el) && top < a || bottom > b` reads as `(… && …) || bottom > b`: the skip guarded only the top edge.
-- **Rule:** a guard added to an existing condition wraps the whole old condition in parentheses; a check's new exception is shown to drop exactly the cases it names (rerun and count), never assumed from the code.
