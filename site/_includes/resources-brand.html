@@ -29,6 +29,9 @@
         <p>{{ words.adds }}</p>
         <p class="small muted">{{ t.rsc_cameras }}: {{ words.cameras }}{% if p.licence %} · {{ t.rsc_licence }}: {{ p.licence }}{% endif %}</p>
         <p class="rsc-links"><a class="more" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="more" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}</p>
+        {%- if p.faq %}
+        <p><a class="button rsc-faq" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a></p>
+        {%- endif %}
       </article>
       {%- endif %}{% endfor %}{% endfor %}
     </div>

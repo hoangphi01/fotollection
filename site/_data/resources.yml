@@ -4,7 +4,8 @@
 # (site/_data/cameras.yml) and the maker's own firmware page. Only a project's own site or repository, or
 # the maker's page, checked on 2026-12-05; never a download mirror. Each `id` has its words
 # (cameras, what it adds) in i18n/<code>.yml rsc_items; `status` names an rsc_status_* line;
-# `licence` only when the project states it; `repo`, its source code beside its own site.
+# `licence` only when the project states it; `repo`, its source code beside its own site; `faq`,
+# its questions page, a button that opens in a new tab (owner, 2026-12-05).
 brands:
   - { id: sony, name: Sony, projects: [recipe-lab, openmemories] }
   - { id: canon, name: Canon, projects: [magic-lantern, chdk] }
@@ -21,6 +22,7 @@ open:
     name: Magic Lantern
     url: https://www.magiclantern.fm/
     repo: https://github.com/reticulatedpines/magiclantern_simplified
+    faq: https://wiki.magiclantern.fm/faq
     licence: GPL-2.0
   - id: chdk
     name: CHDK

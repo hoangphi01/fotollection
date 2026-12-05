@@ -399,6 +399,7 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 .rsc-notice p { margin: 0; }
 .rsc-status { margin: 0 0 0 6px; vertical-align: 2px; }
 .rsc-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.rsc-faq { flex: none; }
 .rsc-makers { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); max-width: none; }
 .rsc-tags { list-style: none; margin: 24px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .rsc-tags .badge, .rsc-table .badge { margin: 0; text-decoration: none; white-space: nowrap; }
