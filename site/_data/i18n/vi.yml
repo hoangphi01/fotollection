@@ -881,6 +881,7 @@ og_card_resources_fujifilm:
 rsc_details: "Chi tiết và hướng dẫn cài"
 rsc_g_title: "Hướng dẫn cài đặt"
 rsc_g_lead: "Mỗi đời máy bên dưới mở ra các bước lấy từ tài liệu của chính dự án, kèm những gì tài liệu ghi về đời máy đó."
+rsc_g_lead_all: "Các bước lấy từ tài liệu của chính dự án, giống nhau cho mọi đời máy chạy được."
 rsc_g_none: "Các bước cài đặt nằm trên trang của chính dự án; hãy đọc hết trước khi bắt đầu."
 rsc_g_pick: "Đời máy của bạn"
 rsc_g_model: "Với đời máy này"
@@ -908,6 +909,17 @@ rsc_desc_p_nikon_patch: "Nikon Patch trên máy DSLR Nikon: tính năng thêm v�
 rsc_title_p_fujihack: "Fujihack cho máy ảnh Fujifilm"
 rsc_desc_p_fujihack: "Fujihack trên máy ảnh Fujifilm: tiến độ nghiên cứu, các đời máy liên quan, và trang của chính dự án."
 rsc_guides:
+  chdk:
+    warn: "Các bản Autobuild trên trang tải là bản đang phát triển, được build tự động: không phải tính năng nào cũng đã được thử trên mọi đời máy. Người mới nên tránh dùng, trừ khi cần để chạy CHDK trên máy của mình. CHDK không thay đổi firmware của máy ảnh."
+    need:
+      - "Tên đời máy và phiên bản firmware của máy ảnh: CHDK được build riêng cho từng cặp, và máy bán ngoài Mỹ có thể mang tên khác."
+      - "Thẻ nhớ."
+    install:
+      - "Kiểm tra CHDK có bản cho đời máy và firmware của bạn: bắt đầu từ CHDK FAQ, rồi trang Downloads và Bootable SD Card. Trang For Developers liệt kê mọi đời máy, kèm tên ở Mỹ và châu Âu, tô màu theo tiến độ port."
+      - "Tải bản build đúng đời máy và firmware từ trang Downloads."
+      - "Chép các tệp CHDK vào thư mục gốc của thẻ nhớ như FAQ hướng dẫn: hai tệp, mỗi tệp khoảng 110 KB."
+    first:
+      - "Nạp CHDK sau khi bật máy như FAQ hướng dẫn: nạp tay mỗi lần bật máy, hoặc tự nạp từ thẻ khởi động (bootable)."
   openmemories:
     need:
       - "Máy ảnh Sony có PlayMemories Camera Apps (MENU → Application), pin đã sạc, thẻ nhớ và cáp USB của máy."

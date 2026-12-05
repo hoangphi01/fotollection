@@ -1,0 +1,17 @@
+{%- comment %} The steps of a Resources install guide (owner, 2026-12-05), the same in every model's fold and in the one card of a project without a camera list (CHDK): the model's notes, then what to prepare with the downloads it names as buttons (resources.yml `get`), unlock, install, first use and removal, each from rsc_guides.<id>. Takes `project`, an id of resources.yml `open`, and `notes`, the model's note keys (none for the card). {% endcomment -%}
+{%- assign gt = site.data.i18n[pg.lang] -%}
+{%- for o in site.data.resources.open %}{% if o.id == include.project %}{% assign gp = o %}{% endif %}{% endfor -%}
+{%- assign gg = gt.rsc_guides[include.project] -%}
+{%- if include.notes %}
+<h4>{{ gt.rsc_g_model }}</h4>
+<ul>{% for n in include.notes %}<li>{{ gg.notes[n] }}</li>{% endfor %}</ul>
+{%- endif %}
+{%- assign parts = "need,unlock,install,first,remove" | split: "," %}
+{%- for part in parts %}{% if gg[part] %}
+{%- capture head %}rsc_g_{{ part }}{% endcapture %}
+<h4>{{ gt[head] }}</h4>
+{% if part == 'need' %}<ul>{% else %}<ol>{% endif %}{% for s in gg[part] %}<li>{{ s }}</li>{% endfor %}{% if part == 'need' %}</ul>{% else %}</ol>{% endif %}
+{%- if part == 'need' and gp.get %}
+<p class="rsc-links rsc-get">{% for d in gp.get %}<a class="button primary" href="{{ d.url }}" rel="noopener">{% include icons/download.svg %}{{ gt.rsc_g_get | replace: "[name]", d.name }}</a>{% endfor %}</p>
+{%- endif %}
+{%- endif %}{% endfor %}

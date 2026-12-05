@@ -901,6 +901,7 @@ og_card_resources_fujifilm:
 rsc_details: "Détails et guide d'installation"
 rsc_g_title: "Guide d'installation"
 rsc_g_lead: "Chaque modèle ci-dessous ouvre les étapes de la documentation du projet, avec ce qu'elle dit de ce modèle."
+rsc_g_lead_all: "Les étapes tirées de la documentation du projet, les mêmes pour chaque modèle pris en charge."
 rsc_g_none: "Les étapes d'installation sont sur la page du projet ; lisez-les en entier avant de commencer."
 rsc_g_pick: "Votre appareil"
 rsc_g_model: "Sur ce modèle"
@@ -928,6 +929,17 @@ rsc_desc_p_nikon_patch: "Nikon Patch sur reflex Nikon : ce qu'il ajoute, chaque 
 rsc_title_p_fujihack: "Fujihack pour appareils Fujifilm"
 rsc_desc_p_fujihack: "Fujihack sur Fujifilm : où en est la recherche, les modèles concernés et la page du projet."
 rsc_guides:
+  chdk:
+    warn: "Les Autobuilds de la page de téléchargement sont des versions de développement compilées automatiquement : toutes les fonctions ne sont pas testées sur chaque modèle. Mieux vaut les éviter en débutant, sauf s’il en faut une pour lancer CHDK sur son appareil. CHDK ne modifie pas le firmware de l’appareil."
+    need:
+      - "Le modèle et la version du firmware de l’appareil : CHDK est compilé pour chaque paire, et les modèles vendus hors des États-Unis peuvent porter d’autres noms."
+      - "Une carte mémoire."
+    install:
+      - "Vérifiez que CHDK existe pour votre modèle et votre firmware : commencez par la FAQ de CHDK, puis les pages Downloads et Bootable SD Card. For Developers liste chaque modèle avec ses noms américains et européens, coloré selon l’état de son portage."
+      - "Téléchargez la version pour votre modèle et votre firmware depuis la page Downloads."
+      - "Copiez les fichiers CHDK à la racine de la carte mémoire, comme l’explique la FAQ : deux fichiers d’environ 110 Ko chacun."
+    first:
+      - "Chargez CHDK après la mise sous tension, comme l’explique la FAQ : à la main à chaque allumage, ou automatiquement depuis une carte amorçable."
   openmemories:
     need:
       - "Un appareil Sony avec PlayMemories Camera Apps (MENU → Application), une batterie chargée, une carte mémoire et le câble USB de l’appareil."

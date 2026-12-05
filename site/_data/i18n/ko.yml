@@ -877,6 +877,7 @@ og_card_resources_fujifilm:
 rsc_details: "자세히 보기와 설치 안내"
 rsc_g_title: "설치 안내"
 rsc_g_lead: "아래 각 기종을 열면 프로젝트 자체 문서의 단계와 그 기종에 관한 내용이 나옵니다."
+rsc_g_lead_all: "프로젝트 문서에 따른 단계로, 지원하는 모든 기종에서 같습니다."
 rsc_g_none: "설치 단계는 프로젝트 자체 페이지에 있습니다. 시작하기 전에 끝까지 읽어 주세요."
 rsc_g_pick: "내 카메라"
 rsc_g_model: "이 기종의 경우"
@@ -904,6 +905,17 @@ rsc_desc_p_nikon_patch: "Nikon DSLR의 Nikon Patch. 추가되는 기능, 지원 
 rsc_title_p_fujihack: "Fujifilm 카메라용 Fujihack"
 rsc_desc_p_fujihack: "Fujifilm 카메라의 Fujihack. 연구 현황, 대상 기종, 프로젝트 페이지."
 rsc_guides:
+  chdk:
+    warn: "다운로드 페이지의 Autobuild는 자동으로 빌드되는 개발판으로, 모든 기능이 모든 기종에서 시험된 것은 아닙니다. 자기 카메라에서 CHDK를 돌리는 데 꼭 필요하지 않다면 처음 쓰는 분은 피하는 편이 낫습니다. CHDK는 카메라 펌웨어를 바꾸지 않습니다."
+    need:
+      - "카메라 기종과 펌웨어 버전. CHDK는 조합마다 따로 빌드되며, 미국 밖에서 팔린 기종은 이름이 다를 수 있습니다."
+      - "메모리 카드."
+    install:
+      - "기종과 펌웨어에 맞는 CHDK가 있는지 확인합니다. 먼저 CHDK FAQ를, 다음으로 Downloads와 Bootable SD Card 페이지를 봅니다. For Developers에는 모든 기종이 미국·유럽 이름과 함께 포팅 상태별 색으로 나와 있습니다."
+      - "Downloads 페이지에서 기종과 펌웨어에 맞는 빌드를 내려받습니다."
+      - "FAQ대로 CHDK 파일을 메모리 카드의 최상위 폴더에 복사합니다. 각각 약 110 KB인 파일 두 개입니다."
+    first:
+      - "FAQ대로 전원을 켠 뒤 CHDK를 불러옵니다. 켤 때마다 직접 불러오거나, 부팅 가능한 카드로 자동으로 불러옵니다."
   openmemories:
     need:
       - "PlayMemories Camera Apps를 지원하는 소니 카메라(MENU → Application), 충전된 배터리, 메모리 카드, 카메라 USB 케이블."

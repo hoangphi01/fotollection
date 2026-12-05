@@ -10,6 +10,7 @@
 {%- capture title_key %}rsc_title_p_{{ key }}{% endcapture -%}
 {%- capture brand_page %}resources-{{ brand.id }}{% endcapture -%}
 {%- capture brand_title %}rsc_title_{{ brand.id }}{% endcapture -%}
+{%- assign rows = 0 %}{% for g in cams.lines %}{% for c in g.models %}{% if c.projects contains p.id %}{% assign rows = rows | plus: 1 %}{% endif %}{% endfor %}{% endfor -%}
 <section class="section perf-head">
   <div class="wrap">
     <p class="kicker"><a href="{{ 'resources' | url_for: pg.lang | relative_url }}">{{ t.rsc_title }}</a> · <a href="{{ brand_page | url_for: pg.lang | relative_url }}">{{ brand.name }}</a></p>
@@ -24,7 +25,7 @@
 <section class="section" id="guide">
   <div class="wrap">
     <h2>{{ t.rsc_g_title }}</h2>
-    <p class="lead narrow">{% if guide %}{{ t.rsc_g_lead }}{% elsif words.note %}{{ words.note }}{% else %}{{ t.rsc_g_none }}{% endif %}</p>
+    <p class="lead narrow">{% if guide and rows > 0 %}{{ t.rsc_g_lead }}{% elsif guide %}{{ t.rsc_g_lead_all }}{% elsif words.note %}{{ words.note }}{% else %}{{ t.rsc_g_none }}{% endif %}</p>
     <div class="rsc-alerts">
       {% include resources-notice.html %}
       {%- if guide.warn %}
@@ -35,30 +36,19 @@
       {%- endif %}
     </div>
     {%- if guide %}
+    {%- if rows > 0 %}
     <h3>{{ t.rsc_g_pick }}</h3>
     <div class="cards rsc-folds">
       {%- for g in cams.lines %}{% for c in g.models %}{% if c.projects contains p.id %}
       <details class="card perf-fold rsc-guide" name="rsc-model">
         <summary><span class="rsc-fold-model">{{ c.model }}</span><span class="rsc-aka small muted">{{ c.aka }}</span>{% if c.state %}{% include badge-state.html state=c.state %}{% endif %}</summary>
-        <div class="perf-fold-body">
-        {%- assign notes = c.notes[p.id] -%}
-        {%- if notes %}
-        <h4>{{ t.rsc_g_model }}</h4>
-        <ul>{% for n in notes %}<li>{{ guide.notes[n] }}</li>{% endfor %}</ul>
-        {%- endif %}
-        {%- assign parts = "need,unlock,install,first,remove" | split: "," %}
-        {%- for part in parts %}{% if guide[part] %}
-        {%- capture head %}rsc_g_{{ part }}{% endcapture %}
-        <h4>{{ t[head] }}</h4>
-        {% if part == 'need' %}<ul>{% else %}<ol>{% endif %}{% for s in guide[part] %}<li>{{ s }}</li>{% endfor %}{% if part == 'need' %}</ul>{% else %}</ol>{% endif %}
-        {%- if part == 'need' and p.get %}
-        <p class="rsc-links rsc-get">{% for g in p.get %}<a class="button primary" href="{{ g.url }}" rel="noopener">{% include icons/download.svg %}{{ t.rsc_g_get | replace: "[name]", g.name }}</a>{% endfor %}</p>
-        {%- endif %}
-        {%- endif %}{% endfor %}
-        </div>
+        <div class="perf-fold-body">{% include resources-guide-steps.html project=p.id notes=c.notes[p.id] %}</div>
       </details>
       {%- endif %}{% endfor %}{% endfor %}
     </div>
+    {%- else %}
+    <div class="card rsc-guide rsc-guide-all">{% include resources-guide-steps.html project=p.id %}</div>
+    {%- endif %}
       <p class="small muted rsc-source">{{ t.rsc_g_source }} {% for u in p.guide %}<a href="{{ u }}" rel="noopener">{{ u | replace: 'https://', '' }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
       {%- endif %}
   </div>
@@ -67,7 +57,6 @@
 <section class="section tint" id="cameras">
   <div class="wrap">
     <h2>{{ t.rsc_table_title }}</h2>
-    {%- assign rows = 0 %}{% for g in cams.lines %}{% for c in g.models %}{% if c.projects contains p.id %}{% assign rows = rows | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
     {%- if rows > 0 %}
     <p class="lead narrow">{{ t.rsc_table_lead_p }}</p>
     <div class="table-scroll card">

@@ -870,6 +870,7 @@ og_card_resources_fujifilm:
 rsc_details: "Részletek és telepítési útmutató"
 rsc_g_title: "Telepítési útmutató"
 rsc_g_lead: "Az alábbi modellek mindegyike a projekt saját dokumentációjának lépéseit nyitja meg, az adott modellről írtakkal együtt."
+rsc_g_lead_all: "A lépések a projekt saját dokumentációjából, minden támogatott gépen ugyanazok."
 rsc_g_none: "A telepítés lépései a projekt saját oldalán vannak; kezdés előtt olvassa el őket végig."
 rsc_g_pick: "Az Ön gépe"
 rsc_g_model: "Ennél a modellnél"
@@ -897,6 +898,17 @@ rsc_desc_p_nikon_patch: "Nikon Patch Nikon DSLR gépeken: mit ad hozzá, minden 
 rsc_title_p_fujihack: "Fujihack Fujifilm gépekre"
 rsc_desc_p_fujihack: "Fujihack Fujifilm gépeken: hol tart a kutatás, az érintett modellek és a projekt oldala."
 rsc_guides:
+  chdk:
+    warn: "A letöltési oldal Autobuildjei automatikusan fordított fejlesztői változatok: nem minden funkciót próbáltak ki minden gépen. Kezdőként jobb kerülni őket, hacsak nem kell egy a CHDK futtatásához a saját gépen. A CHDK nem változtatja meg a gép firmware-ét."
+    need:
+      - "A gép típusa és firmware-verziója: a CHDK minden párra külön készül, és az USA-n kívül árult gépeknek más neve lehet."
+      - "Memóriakártya."
+    install:
+      - "Nézze meg, van-e CHDK a gépéhez és firmware-éhez: kezdje a CHDK FAQ-val, majd a Downloads és a Bootable SD Card oldallal. A For Developers minden gépet felsorol amerikai és európai nevével, a port állapota szerint színezve."
+      - "Töltse le a géphez és a firmware-hez tartozó buildet a Downloads oldalról."
+      - "Másolja a CHDK fájljait a memóriakártya gyökerébe, ahogy a FAQ leírja: két, egyenként kb. 110 KB-os fájl."
+    first:
+      - "Bekapcsolás után töltse be a CHDK-t, ahogy a FAQ leírja: kézzel minden bekapcsoláskor, vagy automatikusan egy indítható kártyáról."
   openmemories:
     need:
       - "PlayMemories Camera Apps-t támogató Sony gép (MENU → Application), feltöltött akku, memóriakártya és a gép USB-kábele."

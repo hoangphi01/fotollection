@@ -904,6 +904,7 @@ og_card_resources_fujifilm:
 rsc_details: "Details and install guide"
 rsc_g_title: "Install guide"
 rsc_g_lead: "Each camera model below opens the steps from the project's own docs, with what they say about that model."
+rsc_g_lead_all: "The steps from the project's own docs, the same for every model it runs on."
 rsc_g_none: "The install steps are on the project's own page; read them in full before you start."
 rsc_g_pick: "Your camera"
 rsc_g_model: "On this model"
@@ -931,6 +932,17 @@ rsc_desc_p_nikon_patch: "Nikon Patch on Nikon DSLRs: what it adds, every body an
 rsc_title_p_fujihack: "Fujihack for Fujifilm cameras"
 rsc_desc_p_fujihack: "Fujihack on Fujifilm cameras: where the research stands, the models it covers, and the project's own page."
 rsc_guides:
+  chdk:
+    warn: "The download page's Autobuilds are development versions, built automatically: not every feature is tested on every model. Newcomers may prefer not to use one unless it is needed to run CHDK on their camera. CHDK does not change the camera's firmware."
+    need:
+      - "Your camera's model and firmware version: CHDK is built for each pair, and models sold outside the US can carry other names."
+      - "A memory card."
+    install:
+      - "Check that CHDK exists for your model and firmware: start with the CHDK FAQ, then the Downloads and Bootable SD Card pages. For Developers lists every model, with its US and European names, coloured by the state of its port."
+      - "Download the build for your model and firmware from the Downloads page."
+      - "Copy the CHDK files to the root of the memory card, as the FAQ explains: two files of about 110 KB each."
+    first:
+      - "Load CHDK after switching on, as the FAQ explains: by hand each time you switch on, or automatically from a bootable card."
   openmemories:
     need:
       - "A Sony camera with PlayMemories Camera Apps (MENU → Application), a charged battery, a memory card and the camera's USB cable."

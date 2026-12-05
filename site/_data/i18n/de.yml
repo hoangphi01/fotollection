@@ -870,6 +870,7 @@ og_card_resources_fujifilm:
 rsc_details: "Details und Installationsanleitung"
 rsc_g_title: "Installationsanleitung"
 rsc_g_lead: "Jedes Kameramodell unten öffnet die Schritte aus der Dokumentation des Projekts, mit dem, was sie zu diesem Modell sagt."
+rsc_g_lead_all: "Die Schritte aus der Doku des Projekts, für jedes Modell, auf dem es läuft, gleich."
 rsc_g_none: "Die Installationsschritte stehen auf der Seite des Projekts; lesen Sie sie vollständig, bevor Sie beginnen."
 rsc_g_pick: "Ihre Kamera"
 rsc_g_model: "Bei diesem Modell"
@@ -897,6 +898,17 @@ rsc_desc_p_nikon_patch: "Nikon Patch auf Nikon-DSLRs: was es hinzufügt, jedes M
 rsc_title_p_fujihack: "Fujihack für Fujifilm-Kameras"
 rsc_desc_p_fujihack: "Fujihack auf Fujifilm-Kameras: der Stand der Forschung, die Modelle und die Seite des Projekts."
 rsc_guides:
+  chdk:
+    warn: "Die Autobuilds auf der Download-Seite sind automatisch gebaute Entwicklungsversionen: Nicht jede Funktion ist auf jedem Modell getestet. Einsteiger lassen sie besser weg, außer sie brauchen eine, um CHDK auf ihrer Kamera zu starten. CHDK ändert die Firmware der Kamera nicht."
+    need:
+      - "Modell und Firmware-Version der Kamera: CHDK wird für jedes Paar gebaut, und außerhalb der USA verkaufte Modelle können andere Namen tragen."
+      - "Eine Speicherkarte."
+    install:
+      - "Prüfen, ob es CHDK für Modell und Firmware gibt: zuerst die CHDK-FAQ, dann die Seiten Downloads und Bootable SD Card. For Developers listet jedes Modell mit US- und Europa-Namen, farbig nach Stand der Portierung."
+      - "Den Build für Modell und Firmware von der Seite Downloads laden."
+      - "Die CHDK-Dateien ins Stammverzeichnis der Speicherkarte kopieren, wie die FAQ es erklärt: zwei Dateien mit je etwa 110 KB."
+    first:
+      - "CHDK nach dem Einschalten laden, wie die FAQ es erklärt: von Hand bei jedem Einschalten oder automatisch von einer bootfähigen Karte."
   openmemories:
     need:
       - "Eine Sony-Kamera mit PlayMemories Camera Apps (MENU → Application), ein geladener Akku, eine Speicherkarte und das USB-Kabel der Kamera."

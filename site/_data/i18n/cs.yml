@@ -872,6 +872,7 @@ og_card_resources_fujifilm:
 rsc_details: "Podrobnosti a návod k instalaci"
 rsc_g_title: "Návod k instalaci"
 rsc_g_lead: "Každý model níže otevře kroky z dokumentace projektu spolu s tím, co uvádí o daném modelu."
+rsc_g_lead_all: "Kroky z dokumentace projektu, stejné pro každý model, na kterém běží."
 rsc_g_none: "Kroky instalace jsou na stránce projektu; před začátkem si je přečtěte celé."
 rsc_g_pick: "Váš fotoaparát"
 rsc_g_model: "U tohoto modelu"
@@ -899,6 +900,17 @@ rsc_desc_p_nikon_patch: "Nikon Patch na zrcadlovkách Nikon: co přidává, vše
 rsc_title_p_fujihack: "Fujihack pro fotoaparáty Fujifilm"
 rsc_desc_p_fujihack: "Fujihack na fotoaparátech Fujifilm: stav výzkumu, dotčené modely a stránka projektu."
 rsc_guides:
+  chdk:
+    warn: "Autobuildy na stránce stahování jsou vývojové verze sestavené automaticky: ne každá funkce je vyzkoušená na každém modelu. Nováčci se jim mohou vyhnout, pokud je nepotřebují ke spuštění CHDK na svém fotoaparátu. CHDK nemění firmware fotoaparátu."
+    need:
+      - "Model a verze firmwaru fotoaparátu: CHDK se sestavuje pro každou dvojici a modely prodávané mimo USA mohou mít jiná jména."
+      - "Paměťová karta."
+    install:
+      - "Ověřte, že CHDK pro váš model a firmware existuje: začněte CHDK FAQ, pak stránkami Downloads a Bootable SD Card. For Developers uvádí všechny modely s americkými a evropskými jmény, barevně podle stavu portu."
+      - "Stáhněte sestavení pro svůj model a firmware ze stránky Downloads."
+      - "Zkopírujte soubory CHDK do kořene paměťové karty, jak popisuje FAQ: dva soubory po zhruba 110 KB."
+    first:
+      - "Po zapnutí načtěte CHDK, jak popisuje FAQ: ručně při každém zapnutí, nebo automaticky ze spustitelné karty."
   openmemories:
     need:
       - "Fotoaparát Sony s PlayMemories Camera Apps (MENU → Application), nabitá baterie, paměťová karta a USB kabel fotoaparátu."

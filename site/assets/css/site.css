@@ -821,9 +821,9 @@ h3.with-logo .logo-os { height: 0.95em; }
 /* The home page's table by system (_data/platforms.yml): it scrolls inside its card on a phone. */
 .systems { margin-top: 48px; }
 .systems > .muted { margin-top: 8px; }
-/* A line under a grid of cards or a table (its source, a note) stands 12 px off, as the home page's under .cta
+/* A line under a grid of cards, a card or a table (its source, a note) stands 12 px off, as the home page's under .cta
    (owner, 2026-12-05: it touched the card). */
-:is(.cards, .table-scroll) + p { margin-top: 12px; }
+:is(.cards, .card, .table-scroll) + p { margin-top: 12px; }
 .table-scroll { position: relative; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--brand) transparent; }
 .systems .table-scroll { margin-top: 18px; padding: 4px 12px; }
 #measures .table-scroll { margin-top: 18px; padding: 4px 12px; }

@@ -878,6 +878,7 @@ og_card_resources_fujifilm:
 rsc_details: "詳細とインストール手順"
 rsc_g_title: "インストール手順"
 rsc_g_lead: "下の各機種を開くと、プロジェクト自身の資料にある手順と、その機種についての記載が表示されます。"
+rsc_g_lead_all: "プロジェクトの資料による手順で、対応するすべての機種で同じです。"
 rsc_g_none: "インストール手順はプロジェクト自身のページにあります。始める前に最後まで読んでください。"
 rsc_g_pick: "お使いのカメラ"
 rsc_g_model: "この機種について"
@@ -905,6 +906,17 @@ rsc_desc_p_nikon_patch: "Nikon一眼レフでNikon Patch。追加される機能
 rsc_title_p_fujihack: "Fujihack：Fujifilm用"
 rsc_desc_p_fujihack: "FujifilmのカメラでFujihack。研究の現状、対象機種、プロジェクトのページ。"
 rsc_guides:
+  chdk:
+    warn: "ダウンロードページの Autobuild は自動でビルドされる開発版で、すべての機能がすべての機種で試されてはいません。自分のカメラで CHDK を動かすのに必要でなければ、初めての方は避けたほうが無難です。CHDK はカメラのファームウェアを書き換えません。"
+    need:
+      - "カメラの機種名とファームウェアのバージョン。CHDK は組み合わせごとにビルドされ、米国外で売られた機種は名前が違うことがあります。"
+      - "メモリーカード。"
+    install:
+      - "お使いの機種とファームウェア向けの CHDK があるか確かめます。まず CHDK FAQ、次に Downloads と Bootable SD Card のページを見ます。For Developers には全機種が米国名・欧州名つきで、移植の状況ごとに色分けされています。"
+      - "Downloads ページから機種とファームウェアに合うビルドをダウンロードします。"
+      - "FAQ のとおり、CHDK のファイルをメモリーカードのルートにコピーします。約 110 KB のファイルが 2 つです。"
+    first:
+      - "FAQ のとおり、電源を入れたあと CHDK を読み込みます。毎回手動で読み込むか、起動可能なカードで自動的に読み込みます。"
   openmemories:
     need:
       - "PlayMemories Camera Apps 対応のソニーのカメラ（MENU → Application）、充電したバッテリー、メモリーカード、カメラの USB ケーブル。"

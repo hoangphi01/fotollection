@@ -30,6 +30,8 @@ open:
   - id: chdk
     name: CHDK
     url: https://chdk.fandom.com/wiki/CHDK
+    guide: [https://chdk.fandom.com/wiki/CHDK_in_Brief, https://mighty-hoernsche.de/]
+    get: [{ name: CHDK, url: "https://mighty-hoernsche.de/" }]
   - id: nova
     name: NOVA
     url: https://github.com/frxncyyy/nova
