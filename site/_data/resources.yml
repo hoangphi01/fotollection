@@ -22,7 +22,7 @@ open:
     licence: GPL-3.0
   - id: magic-lantern
     name: Magic Lantern
-    url: https://www.magiclantern.fm/
+    url: https://builds.magiclantern.fm/
     repo: https://github.com/reticulatedpines/magiclantern_simplified
     faq: https://wiki.magiclantern.fm/faq
     licence: GPL-2.0

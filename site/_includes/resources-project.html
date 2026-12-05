@@ -58,7 +58,7 @@
     </div>
       <p class="small muted rsc-source">{{ t.rsc_g_source }} {% for u in p.guide %}<a href="{{ u }}" rel="noopener">{{ u | replace: 'https://', '' }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
       {%- else %}
-      <p class="rsc-links"><a class="button primary" href="{{ p.repo | default: p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a></p>
+      <p class="rsc-links"><a class="button primary" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a></p>
       {%- endif %}
   </div>
 </section>
