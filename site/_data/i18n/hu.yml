@@ -817,6 +817,9 @@ rsc_items:
     cameras: "Fujifilm X sorozat"
     adds: "A Fujifilm firmware-jének kutatása, nyilvános javítás még nincs."
 footer_resources: "Források"
+footer_h_product: "Termék"
+footer_h_project: "Projekt"
+footer_h_more: "Felfedezés"
 fn_firmware: "A Canon, PowerShot, IXUS, Nikon, Sony, Fujifilm, Panasonic, LUMIX, OM System, Olympus, Leica, Ricoh, Pentax és Sigma a tulajdonosaik védjegyei. A felsorolt projekteket a saját közösségük készíti; a Fotollection sem hozzájuk, sem a gyártókhoz nem kapcsolódik, és csak a saját oldalaikra mutat, 2026. december 5-én ellenőrizve."
 og_card_resources:
   kicker: "Források"

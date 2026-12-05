@@ -828,6 +828,9 @@ rsc_items:
     cameras: "Fujifilm dòng X"
     adds: "Nghiên cứu firmware của Fujifilm, chưa có bản vá công khai."
 footer_resources: "Tài nguyên"
+footer_h_product: "Sản phẩm"
+footer_h_project: "Dự án"
+footer_h_more: "Khám phá"
 fn_firmware: "Canon, PowerShot, IXUS, Nikon, Sony, Fujifilm, Panasonic, LUMIX, OM System, Olympus, Leica, Ricoh, Pentax và Sigma là nhãn hiệu của chủ sở hữu tương ứng. Các dự án trong danh sách do cộng đồng làm ra; Fotollection không liên quan tới họ hay tới các hãng, và chỉ dẫn link tới trang của chính họ, kiểm tra ngày 5 tháng 12 năm 2026."
 og_card_resources:
   kicker: "Tài nguyên"

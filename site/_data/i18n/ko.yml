@@ -824,6 +824,9 @@ rsc_items:
     cameras: "Fujifilm X 시리즈"
     adds: "Fujifilm 펌웨어 연구로, 공개된 패치는 아직 없습니다."
 footer_resources: "리소스"
+footer_h_product: "제품"
+footer_h_project: "프로젝트"
+footer_h_more: "더 보기"
 fn_firmware: "Canon, PowerShot, IXUS, Nikon, Sony, Fujifilm, Panasonic, LUMIX, OM System, Olympus, Leica, Ricoh, Pentax, Sigma는 각 소유자의 상표입니다. 목록의 프로젝트는 각자의 커뮤니티가 만들며, Fotollection은 이들이나 제조사와 관련이 없고 2026년 12월 5일에 확인한 각자의 페이지로만 연결합니다."
 og_card_resources:
   kicker: "리소스"

@@ -825,6 +825,9 @@ rsc_items:
     cameras: "Fujifilm Xシリーズ"
     adds: "Fujifilmのファームウェアの研究で、公開されたパッチはまだありません。"
 footer_resources: "リソース"
+footer_h_product: "製品"
+footer_h_project: "プロジェクト"
+footer_h_more: "もっと見る"
 fn_firmware: "Canon、PowerShot、IXUS、Nikon、Sony、Fujifilm、Panasonic、LUMIX、OM System、Olympus、Leica、Ricoh、Pentax、Sigmaは各所有者の商標です。掲載のプロジェクトはそれぞれのコミュニティが作っています。Fotollectionはそれらともメーカーとも関係がなく、2026年12月5日に確認した各自のページにのみリンクしています。"
 og_card_resources:
   kicker: "リソース"

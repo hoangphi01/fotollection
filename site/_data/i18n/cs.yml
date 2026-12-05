@@ -819,6 +819,9 @@ rsc_items:
     cameras: "Fujifilm řady X"
     adds: "Výzkum firmwaru Fujifilm, zatím bez veřejné úpravy."
 footer_resources: "Zdroje"
+footer_h_product: "Produkt"
+footer_h_project: "Projekt"
+footer_h_more: "Objevte"
 fn_firmware: "Canon, PowerShot, IXUS, Nikon, Sony, Fujifilm, Panasonic, LUMIX, OM System, Olympus, Leica, Ricoh, Pentax a Sigma jsou ochranné známky svých vlastníků. Uvedené projekty tvoří jejich vlastní komunity; Fotollection s nimi ani s výrobci není spojen a odkazuje jen na jejich vlastní stránky, ověřené 5. prosince 2026."
 og_card_resources:
   kicker: "Zdroje"

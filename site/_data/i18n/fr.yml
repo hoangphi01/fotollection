@@ -848,6 +848,9 @@ rsc_items:
     cameras: "Fujifilm série X"
     adds: "Recherche sur le firmware de Fujifilm, sans correctif public pour l’instant."
 footer_resources: "Ressources"
+footer_h_product: "Produit"
+footer_h_project: "Projet"
+footer_h_more: "Découvrir"
 fn_firmware: "Canon, PowerShot, IXUS, Nikon, Sony, Fujifilm, Panasonic, LUMIX, OM System, Olympus, Leica, Ricoh, Pentax et Sigma sont des marques de leurs propriétaires. Les projets cités sont faits par leurs propres communautés ; Fotollection n’est lié ni à eux ni aux fabricants, et renvoie seulement vers leurs propres pages, vérifiées le 5 décembre 2026."
 og_card_resources:
   kicker: "Ressources"
