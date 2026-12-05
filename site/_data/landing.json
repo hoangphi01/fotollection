@@ -1,0 +1,28 @@
+{
+  "sizes": [
+    {
+      "name": "Fotollection",
+      "mb": 162
+    },
+    {
+      "name": "RawTherapee",
+      "mb": 377
+    },
+    {
+      "name": "Lightroom Classic",
+      "mb": 8000,
+      "published": true
+    }
+  ],
+  "speed": {
+    "photos": 96,
+    "previewMs": {
+      "rust": 7.3,
+      "web": 17.2
+    },
+    "memoryMb": {
+      "rust": 669,
+      "web": 2000
+    }
+  }
+}

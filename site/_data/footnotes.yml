@@ -3,11 +3,11 @@
 # home page; a note's number is its place here. _includes/fn.html draws the marks,
 # _layouts/default.html the list; scripts/check-footnotes.mjs checks it.
 home:
-  en: [fn_open, fn_photo, fn_dm, fn_rossmann, fn_privacy_site]
-  vi: [fn_open, fn_photo, fn_dm, fn_rossmann, fn_privacy_site, fn_payment]
-  ja: [fn_open, fn_photo, fn_seven, fn_lawson, fn_familymart, fn_konbini, fn_privacy_site]
-  ko: [fn_open, fn_photo, fn_cu, fn_gs25, fn_printingbox, fn_privacy_site]
-  fr: [fn_open, fn_photo, fn_leclerc, fn_intermarche, fn_fnac, fn_kiosk_fr, fn_privacy_site]
+  en: [fn_open, fn_photo, fn_sizes, fn_webview, fn_dm, fn_rossmann, fn_privacy_site]
+  vi: [fn_open, fn_photo, fn_sizes, fn_webview, fn_dm, fn_rossmann, fn_privacy_site, fn_payment]
+  ja: [fn_open, fn_photo, fn_sizes, fn_webview, fn_seven, fn_lawson, fn_familymart, fn_konbini, fn_privacy_site]
+  ko: [fn_open, fn_photo, fn_sizes, fn_webview, fn_cu, fn_gs25, fn_printingbox, fn_privacy_site]
+  fr: [fn_open, fn_photo, fn_sizes, fn_webview, fn_leclerc, fn_intermarche, fn_fnac, fn_kiosk_fr, fn_privacy_site]
 feat_page_title:
   en: [fn_charts, fn_pf_raw, fn_lightroom, fn_lut, fn_addassist, fn_compare, fn_privacy_site]
   vi: [fn_charts, fn_pf_raw, fn_lightroom, fn_lut, fn_addassist, fn_compare, fn_privacy_site]

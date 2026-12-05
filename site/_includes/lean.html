@@ -1,0 +1,37 @@
+{%- comment %} Two bar lists on the landing page (owner, 2026-12-05, after Zigzag's "The lightweight browser"): the app's size beside RawTherapee and Lightroom Classic, then the Rust core beside a web app in Chromium on the same 96 photos. Numbers from site/_data/landing.json, which bench/chart.mjs writes from bench/results (app-size.json, rust-*, web-*); check-docs.sh fails when it is stale. Each list's bars share one scale, Fotollection's in the accent. {% endcomment -%}
+{%- assign lean = site.data.landing -%}
+{%- assign lang = pg.lang -%}
+<section class="section lean-section" id="lean">
+  <div class="wrap lean-grid">
+    <div class="lean-text">
+      <h2>{{ t.lean_size_title }}</h2>
+      <p class="lead">{{ t.lean_size_lead }}</p>
+      <p class="small muted">{{ t.lean_size_note }}{% include fn.html keys="fn_sizes" %}</p>
+    </div>
+    {%- assign max = 0 -%}{%- for s in lean.sizes %}{% if s.mb > max %}{% assign max = s.mb %}{% endif %}{% endfor %}
+    <ul class="lean-bars">
+      {%- for s in lean.sizes %}
+      <li class="lean-row{% if forloop.first %} is-us{% endif %}"><span class="lean-name">{{ s.name }}</span><span class="lean-track"><span class="lean-bar" style="--v: {{ s.mb | times: 100.0 | divided_by: max }}%"></span></span><span class="lean-value">{{ s.mb | num: lang }}&nbsp;MB</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="wrap lean-grid">
+    <div class="lean-text">
+      <h2>{{ t.lean_speed_title }}</h2>
+      <p class="lead">{{ t.lean_speed_lead }}{% include fn.html keys="fn_webview" %}</p>
+      <p><a class="more" href="{{ 'performance' | url_for: lang | relative_url }}">{{ t.lean_more }} {% include icons/arrow-right.svg %}</a></p>
+    </div>
+    <div class="lean-groups">
+      {%- assign groups = 'preview,memory' | split: ',' -%}
+      {%- for g in groups %}
+      {%- if g == 'preview' %}{% assign d = lean.speed.previewMs %}{% assign unit = 'ms' %}{% else %}{% assign d = lean.speed.memoryMb %}{% assign unit = 'MB' %}{% endif %}
+      {%- assign label = 'lean_' | append: g %}
+      <p class="sizes-label">{{ t[label] }}</p>
+      <ul class="lean-bars">
+        <li class="lean-row is-us"><span class="lean-name">Fotollection</span><span class="lean-track"><span class="lean-bar" style="--v: {{ d.rust | times: 100.0 | divided_by: d.web }}%"></span></span><span class="lean-value">{{ d.rust | num: lang }}&nbsp;{{ unit }}</span></li>
+        <li class="lean-row"><span class="lean-name">{{ t.lean_web }}</span><span class="lean-track"><span class="lean-bar" style="--v: 100%"></span></span><span class="lean-value">{{ d.web | num: lang }}&nbsp;{{ unit }}</span></li>
+      </ul>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

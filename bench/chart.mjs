@@ -14,6 +14,7 @@
 
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { senseCharts } from './chart-sense.mjs'
+import { writeLanding } from './chart-landing.mjs'
 import { join } from 'node:path'
 import { published } from '../eleventy.registry.mjs'
 
@@ -1528,4 +1529,5 @@ for (const { code: lang } of published.filter((l) => l.pages.includes('performan
   }
 }
 writeFileSync(join(root, 'site/_data/charts.json'), `${JSON.stringify(sizes, null, 2)}\n`)
+writeLanding(root, read('app-size.json'), rust, web)
 console.log(JSON.stringify({ measured, rust, web, inflight8, batch }, null, 2))
