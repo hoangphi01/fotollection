@@ -176,6 +176,14 @@ Read this table in full before any task; then read in full every entry whose Are
 - **Fix:** one `.badge` in `site.css` holds the depth (the top light, a 2 px lip of its own face or `--lip-color`, a small shadow), the body font, the icon size and no hover; `brand`, `warning` and `danger` only change its colours, and the hero's row only its height. `badge-state.html` draws a state badge with its icon. A Resources card whose last child is `.rsc-links` is a column with the buttons at its foot (`margin-top: auto`); a line right after a `.cards` grid or a `.table-scroll` table stands 12 px off (`:is(.cards, .table-scroll) + p`), as under `.cta`; the first fix went on `.rsc-folds` alone and the owner found the same touch under the camera tables minutes later, so the rule moved to the blocks and a scan of every English page found no other line under 12 px. `check-site-i18n` fails on a `.badge` rule elsewhere that sets depth, font or hover and on a hand-written state badge, shown failing on the old CSS (3 rules) first.
 - **Rule:** a look seen wrong in one place is fixed in its block, never beside it; a row of cards puts its actions at the same foot; a line under a block takes the spacing the home page gives the same pair.
 
+### The Resources project pages were checked by their CSS, not by their content: an empty table, a button twice, badges and folds out of line (site)
+
+- **Area:** ui-blocks
+- **Seen:** on 2026-12-05 the owner found, one after another: CHDK's page showing a table head with no row under a heading that touched it; Magic Lantern's page with two "Go to the project" buttons (the header's and one under the guide's lead); state badges trailing each row's firmware at a different place; model folds of three heights, a badge pushed to a second line in some; and several folds open at once.
+- **Why:** the pages were built from a template and checked on the projects with full data (NOVA, Recipe Lab); the ones with no camera list or no guide were never opened, and each look was judged on one row, not on the column or the row of cards.
+- **Fix:** a project page's table comes with its lead and only when cameras.yml lists a model (else the line to the project's own list, CHDK's 157 models, recounted from its build page); firmware and state are columns of their own (`resources-fw-state.html`); the guide's fallback button is gone; every model's fold has one shape (the name across the first line, other names and the badge on the second, a 28 px row) in folds at least 380 px wide, and `name` keeps one open at a time.
+- **Rule:** a page made from a template is opened for every data case it can meet (no rows, no guide, a state, the longest name) before the owner sees it; badges in a list sit in a column of their own.
+
 ### The Vietnamese manual and site still said "app" and "nó" (text)
 
 - **Area:** text-i18n

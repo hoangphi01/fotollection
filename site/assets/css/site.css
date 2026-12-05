@@ -417,7 +417,16 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 .rsc-alerts { display: grid; gap: 16px; margin: 24px 0 32px; align-items: start; }
 @media (min-width: 900px) { .rsc-alerts:has(.rsc-warn) { grid-template-columns: 1fr 1fr; } .rsc-alerts:not(:has(.rsc-warn)) { max-width: 820px; } }
 .rsc-folds { margin-top: 16px; align-items: start; }
+@media (min-width: 700px) { .cards.rsc-folds { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); } }
 .rsc-folds details[open] { grid-column: 1 / -1; }
+/* One shape for every model's fold (owner, 2026-12-05): the name across the first line, its other names on the
+   second, which keeps its room when there are none, the state badge at that line's right, so the folds of a row match. */
+.rsc-guide.perf-fold summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto 28px; column-gap: 12px; align-items: center; }
+.rsc-guide .rsc-fold-model { grid-area: 1 / 1 / 2 / 3; }
+.rsc-guide summary .rsc-aka { grid-area: 2 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rsc-guide summary .badge { grid-area: 2 / 2; margin-left: 0; justify-self: end; }
+.rsc-guide.perf-fold summary::after { grid-area: 1 / 3 / 3 / 4; }
+@media (max-width: 699px) { .rsc-guide.perf-fold summary { grid-template-rows: auto minmax(28px, auto); } .rsc-guide summary .rsc-aka { white-space: normal; } }
 @media (min-width: 700px) { :is(#projects, #maker) .cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } }
 .rsc-source a { overflow-wrap: anywhere; }
 .rsc-guide h4 { margin: 18px 0 6px; font-size: 1rem; }
@@ -433,12 +442,18 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 .rsc-tags { list-style: none; margin: 24px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .rsc-table tbody + tbody { border-top: 2px solid var(--line); }
 .rsc-aka { display: block; font-weight: 400; }
+/* A camera's firmware and state in columns of their own, so every badge starts on one line (owner, 2026-12-05);
+   the firmware's word shows only on a phone, where the head is hidden. */
+.rsc-table .rsc-fw { color: var(--muted); font-size: 0.875rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rsc-table .rsc-fw-word { display: none; }
 @media (max-width: 599px) {
   .rsc-table thead { display: none; }
   .rsc-table tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
   .rsc-table tbody tr:last-child { border-bottom: 0; }
   .rsc-table th, .rsc-table td { border-bottom: 0; }
-  .rsc-table td:last-child { grid-column: 1 / -1; padding-top: 0; }
+  .rsc-table td:nth-child(n + 3) { grid-column: 1 / -1; padding-top: 0; }
+  .rsc-table td:empty { display: none; }
+  .rsc-table .rsc-fw-word { display: inline; }
 }
 /* RollSense (home and Features, #rollsense): violet as a signal, never a coat (STYLE_RULE §4):
    its kicker, the link, and each point's icon on a small violet key with a deep-violet lip. */
@@ -812,6 +827,7 @@ h3.with-logo .logo-os { height: 0.95em; }
 .table-scroll { position: relative; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--brand) transparent; }
 .systems .table-scroll { margin-top: 18px; padding: 4px 12px; }
 #measures .table-scroll { margin-top: 18px; padding: 4px 12px; }
+#cameras .table-scroll { margin-top: 18px; }
 .measures-table { min-width: 48rem; }
 .measures-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .measures-table td:nth-child(-n+3) { white-space: nowrap; }

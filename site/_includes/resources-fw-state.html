@@ -1,0 +1,3 @@
+{%- comment %} A camera's firmware and state as two cells of a Resources table, so the badges line up in a column of their own (owner, 2026-12-05). The firmware's word shows only on a phone, where the table's head is hidden. Takes `c`, a model of cameras.yml. {% endcomment -%}
+{%- assign ft = site.data.i18n[pg.lang] -%}
+<td class="rsc-fw">{% if include.c.fw %}<span class="rsc-fw-word">{{ ft.rsc_fw }} </span>{{ include.c.fw }}{% endif %}</td><td class="rsc-state">{% if include.c.state %}{% include badge-state.html state=include.c.state %}{% endif %}</td>
