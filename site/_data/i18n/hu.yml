@@ -874,6 +874,7 @@ rsc_g_none: "A telepítés lépései a projekt saját oldalán vannak; kezdés e
 rsc_g_pick: "Az Ön gépe"
 rsc_g_model: "Ennél a modellnél"
 rsc_g_need: "Amire szükség van"
+rsc_g_get: "[name] letöltése"
 rsc_g_unlock: "Régiófeloldás (ajánlott)"
 rsc_g_install: "Telepítés"
 rsc_g_first: "Első használat"

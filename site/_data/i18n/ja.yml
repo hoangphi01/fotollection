@@ -882,6 +882,7 @@ rsc_g_none: "インストール手順はプロジェクト自身のページに�
 rsc_g_pick: "お使いのカメラ"
 rsc_g_model: "この機種について"
 rsc_g_need: "用意するもの"
+rsc_g_get: "[name] をダウンロード"
 rsc_g_unlock: "地域ロック解除（推奨）"
 rsc_g_install: "インストール"
 rsc_g_first: "はじめて使う"

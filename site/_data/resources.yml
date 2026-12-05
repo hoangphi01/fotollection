@@ -19,6 +19,7 @@ open:
     url: https://recipelab.io/
     repo: https://github.com/voxivoid/recipe-lab-sony-pmca
     guide: [https://github.com/voxivoid/recipe-lab-sony-pmca#installing, https://recipelab.io/install]
+    get: [{ name: pmca-gui, url: "https://github.com/ma1co/Sony-PMCA-RE/releases/latest" }, { name: RecipeLab.apk, url: "https://github.com/voxivoid/recipe-lab-sony-pmca/releases/latest" }]
     licence: GPL-3.0
   - id: magic-lantern
     name: Magic Lantern
@@ -33,6 +34,7 @@ open:
     name: NOVA
     url: https://github.com/frxncyyy/nova
     guide: [https://github.com/frxncyyy/nova/blob/main/docs/installation-first-time.md, https://github.com/frxncyyy/nova/blob/main/docs/region-unlock.md]
+    get: [{ name: NOVA Installer, url: "https://github.com/frxncyyy/nova/releases/latest" }]
     licence: MIT + Commons Clause
     status: prerelease
   - id: gx9-nova
@@ -43,6 +45,7 @@ open:
     name: OpenMemories-Tweak
     url: https://github.com/ma1co/OpenMemories-Tweak
     guide: [https://github.com/ma1co/Sony-PMCA-RE#app-installer, https://github.com/ma1co/OpenMemories-Tweak#usage]
+    get: [{ name: pmca-gui, url: "https://github.com/ma1co/Sony-PMCA-RE/releases/latest" }]
     licence: MIT
     status: dormant
   - id: nikon-patch

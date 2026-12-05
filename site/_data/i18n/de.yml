@@ -874,6 +874,7 @@ rsc_g_none: "Die Installationsschritte stehen auf der Seite des Projekts; lesen 
 rsc_g_pick: "Ihre Kamera"
 rsc_g_model: "Bei diesem Modell"
 rsc_g_need: "Was Sie brauchen"
+rsc_g_get: "[name] herunterladen"
 rsc_g_unlock: "Regionsfreischaltung (empfohlen)"
 rsc_g_install: "Installieren"
 rsc_g_first: "Erste Nutzung"

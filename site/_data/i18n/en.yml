@@ -908,6 +908,7 @@ rsc_g_none: "The install steps are on the project's own page; read them in full 
 rsc_g_pick: "Your camera"
 rsc_g_model: "On this model"
 rsc_g_need: "What you need"
+rsc_g_get: "Download [name]"
 rsc_g_unlock: "Region unlock (recommended)"
 rsc_g_install: "Install"
 rsc_g_first: "First use"

@@ -881,6 +881,7 @@ rsc_g_none: "설치 단계는 프로젝트 자체 페이지에 있습니다. 시
 rsc_g_pick: "내 카메라"
 rsc_g_model: "이 기종의 경우"
 rsc_g_need: "준비물"
+rsc_g_get: "[name] 다운로드"
 rsc_g_unlock: "지역 잠금 해제(권장)"
 rsc_g_install: "설치"
 rsc_g_first: "처음 사용"

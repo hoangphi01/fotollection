@@ -905,6 +905,7 @@ rsc_g_none: "Les étapes d'installation sont sur la page du projet ; lisez-les e
 rsc_g_pick: "Votre appareil"
 rsc_g_model: "Sur ce modèle"
 rsc_g_need: "Ce qu'il faut"
+rsc_g_get: "Télécharger [name]"
 rsc_g_unlock: "Déverrouillage de région (conseillé)"
 rsc_g_install: "Installer"
 rsc_g_first: "Première utilisation"

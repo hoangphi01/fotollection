@@ -874,6 +874,7 @@ rsc_g_none: "Kroki instalacji są na stronie projektu; przeczytaj je w całości
 rsc_g_pick: "Twój aparat"
 rsc_g_model: "W tym modelu"
 rsc_g_need: "Co jest potrzebne"
+rsc_g_get: "Pobierz [name]"
 rsc_g_unlock: "Odblokowanie regionu (zalecane)"
 rsc_g_install: "Instalacja"
 rsc_g_first: "Pierwsze użycie"

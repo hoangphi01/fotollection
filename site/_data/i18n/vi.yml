@@ -885,6 +885,7 @@ rsc_g_none: "Các bước cài đặt nằm trên trang của chính dự án; h
 rsc_g_pick: "Đời máy của bạn"
 rsc_g_model: "Với đời máy này"
 rsc_g_need: "Cần chuẩn bị"
+rsc_g_get: "Tải [name]"
 rsc_g_unlock: "Mở khoá vùng (nên làm)"
 rsc_g_install: "Cài đặt"
 rsc_g_first: "Dùng lần đầu"

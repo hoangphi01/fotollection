@@ -876,6 +876,7 @@ rsc_g_none: "Kroky instalace jsou na stránce projektu; před začátkem si je p
 rsc_g_pick: "Váš fotoaparát"
 rsc_g_model: "U tohoto modelu"
 rsc_g_need: "Co potřebujete"
+rsc_g_get: "Stáhnout [name]"
 rsc_g_unlock: "Odemčení regionu (doporučeno)"
 rsc_g_install: "Instalace"
 rsc_g_first: "První použití"
