@@ -42,6 +42,7 @@ open:
   - id: openmemories
     name: OpenMemories-Tweak
     url: https://github.com/ma1co/OpenMemories-Tweak
+    guide: [https://github.com/ma1co/Sony-PMCA-RE#app-installer, https://github.com/ma1co/OpenMemories-Tweak#usage]
     licence: MIT
     status: dormant
   - id: nikon-patch

@@ -890,7 +890,7 @@ rsc_g_source: "手順はプロジェクト自身の資料より、2026年12月5�
 rsc_title_p_recipe_lab: "Recipe Lab：Sony α6000・α7 II・RX100用"
 rsc_desc_p_recipe_lab: "SonyのカメラでRecipe Labのフィルムルック。資料による機種ごとのインストール手順と、対応する全機種。"
 rsc_title_p_openmemories: "OpenMemories-Tweak：Sony用"
-rsc_desc_p_openmemories: "SonyのカメラでOpenMemories-Tweak。解除される機能、対応する全機種、プロジェクトのインストールページ。"
+rsc_desc_p_openmemories: "SonyのカメラでOpenMemories-Tweak。解除される機能、資料による機種ごとのインストール手順、対応する全機種。"
 rsc_title_p_magic_lantern: "Magic Lantern：Canon EOS用"
 rsc_desc_p_magic_lantern: "Canon EOSでMagic Lantern。追加される機能、対応する全機種、インストールページとFAQ。"
 rsc_title_p_chdk: "CHDK：Canon PowerShot・IXUS用"
@@ -904,6 +904,22 @@ rsc_desc_p_nikon_patch: "Nikon一眼レフでNikon Patch。追加される機能
 rsc_title_p_fujihack: "Fujihack：Fujifilm用"
 rsc_desc_p_fujihack: "FujifilmのカメラでFujihack。研究の現状、対象機種、プロジェクトのページ。"
 rsc_guides:
+  openmemories:
+    need:
+      - "PlayMemories Camera Apps 対応のソニーのカメラ（MENU → Application）、充電したバッテリー、メモリーカード、カメラの USB ケーブル。"
+      - "Sony-PMCA-RE のインストーラー：Windows・macOS は Releases ページの pmca-gui（macOS 版はテストが少なめで、ソニーの Camera Driver が必要な場合があります）、Linux はリポジトリと Python 3 で pip install -r requirements.txt のあと ./pmca-gui.py。"
+    install:
+      - "カメラをマスストレージモードで接続します。macOS では先に写真、Dropbox、Google Drive を閉じます。"
+      - "pmca-gui で Install app タブを開き、一覧から OpenMemories: Tweak を選んで Install selected app を押します。pmca-console では pmca-console install -i を実行して選びます。"
+      - "インストールが終わると、カメラの Application List に Tweak が入ります。"
+    first:
+      - "Application List から Tweak を開きます。MENU で抜け、カードにログ（TWEAKLOG.TXT）を書きます。"
+      - "Video：30 分の録画制限と、RX100 IV の 4K 5 分制限を外します。"
+      - "Region：30 以上の言語を解放し、PAL / NTSC の切り替えを表示します。非表示にすると起動のたびの NTSC 画面が出なくなります。"
+      - "Protection：設定ファイルがロックされて設定に失敗するときだけ切り、終わったら戻します。"
+    remove:
+      - "カメラの Application Management で Tweak を削除します。変更した設定は残ります。"
+      - "初期化やファームウェア更新ですべてのアプリが消え、一部の設定が戻ることがあります。Tweak を入れ直して設定し直します。"
   nova:
     warn: "NOVAのインストールではカメラのファームウェアを2回書き換えます。書き換え中に電源が切れるとカメラが起動しなくなるおそれがあり、Panasonicのサービス以外の修理方法は知られていません。インストーラーはバッテリーが満充電のときだけ始まります。"
     need:

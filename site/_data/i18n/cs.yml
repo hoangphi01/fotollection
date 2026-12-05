@@ -884,7 +884,7 @@ rsc_g_source: "Kroky z dokumentace projektu, ověřeno 5. prosince 2026:"
 rsc_title_p_recipe_lab: "Recipe Lab pro Sony α6000, α7 II a RX100"
 rsc_desc_p_recipe_lab: "Filmové vzhledy Recipe Lab na fotoaparátech Sony: kroky instalace pro každý model podle dokumentace projektu a všechny modely."
 rsc_title_p_openmemories: "OpenMemories-Tweak pro fotoaparáty Sony"
-rsc_desc_p_openmemories: "OpenMemories-Tweak na fotoaparátech Sony: co odemyká, všechny modely, na kterých běží, a instalační stránka projektu."
+rsc_desc_p_openmemories: "OpenMemories-Tweak na fotoaparátech Sony: co odemyká, kroky instalace pro každý model podle dokumentace projektu a všechny modely."
 rsc_title_p_magic_lantern: "Magic Lantern pro fotoaparáty Canon EOS"
 rsc_desc_p_magic_lantern: "Magic Lantern na Canon EOS: co přidává, všechny modely, na kterých běží, instalační stránka a FAQ projektu."
 rsc_title_p_chdk: "CHDK pro Canon PowerShot a IXUS"
@@ -898,6 +898,22 @@ rsc_desc_p_nikon_patch: "Nikon Patch na zrcadlovkách Nikon: co přidává, vše
 rsc_title_p_fujihack: "Fujihack pro fotoaparáty Fujifilm"
 rsc_desc_p_fujihack: "Fujihack na fotoaparátech Fujifilm: stav výzkumu, dotčené modely a stránka projektu."
 rsc_guides:
+  openmemories:
+    need:
+      - "Fotoaparát Sony s PlayMemories Camera Apps (MENU → Application), nabitá baterie, paměťová karta a USB kabel fotoaparátu."
+      - "Instalátor Sony-PMCA-RE: pmca-gui ze stránky releases pro Windows nebo macOS (tam méně vyzkoušený, může být potřeba Camera Driver od Sony), nebo na Linuxu repozitář s Pythonem 3: pip install -r requirements.txt, pak ./pmca-gui.py."
+    install:
+      - "Připojte fotoaparát v režimu mass storage. Na macOS nejdřív zavřete Fotky, Dropbox a Google Drive."
+      - "V pmca-gui otevřete kartu Install app, vyberte v seznamu OpenMemories: Tweak a klikněte na Install selected app; v pmca-console spusťte pmca-console install -i a vyberte ho."
+      - "Po dokončení instalace najdete Tweak v seznamu Application List ve fotoaparátu."
+    first:
+      - "Otevřete Tweak z Application List; MENU ho zavře a do karty zapisuje log (TWEAKLOG.TXT)."
+      - "Video: zruší 30minutový limit nahrávání a 5minutový limit 4K u RX100 IV."
+      - "Region: odemkne přes 30 jazyků, zobrazí volbu PAL / NTSC, nebo ji skryje, aby se obrazovka NTSC neukazovala při každém zapnutí."
+      - "Protection: vypněte jen tehdy, když se nastavení neuloží, protože je soubor nastavení zamčený, a po dokončení ji zase zapněte."
+    remove:
+      - "Tweak odinstalujete aplikací Application Management ve fotoaparátu: změněná nastavení zůstanou."
+      - "Obnovení továrního nastavení nebo aktualizace firmwaru odstraní všechny aplikace a může vrátit některá nastavení: nainstalujte Tweak znovu a nastavte je znovu."
   nova:
     warn: "Instalace NOVA dvakrát přepíše firmware fotoaparátu. Výpadek napájení během zápisu může fotoaparát znemožnit spustit a mimo servis Panasonic není známa oprava; instalátor se spustí jen s plnou baterií."
     need:

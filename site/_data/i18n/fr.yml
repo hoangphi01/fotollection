@@ -913,7 +913,7 @@ rsc_g_source: "Étapes tirées de la documentation du projet, vérifiées le 5 d
 rsc_title_p_recipe_lab: "Recipe Lab pour Sony α6000, α7 II et RX100"
 rsc_desc_p_recipe_lab: "Les rendus film de Recipe Lab sur Sony : les étapes d'installation par modèle selon sa documentation, et chaque boîtier."
 rsc_title_p_openmemories: "OpenMemories-Tweak pour appareils Sony"
-rsc_desc_p_openmemories: "OpenMemories-Tweak sur Sony : ce qu'il déverrouille, chaque boîtier où il tourne et la page d'installation du projet."
+rsc_desc_p_openmemories: "OpenMemories-Tweak sur Sony : ce qu'il déverrouille, les étapes d'installation par modèle selon sa documentation, et chaque boîtier."
 rsc_title_p_magic_lantern: "Magic Lantern pour appareils Canon EOS"
 rsc_desc_p_magic_lantern: "Magic Lantern sur Canon EOS : ce qu'il ajoute, chaque boîtier où il tourne, la page d'installation et la FAQ du projet."
 rsc_title_p_chdk: "CHDK pour Canon PowerShot et IXUS"
@@ -927,6 +927,22 @@ rsc_desc_p_nikon_patch: "Nikon Patch sur reflex Nikon : ce qu'il ajoute, chaque 
 rsc_title_p_fujihack: "Fujihack pour appareils Fujifilm"
 rsc_desc_p_fujihack: "Fujihack sur Fujifilm : où en est la recherche, les modèles concernés et la page du projet."
 rsc_guides:
+  openmemories:
+    need:
+      - "Un appareil Sony avec PlayMemories Camera Apps (MENU → Application), une batterie chargée, une carte mémoire et le câble USB de l’appareil."
+      - "L’installateur de Sony-PMCA-RE : pmca-gui depuis sa page releases sous Windows ou macOS (moins testé là, le Camera Driver de Sony peut être nécessaire), ou sous Linux le dépôt avec Python 3 : pip install -r requirements.txt, puis ./pmca-gui.py."
+    install:
+      - "Branchez l’appareil en mode stockage de masse. Sous macOS, fermez d’abord Photos, Dropbox et Google Drive."
+      - "Dans pmca-gui, ouvrez l’onglet Install app, choisissez OpenMemories: Tweak dans la liste et cliquez sur Install selected app ; avec pmca-console, lancez pmca-console install -i et choisissez-le."
+      - "Une fois l’installation terminée, Tweak apparaît dans l’Application List de l’appareil."
+    first:
+      - "Ouvrez Tweak depuis l’Application List ; MENU le quitte, et il écrit un journal sur la carte (TWEAKLOG.TXT)."
+      - "Video : lève la limite d’enregistrement de 30 minutes, et celle de 5 minutes en 4K du RX100 IV."
+      - "Region : déverrouille plus de 30 langues, affiche le sélecteur PAL / NTSC, ou le masque pour ne plus voir l’écran NTSC à chaque démarrage."
+      - "Protection : à désactiver seulement si un réglage échoue parce que le fichier de réglages est verrouillé, puis à réactiver une fois fini."
+    remove:
+      - "Désinstallez Tweak avec l’application Application Management de l’appareil : les réglages modifiés restent."
+      - "Une réinitialisation d’usine ou une mise à jour du firmware supprime toutes les applications et peut annuler certains réglages : réinstallez Tweak et refaites-les."
   nova:
     warn: "L'installation de NOVA réécrit deux fois le firmware de l'appareil. Une coupure pendant l'écriture peut l'empêcher de redémarrer, sans réparation connue hors du service Panasonic ; l'installateur ne démarre qu'avec une batterie pleine."
     need:

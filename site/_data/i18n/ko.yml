@@ -889,7 +889,7 @@ rsc_g_source: "단계는 프로젝트 자체 문서에서 가져왔으며, 2026�
 rsc_title_p_recipe_lab: "Sony α6000·α7 II·RX100용 Recipe Lab"
 rsc_desc_p_recipe_lab: "Sony 카메라의 Recipe Lab 필름 룩. 문서에 따른 기종별 설치 단계와 지원하는 모든 기종."
 rsc_title_p_openmemories: "Sony 카메라용 OpenMemories-Tweak"
-rsc_desc_p_openmemories: "Sony 카메라의 OpenMemories-Tweak. 풀리는 기능, 지원하는 모든 기종, 프로젝트 설치 페이지."
+rsc_desc_p_openmemories: "Sony 카메라의 OpenMemories-Tweak. 풀리는 기능, 문서에 따른 기종별 설치 단계, 지원하는 모든 기종."
 rsc_title_p_magic_lantern: "Canon EOS용 Magic Lantern"
 rsc_desc_p_magic_lantern: "Canon EOS의 Magic Lantern. 추가되는 기능, 지원 기종, 설치 페이지와 FAQ."
 rsc_title_p_chdk: "Canon PowerShot·IXUS용 CHDK"
@@ -903,6 +903,22 @@ rsc_desc_p_nikon_patch: "Nikon DSLR의 Nikon Patch. 추가되는 기능, 지원 
 rsc_title_p_fujihack: "Fujifilm 카메라용 Fujihack"
 rsc_desc_p_fujihack: "Fujifilm 카메라의 Fujihack. 연구 현황, 대상 기종, 프로젝트 페이지."
 rsc_guides:
+  openmemories:
+    need:
+      - "PlayMemories Camera Apps를 지원하는 소니 카메라(MENU → Application), 충전된 배터리, 메모리 카드, 카메라 USB 케이블."
+      - "Sony-PMCA-RE 설치 프로그램: Windows·macOS는 Releases 페이지의 pmca-gui(macOS 판은 테스트가 적고 소니 Camera Driver가 필요할 수 있습니다), Linux는 저장소와 Python 3로 pip install -r requirements.txt 후 ./pmca-gui.py."
+    install:
+      - "카메라를 대용량 저장 장치 모드로 연결합니다. macOS에서는 먼저 사진, Dropbox, Google Drive를 닫습니다."
+      - "pmca-gui에서 Install app 탭을 열고 목록에서 OpenMemories: Tweak을 고른 뒤 Install selected app을 누릅니다. pmca-console에서는 pmca-console install -i를 실행해 고릅니다."
+      - "설치가 끝나면 카메라의 Application List에 Tweak이 있습니다."
+    first:
+      - "Application List에서 Tweak을 엽니다. MENU로 나가며, 카드에 로그(TWEAKLOG.TXT)를 씁니다."
+      - "Video: 30분 녹화 제한과 RX100 IV의 4K 5분 제한을 풉니다."
+      - "Region: 30개 이상의 언어를 열고 PAL / NTSC 선택을 보이거나, 숨겨서 켤 때마다 나오는 NTSC 화면을 없앱니다."
+      - "Protection: 설정 파일이 잠겨 설정이 실패할 때만 끄고, 끝나면 다시 켭니다."
+    remove:
+      - "카메라의 Application Management로 Tweak을 지웁니다. 바꾼 설정은 그대로 남습니다."
+      - "초기화나 펌웨어 업데이트는 모든 앱을 지우고 일부 설정을 되돌릴 수 있습니다. Tweak을 다시 설치하고 다시 설정합니다."
   nova:
     warn: "NOVA를 설치하면 카메라 펌웨어를 두 번 다시 씁니다. 쓰는 도중 전원이 끊기면 카메라가 켜지지 않을 수 있으며, Panasonic 서비스 외에 알려진 복구 방법은 없습니다. 설치 프로그램은 배터리가 가득 찼을 때만 시작됩니다."
     need:

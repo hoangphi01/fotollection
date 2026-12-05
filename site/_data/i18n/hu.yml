@@ -882,7 +882,7 @@ rsc_g_source: "A lépések a projekt saját dokumentációjából, ellenőrizve:
 rsc_title_p_recipe_lab: "Recipe Lab Sony α6000, α7 II és RX100 gépekre"
 rsc_desc_p_recipe_lab: "A Recipe Lab filmes színvilága Sony gépeken: modellenkénti telepítési lépések a projekt dokumentációjából, és minden gép."
 rsc_title_p_openmemories: "OpenMemories-Tweak Sony gépekre"
-rsc_desc_p_openmemories: "OpenMemories-Tweak Sony gépeken: mit old fel, minden gép, amelyen fut, és a projekt telepítési oldala."
+rsc_desc_p_openmemories: "OpenMemories-Tweak Sony gépeken: mit old fel, modellenkénti telepítési lépések a projekt dokumentációjából, és minden gép."
 rsc_title_p_magic_lantern: "Magic Lantern Canon EOS gépekre"
 rsc_desc_p_magic_lantern: "Magic Lantern Canon EOS gépeken: mit ad hozzá, minden gép, amelyen fut, a projekt telepítési oldala és GYIK-je."
 rsc_title_p_chdk: "CHDK Canon PowerShot és IXUS gépekre"
@@ -896,6 +896,22 @@ rsc_desc_p_nikon_patch: "Nikon Patch Nikon DSLR gépeken: mit ad hozzá, minden 
 rsc_title_p_fujihack: "Fujihack Fujifilm gépekre"
 rsc_desc_p_fujihack: "Fujihack Fujifilm gépeken: hol tart a kutatás, az érintett modellek és a projekt oldala."
 rsc_guides:
+  openmemories:
+    need:
+      - "PlayMemories Camera Apps-t támogató Sony gép (MENU → Application), feltöltött akku, memóriakártya és a gép USB-kábele."
+      - "A Sony-PMCA-RE telepítője: pmca-gui a releases oldalról Windowsra vagy macOS-re (ott kevésbé tesztelt, szükség lehet a Sony Camera Driverre), vagy Linuxon a tároló Python 3-mal: pip install -r requirements.txt, majd ./pmca-gui.py."
+    install:
+      - "Csatlakoztassa a gépet mass storage módban. macOS-en előbb zárja be a Fotókat, a Dropboxot és a Google Drive-ot."
+      - "A pmca-guiban nyissa meg az Install app fület, válassza a listából az OpenMemories: Tweaket, és kattintson az Install selected app gombra; pmca-console-lal futtassa a pmca-console install -i parancsot, és válassza ki."
+      - "Ha a telepítő végzett, a Tweak megtalálható a gép Application List menüjében."
+    first:
+      - "Nyissa meg a Tweaket az Application Listből; a MENU kilép belőle, és naplót ír a kártyára (TWEAKLOG.TXT)."
+      - "Video: feloldja a 30 perces felvételi korlátot, és az RX100 IV 5 perces 4K-korlátját."
+      - "Region: több mint 30 nyelvet old fel, megjeleníti a PAL / NTSC választót, vagy elrejti, hogy az NTSC-képernyő ne jelenjen meg minden indításkor."
+      - "Protection: csak akkor kapcsolja ki, ha egy beállítás azért nem sikerül, mert a beállításfájl zárolt, és utána kapcsolja vissza."
+    remove:
+      - "A Tweaket a gép Application Management menüjével távolíthatja el: a módosított beállítások megmaradnak."
+      - "Gyári visszaállítás vagy firmware-frissítés minden alkalmazást töröl, és néhány beállítást visszaállíthat: telepítse újra a Tweaket, és állítsa be őket újra."
   nova:
     warn: "A NOVA telepítése kétszer írja újra a gép firmware-ét. Ha írás közben megszűnik a tápellátás, a gép többé nem indulhat el, és a Panasonic szervizen kívül nem ismert javítás; a telepítő csak teli akkumulátorral indul."
     need:

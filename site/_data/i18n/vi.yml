@@ -893,7 +893,7 @@ rsc_g_source: "Các bước lấy từ tài liệu của chính dự án, kiểm
 rsc_title_p_recipe_lab: "Recipe Lab cho Sony α6000, α7 II và RX100"
 rsc_desc_p_recipe_lab: "Màu phim Recipe Lab trên máy ảnh Sony: các bước cài cho từng đời máy theo tài liệu của dự án, và mọi đời máy chạy được."
 rsc_title_p_openmemories: "OpenMemories-Tweak cho máy ảnh Sony"
-rsc_desc_p_openmemories: "OpenMemories-Tweak trên máy ảnh Sony: những gì được mở khoá, mọi đời máy chạy được, và trang cài đặt của dự án."
+rsc_desc_p_openmemories: "OpenMemories-Tweak trên máy ảnh Sony: những gì được mở khoá, các bước cài cho từng đời máy theo tài liệu của dự án, và mọi đời máy."
 rsc_title_p_magic_lantern: "Magic Lantern cho máy ảnh Canon EOS"
 rsc_desc_p_magic_lantern: "Magic Lantern trên máy ảnh Canon EOS: tính năng thêm vào, mọi đời máy chạy được, trang cài đặt và FAQ của dự án."
 rsc_title_p_chdk: "CHDK cho Canon PowerShot và IXUS"
@@ -907,6 +907,22 @@ rsc_desc_p_nikon_patch: "Nikon Patch trên máy DSLR Nikon: tính năng thêm v�
 rsc_title_p_fujihack: "Fujihack cho máy ảnh Fujifilm"
 rsc_desc_p_fujihack: "Fujihack trên máy ảnh Fujifilm: tiến độ nghiên cứu, các đời máy liên quan, và trang của chính dự án."
 rsc_guides:
+  openmemories:
+    need:
+      - "Máy ảnh Sony có PlayMemories Camera Apps (MENU → Application), pin đã sạc, thẻ nhớ và cáp USB của máy."
+      - "Trình cài Sony-PMCA-RE: pmca-gui từ trang releases cho Windows hoặc macOS (bản macOS ít được thử hơn và có thể cần Camera Driver của Sony), hoặc trên Linux là mã nguồn với Python 3: pip install -r requirements.txt, rồi ./pmca-gui.py."
+    install:
+      - "Cắm máy ảnh ở chế độ mass storage. Trên macOS, đóng Photos, Dropbox và Google Drive trước."
+      - "Trong pmca-gui, mở thẻ Install app, chọn OpenMemories: Tweak trong danh sách và bấm Install selected app; với pmca-console, chạy pmca-console install -i rồi chọn Tweak."
+      - "Khi trình cài xong, Tweak có trong Application List của máy ảnh."
+    first:
+      - "Mở Tweak từ Application List; MENU để thoát, và Tweak ghi log vào thẻ (TWEAKLOG.TXT)."
+      - "Video: bỏ giới hạn quay 30 phút, và giới hạn 4K 5 phút của RX100 IV."
+      - "Region: mở khoá hơn 30 ngôn ngữ, hiện mục chọn PAL / NTSC, hoặc ẩn mục này để màn hình NTSC không hiện mỗi lần bật máy."
+      - "Protection: chỉ tắt khi một thiết lập không lưu được vì tệp thiết lập bị khoá, và bật lại khi xong."
+    remove:
+      - "Gỡ Tweak bằng Application Management của máy ảnh: các thiết lập đã đổi vẫn giữ nguyên."
+      - "Khôi phục cài đặt gốc hoặc cập nhật firmware sẽ xoá mọi ứng dụng và có thể đặt lại vài thiết lập: cài lại Tweak và chỉnh lại."
   nova:
     warn: "Cài NOVA ghi lại firmware của máy ảnh hai lần. Mất điện giữa lúc ghi có thể khiến máy không khởi động được nữa, và chưa có cách sửa nào ngoài trung tâm bảo hành Panasonic; trình cài chỉ chạy khi pin đầy."
     need:
