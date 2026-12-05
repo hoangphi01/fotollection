@@ -41,6 +41,7 @@ Read this table in full before any task; then read in full every entry whose Are
 - A size a family of blocks shares is set once in the block; a block that places something absolutely keeps room for it beside it. Kept by: `check-lego` (pop-up widths), UI-LAYOUT-022.
 - A new state or variant of a shared block is checked in both themes, in dark against its `dark:` and `hover:` utilities. Kept by: UI-STATE-009.
 - A rule for one block names that block's own mark, never a shared class it happens to sit in (the website's `.cta`). Kept by: no machine check yet.
+- A look seen wrong in one place is fixed in its block, never redrawn beside it (the website's `.badge`: one block, variants change colours only). Kept by: `check-site-i18n` (1b, the state-badge include).
 - A block that is not a stack resets what its folds read from the stack around it (`--stack-gap`), and the measure opens and folds its groups both ways. Kept by: UI-LAYOUT-002 on RollSense's panel (folded years).
 - A theme's colour is a literal value, never a `color-mix` of two far hues, and a theme that changes the accent changes the shade its lips and shadows mix with. Kept by: no machine check yet (UI-MANUAL-009 by eye, both themes).
 - A row that is itself the control draws its check box as a picture, never a second control inside it. Kept by: UI-A11Y-002 (axe nested-interactive).
@@ -166,6 +167,14 @@ Read this table in full before any task; then read in full every entry whose Are
 - **Why:** the pages were drawn from the site's general classes (`.more`, `.badge`, `.card`) without reading STYLE_RULE §4, which the website follows too: actions are raised buttons, a badge is raised a step below a button, a state badge is solid with white words and its own icon, a warning every visitor must read is red (`.alert-danger`). The style-audit skill was not run for a website page.
 - **Fix:** the project, source, questions, maker and brand links are `.button`s (the project's site in the brand face); every badge has the chip's 2 px lip; the states are solid danger red (CircleAlert) or warning amber (TriangleAlert); the notice wears `.alert-danger`'s red.
 - **Rule:** a new website page is checked against STYLE_RULE §4 and the site's existing blocks before the owner sees it, in both themes.
+
+### The website's badges were drawn four ways, and the Resources cards placed their buttons by their words (site)
+
+- **Area:** ui-blocks
+- **Seen:** on 2026-12-05 the owner sent the hero's badges beside the NOVA page's: "the badges are fragmented, not reused properly". The base `.badge` was flat; the hero redrew it with a button's 3 px lip and lift; `.badge.shield` brightened on hover; the Resources pages drew a third depth with a 2 px lip on `.rsc-tags .badge, .rsc-table .badge, .rsc-status` and fixed the serif heading font only in `h1` and `h3`; the state badge's markup and icon were written out five times. In the same hour: the maker cards' buttons sat at a different height in each card of a row, and the guide's source line touched the folds above it.
+- **Why:** each page fixed its own badge where it was seen instead of changing the block, so every fix added a copy; a card's buttons followed its text because nothing put them at its foot; the folds' grid had no bottom margin, while the home page's `.cta` keeps 12 px under it for its line.
+- **Fix:** one `.badge` in `site.css` holds the depth (the top light, a 2 px lip of its own face or `--lip-color`, a small shadow), the body font, the icon size and no hover; `brand`, `warning` and `danger` only change its colours, and the hero's row only its height. `badge-state.html` draws a state badge with its icon. A Resources card whose last child is `.rsc-links` is a column with the buttons at its foot (`margin-top: auto`); `.rsc-folds` keeps `.cta`'s 12 px under it. `check-site-i18n` fails on a `.badge` rule elsewhere that sets depth, font or hover and on a hand-written state badge, shown failing on the old CSS (3 rules) first.
+- **Rule:** a look seen wrong in one place is fixed in its block, never beside it; a row of cards puts its actions at the same foot; a line under a block takes the spacing the home page gives the same pair.
 
 ### The Vietnamese manual and site still said "app" and "nó" (text)
 

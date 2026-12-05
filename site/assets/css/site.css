@@ -304,11 +304,19 @@ main:focus { outline: none; }
 .hero { padding: 48px 0 24px; }
 .hero-text { max-width: 760px; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-.badges .badge { margin: 0; }
-.badge.shield { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
-.badge.shield .icon { width: 1.1em; height: 1.1em; }
-.badge.shield:hover { filter: brightness(1.08); }
-.badge { display: inline-block; padding: 3px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--leaf) 25%, transparent); background: var(--leaf-soft); color: var(--leaf-ink); font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; }
+/* The site's one badge (STYLE_RULE §4, owner 2026-12-05: "one badge, reused"): solid, raised a step below a
+   button (the top light, a 2 px lip in a shade of its own face or its own --lip-color, a small shadow), never
+   reacting to the pointer, in the body font wherever it sits (a serif heading included). A name badge (a camera
+   line, the hero's facts) wears the leaf; `brand` the theme's accent; `neutral` a fact that is no state (firmware that cannot run add-ons); `warning` and `danger` are the states, solid
+   with white words and their Lucide icon (badge-state.html), with ui/src/index.css's --warning-solid,
+   --danger-solid and their lips. The hero's row (.badges) only makes them as tall as its 32 px. */
+.badge { --face: var(--leaf-soft); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--leaf) 25%, transparent); background: var(--face); color: var(--leaf-ink); font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 0.85rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; white-space: nowrap; text-decoration: none; vertical-align: middle; box-shadow: inset 0 1px 0 var(--highlight), inset 0 -2px 0 var(--lip-color, color-mix(in oklch, var(--face), var(--shade) var(--lip-mix))), 0 1px 2px color-mix(in oklch, var(--lip-color, var(--shade)), transparent 60%); }
+.badge .icon { width: 14px; height: 14px; flex: none; }
+.badge.brand { --face: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.badge.warning { --face: oklch(0.565 0.13 62); --lip-color: oklch(0.41 0.1 52); border-color: var(--lip-color); color: #fff; }
+.badge.neutral { --face: color-mix(in srgb, var(--ink) 8%, var(--surface)); border-color: var(--line); color: var(--ink-2); }
+.badge.danger { --face: oklch(0.54 0.18 27); --lip-color: oklch(0.36 0.13 12); border-color: var(--lip-color); color: #fff; }
+:is(h1, h2, h3, summary) .badge { margin-left: 6px; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 28px 0 12px; }
 .cta-count { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 /* Under the stacked buttons of a phone it centres on its own line; beside them on a wide screen. */
@@ -408,7 +416,7 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 .perf-head .rsc-links { margin: 20px 0; }
 .rsc-alerts { display: grid; gap: 16px; margin: 24px 0 32px; align-items: start; }
 @media (min-width: 900px) { .rsc-alerts:has(.rsc-warn) { grid-template-columns: 1fr 1fr; } .rsc-alerts:not(:has(.rsc-warn)) { max-width: 820px; } }
-.rsc-folds { margin-top: 16px; align-items: start; }
+.rsc-folds { margin: 16px 0 12px; align-items: start; } /* the line under it stands off as the home page's under .cta (12 px below the block) */
 .rsc-folds details[open] { grid-column: 1 / -1; }
 @media (min-width: 700px) { :is(#projects, #maker) .cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } }
 .rsc-source a { overflow-wrap: anywhere; }
@@ -416,25 +424,15 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 .rsc-guide h4:first-child { margin-top: 0; }
 .rsc-guide :is(ul, ol) { margin: 0; padding-left: 1.3em; }
 .rsc-guide li + li { margin-top: 4px; }
-.rsc-status { margin: 0 0 0 6px; vertical-align: 2px; }
 .rsc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
 .rsc-links .button { flex: none; }
+/* A Resources card's buttons sit at its bottom left, the same line in every card of a row however long its words
+   (owner, 2026-12-05). */
+.card:has(> .rsc-links:last-child) { display: flex; flex-direction: column; }
+.card > .rsc-links:last-child { margin-top: auto; padding-top: 16px; }
 .rsc-tags { list-style: none; margin: 24px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.rsc-tags .badge, .rsc-table .badge { margin: 0; text-decoration: none; white-space: nowrap; }
 .rsc-table tbody + tbody { border-top: 2px solid var(--line); }
 .rsc-aka { display: block; font-weight: 400; }
-/* Every badge of the Resources pages as STYLE_RULE §4's badges (FR-099, owner 2026-12-05): raised a step below a
-   button (a 2 px lip in a shade of its own face, a small shadow), never reacting to the pointer. A state badge
-   is solid with white words and its own Lucide icon, as the app's: no longer updated in danger red
-   (CircleAlert), pre-release, in progress, unconfirmed and research in warning amber (TriangleAlert), with
-   ui/src/index.css's --danger-solid, --warning-solid and their lips; firmware that cannot run add-ons neutral. */
-.rsc-tags .badge, .rsc-table .badge, .rsc-status { --face: var(--leaf-soft); display: inline-flex; align-items: center; gap: 5px; box-shadow: inset 0 1px 0 var(--highlight), inset 0 -2px 0 var(--lip-color, color-mix(in oklch, var(--face), var(--shade) var(--lip-mix))), 0 1px 2px color-mix(in oklch, var(--lip-color, var(--shade)), transparent 60%); }
-.rsc-status .icon { width: 14px; height: 14px; flex: none; }
-:is(h1, h3) .rsc-status { font-family: 'Be Vietnam Pro', system-ui, sans-serif; letter-spacing: 0; }
-.rsc-status.rsc-signed { --face: color-mix(in srgb, var(--ink) 8%, var(--surface)); margin: 0; background: var(--face); border-color: var(--line); color: var(--ink-2); }
-.rsc-status.rsc-dormant { --face: oklch(0.54 0.18 27); --lip-color: oklch(0.36 0.13 12); }
-.rsc-status.rsc-prerelease, .rsc-status.rsc-wip, .rsc-status.rsc-unconfirmed, .rsc-status.rsc-research { --face: oklch(0.565 0.13 62); --lip-color: oklch(0.41 0.1 52); }
-.rsc-status:is(.rsc-dormant, .rsc-prerelease, .rsc-wip, .rsc-unconfirmed, .rsc-research) { background: var(--face); border-color: var(--lip-color); color: #fff; }
 @media (max-width: 599px) {
   .rsc-table thead { display: none; }
   .rsc-table tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
@@ -882,10 +880,10 @@ h2 .fn-ref { font-size: 0.4em; }
 .footer { border-top: 1px solid var(--line); padding: 32px 0 88px; }
 /* The footer (owner, 2026-12-05, after toki.cz): the brand, then three headed columns of links; one line of
    licence and analytics under a hairline. */
-.footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 32px; }
-.footer-row .footer-head { margin: 4px 0 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .footer-row { display: grid; gap: 32px; }
 .footer-row p { margin-top: 8px; }
+.footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 32px; }
+.footer-row .footer-head { margin: 4px 0 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .footer-made { max-width: 46ch; font-size: 0.9rem; }
 .footer-visits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 /* Report a problem (FR-069): filled red, white text (5.6:1), the same in both themes. */
@@ -971,9 +969,8 @@ h2.with-icon .icon { width: 0.85em; height: 0.85em; flex: none; color: var(--bra
 .button:active, .pill:active { transform: translateY(1px); box-shadow: inset 0 1px 0 var(--highlight), inset 0 -1px 0 color-mix(in oklch, var(--face), var(--shade) var(--lip-mix)); }
 .card { --face: var(--surface); box-shadow: inset 0 1px 0 var(--highlight), inset 0 calc(-1 * var(--lip)) 0 color-mix(in oklch, var(--face), var(--shade) var(--lip-mix)), var(--lift); }
 .stat { box-shadow: inset 0 calc(-1 * var(--lip)) 0 color-mix(in oklch, var(--brand), var(--shade) var(--lip-mix)), var(--lift); }
-/* The hero's badges as the app's badges (owner, 2026-11-06): one 32 px height, the lip in a shade of their own colour. */
-.badges .badge { --face: var(--leaf-soft); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; line-height: 1.3; box-shadow: inset 0 1px 0 var(--highlight), inset 0 calc(-1 * var(--lip)) 0 color-mix(in oklch, var(--face), var(--shade) var(--lip-mix)), var(--lift); }
-.badges .badge.shield { --face: var(--brand); }
+/* The hero's badges (owner, 2026-11-06): one 32 px height beside the buttons; the look is .badge's. */
+.badges .badge { min-height: 32px; padding: 4px 12px; white-space: normal; }
 /* "Listed on" badges beside the download buttons (owner, 2026-11-07: one border, the page's):
    one block, `.listed`, with the buttons' 44 px height, 10 px corners, lip and lift; only the
    colours are the listing's own. VNLF's greens (apps.vietnamlinuxfamily.net: --green-700

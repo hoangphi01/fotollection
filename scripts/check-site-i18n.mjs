@@ -44,6 +44,8 @@ for (const dir of ['_layouts', '_includes']) {
           for (const [re, why] of banned) if (re.test(line)) problems.push(`${path.relative(root, file)}:${i + 1} ${why}`)
           if (/<\w+[^>]*\spopover[\s>=]/.test(line)) popover = true
           if (popover && /loading="lazy"/.test(line)) problems.push(`${path.relative(root, file)}:${i + 1} a lazy picture inside a popover shows only after it opens; inline it or load it with the page`)
+          // One badge, reused (owner, 2026-12-05): a state badge comes from badge-state.html, never written by hand.
+          if (name !== 'badge-state.html' && /class="badge (warning|danger)/.test(line)) problems.push(`${path.relative(root, file)}:${i + 1} writes a state badge by hand; include badge-state.html`)
         })
       }
     }
@@ -223,6 +225,15 @@ for (const code of files) {
     if (/^ {2}(kicker|before|accent|after|sub|shield): ".*\\n/.test(line)) problems.push(`${code}.yml:${i + 1} a link-preview card's line holds a line break`)
   })
 }
+// 1b. The site's badge is one block in site.css (STYLE_RULE §4, owner 2026-12-05): its depth, font and icon are
+// set once on `.badge`; a rule for a badge in one place may size it, never draw it again.
+{
+  const css = readFileSync(path.join(site, 'assets/css/site.css'), 'utf8')
+  for (const m of css.matchAll(/^([^{}\n]*\.badge[^{}\n]*)\{([^}]*)\}/gm)) {
+    if (m[1].trim() !== '.badge' && /box-shadow|font-family|:hover/.test(m[1] + m[2])) problems.push(`site/assets/css/site.css: "${m[1].trim()}" draws a badge again (depth, font or hover); set it once on .badge`)
+  }
+}
+
 // 3a'. Vietnamese text names the software in the third person, in technical words (owner,
 // 2026-12-05, said twice): never "app" or "nó", in the site's words or the manual. Names such
 // as App Store, AppImage or PlayMemories Camera Apps stay, and another program's own label

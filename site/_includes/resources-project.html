@@ -13,7 +13,7 @@
 <section class="section perf-head">
   <div class="wrap">
     <p class="kicker"><a href="{{ 'resources' | url_for: pg.lang | relative_url }}">{{ t.rsc_title }}</a> · <a href="{{ brand_page | url_for: pg.lang | relative_url }}">{{ brand.name }}</a></p>
-    <h1>{{ t[title_key] }}{% if p.status %}{% assign status = 'rsc_status_' | append: p.status %} <span class="badge rsc-status rsc-{{ p.status }}">{% if p.status == 'dormant' %}{% include icons/circle-alert.svg %}{% else %}{% include icons/triangle-alert.svg %}{% endif %}{{ t[status] }}</span>{% endif %}</h1>
+    <h1>{{ t[title_key] }}{% if p.status %} {% include badge-state.html state=p.status %}{% endif %}</h1>
     <p class="lead narrow">{{ words.adds }}{% include fn.html keys="fn_firmware" %}</p>
     <p class="small muted">{{ t.rsc_cameras }}: {{ words.cameras }}{% if p.licence %} · {{ t.rsc_licence }}: {{ p.licence }}{% endif %}</p>
     <p class="rsc-links"><a class="button primary" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="button" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}{% if p.faq %}<a class="button" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a>{% endif %}</p>
@@ -39,7 +39,7 @@
     <div class="cards rsc-folds">
       {%- for g in cams.lines %}{% for c in g.models %}{% if c.projects contains p.id %}
       <details class="card perf-fold rsc-guide">
-        <summary><span>{{ c.model }}{% if c.aka %} <span class="small muted">{{ c.aka }}</span>{% endif %}{% if c.state %}{% assign state = 'rsc_status_' | append: c.state %} <span class="badge rsc-status rsc-{{ c.state }}">{% include icons/triangle-alert.svg %}{{ t[state] }}</span>{% endif %}</span></summary>
+        <summary><span>{{ c.model }}{% if c.aka %} <span class="small muted">{{ c.aka }}</span>{% endif %}{% if c.state %} {% include badge-state.html state=c.state %}{% endif %}</span></summary>
         <div class="perf-fold-body">
         {%- assign notes = c.notes[p.id] -%}
         {%- if notes %}
@@ -74,7 +74,7 @@
           <tr>
             <th scope="row">{{ c.model }}{% if c.aka %}<span class="rsc-aka small muted">{{ c.aka }}</span>{% endif %}</th>
             <td><span class="badge">{{ g.line }}</span></td>
-            <td>{{ p.name }}{% if c.fw %} <span class="small muted">· {{ t.rsc_fw }} {{ c.fw }}</span>{% endif %}{% if c.state %}{% assign state = 'rsc_status_' | append: c.state %} <span class="badge rsc-status rsc-{{ c.state }}">{% include icons/triangle-alert.svg %}{{ t[state] }}</span>{% endif %}</td>
+            <td>{{ p.name }}{% if c.fw %} <span class="small muted">· {{ t.rsc_fw }} {{ c.fw }}</span>{% endif %}{% if c.state %} {% include badge-state.html state=c.state %}{% endif %}</td>
           </tr>
           {%- endif %}{% endfor %}{% endfor %}
         </tbody>
