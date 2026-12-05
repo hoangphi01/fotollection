@@ -1,4 +1,4 @@
-{%- comment %} Two bar lists on the landing page (owner, 2026-12-05, after Zigzag's "The lightweight browser"): the app's size beside RawTherapee and Lightroom Classic, then the Rust core beside a web app in Chromium on the same 96 photos. Numbers from site/_data/landing.json, which bench/chart.mjs writes from bench/results (app-size.json, rust-*, web-*); check-docs.sh fails when it is stale. Each list's bars share one scale, Fotollection's in the accent. {% endcomment -%}
+{%- comment %} Two bar lists on the landing page (owner, 2026-12-05, after Zigzag's "The lightweight browser"): the app's size beside RawTherapee and Lightroom (its Mac App Store size), then the Rust core beside a web app in Chromium on the same 96 photos. Numbers from site/_data/landing.json, which bench/chart.mjs writes from bench/results (app-size.json, rust-*, web-*); check-docs.sh fails when it is stale. Each list's bars share one scale, Fotollection's in the accent. {% endcomment -%}
 {%- assign lean = site.data.landing -%}
 {%- assign lang = pg.lang -%}
 <section class="section lean-section" id="lean">

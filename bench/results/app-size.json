@@ -3,14 +3,22 @@
   "machine": "Apple M3, 16 GB, macOS",
   "method": "du -sk of the installed .app in /Applications; MB = 1,000,000 bytes",
   "apps": [
-    { "name": "Fotollection", "version": "0.14.3", "kib": 158436 },
-    { "name": "RawTherapee", "version": "5.13", "kib": 367728 }
+    {
+      "name": "Fotollection",
+      "version": "0.14.3",
+      "kib": 158436
+    },
+    {
+      "name": "RawTherapee",
+      "version": "5.13",
+      "kib": 367728
+    }
   ],
   "published": [
     {
-      "name": "Lightroom Classic",
-      "mb": 8000,
-      "source": "Adobe's minimum free disk space, helpx.adobe.com/lightroom-classic/desktop/system-requirements, checked 2026-12-05"
+      "name": "Lightroom",
+      "mb": 2900,
+      "source": "the Size on Adobe Lightroom 10.0's Mac App Store page (apps.apple.com/us/app/id1451544217), 2.9 GB, checked 2026-12-05"
     }
   ]
 }
