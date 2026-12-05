@@ -1,4 +1,4 @@
-{%- comment %} A community project's own Resources page (owner, 2026-12-05: a card on the brand page opens it, so a shared link previews the project): its header, the notice, its install guide with one fold per camera model (rsc_guides.<id> in i18n/<code>.yml, every step from the project's own docs named in resources.yml `guide`, each model's notes from cameras.yml `notes`), the models it runs on, and the closing download call. Takes `project`, an id of resources.yml `open`. Words: rsc_*, rsc_title_p_<id>, rsc_desc_p_<id>, rsc_items.<id>. {% endcomment -%}
+{%- comment %} A community project's own Resources page (owner, 2026-12-05: a card on the brand page opens it, so a shared link previews the project): its header, the notice, laid out full width as the index (owner, 2026-12-05: never one side empty and the other crowded): the notice and the project's warning side by side, then its install guide with one fold per camera model in the `.cards` grid, an open fold the whole row's width (rsc_guides.<id> in i18n/<code>.yml, every step from the project's own docs named in resources.yml `guide`, each model's notes from cameras.yml `notes`), the models it runs on, and the closing download call. Takes `project`, an id of resources.yml `open`. Words: rsc_*, rsc_title_p_<id>, rsc_desc_p_<id>, rsc_items.<id>. {% endcomment -%}
 {%- assign t = site.data.i18n[pg.lang] -%}
 {%- assign rsc = site.data.resources -%}
 {%- for o in rsc.open %}{% if o.id == include.project %}{% assign p = o %}{% endif %}{% endfor -%}
@@ -22,21 +22,21 @@
 </section>
 
 <section class="section" id="guide">
-  <div class="wrap perf-part">
-    <div>
-      <h2>{{ t.rsc_g_title }}</h2>
-      <p class="lead">{% if guide %}{{ t.rsc_g_lead }}{% elsif words.note %}{{ words.note }}{% else %}{{ t.rsc_g_none }}{% endif %}</p>
-    </div>
-    <div class="charts">
+  <div class="wrap">
+    <h2>{{ t.rsc_g_title }}</h2>
+    <p class="lead narrow">{% if guide %}{{ t.rsc_g_lead }}{% elsif words.note %}{{ words.note }}{% else %}{{ t.rsc_g_none }}{% endif %}</p>
+    <div class="rsc-alerts">
       {% include resources-notice.html %}
-      {%- if guide %}
       {%- if guide.warn %}
       <article class="card rsc-notice rsc-warn">
         {% include icons/triangle-alert.svg %}
         <p>{{ guide.warn }}</p>
       </article>
       {%- endif %}
-      <h3>{{ t.rsc_g_pick }}</h3>
+    </div>
+    {%- if guide %}
+    <h3>{{ t.rsc_g_pick }}</h3>
+    <div class="cards rsc-folds">
       {%- for g in cams.lines %}{% for c in g.models %}{% if c.projects contains p.id %}
       <details class="card perf-fold rsc-guide">
         <summary><span>{{ c.model }}{% if c.aka %} <span class="small muted">{{ c.aka }}</span>{% endif %}{% if c.state %}{% assign state = 'rsc_status_' | append: c.state %} <span class="badge rsc-status rsc-{{ c.state }}">{% include icons/triangle-alert.svg %}{{ t[state] }}</span>{% endif %}</span></summary>
@@ -55,11 +55,11 @@
         </div>
       </details>
       {%- endif %}{% endfor %}{% endfor %}
-      <p class="small muted">{{ t.rsc_g_source }} {% for u in p.guide %}<a href="{{ u }}" rel="noopener">{{ u | replace: 'https://', '' }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+    </div>
+      <p class="small muted rsc-source">{{ t.rsc_g_source }} {% for u in p.guide %}<a href="{{ u }}" rel="noopener">{{ u | replace: 'https://', '' }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
       {%- else %}
       <p class="rsc-links"><a class="button primary" href="{{ p.repo | default: p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a></p>
       {%- endif %}
-    </div>
   </div>
 </section>
 

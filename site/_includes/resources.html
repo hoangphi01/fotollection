@@ -1,4 +1,4 @@
-{%- comment %} The Resources index (owner, 2026-12-05): a card per brand that has community firmware or camera apps, each to its own page (resources-brand.html), then each maker's own firmware page, from site/_data/resources.yml; words rsc_* in i18n/<code>.yml. Laid out like the Code signing page (the same header, a part per topic), the brands as the site's `.cards` grid under the notice (owner, 2026-12-05: a grid, not one column), with the way back to Fotollection under the header and the closing download call. A short notice heads the community projects (owner, 2026-12-05). Every link is to the project's or the maker's own page. {% endcomment -%}
+{%- comment %} The Resources index (owner, 2026-12-05): a card per brand that has community firmware or camera apps, each to its own page (resources-brand.html), then each maker's own firmware page, from site/_data/resources.yml; words rsc_* in i18n/<code>.yml. Laid out like the Code signing page (the same header, a part per topic), the brands under the notice and the makers as the site's `.cards` grid (owner, 2026-12-05: a grid, not one column), with the way back to Fotollection under the header and the closing download call. A short notice heads the community projects (owner, 2026-12-05). Every link is to the project's or the maker's own page. {% endcomment -%}
 {%- assign t = site.data.i18n[pg.lang] -%}
 {%- assign rsc = site.data.resources -%}
 <section class="section perf-head">
@@ -21,7 +21,7 @@
       <article class="card">
         <h3>{{ b.name }}</h3>
         <p>{% for id in b.projects %}{% for p in rsc.open %}{% if p.id == id %}{{ p.name }}{% endif %}{% endfor %}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-        <p class="rsc-links"><a class="button" href="{{ page_id | url_for: pg.lang | relative_url }}">{{ t.rsc_see }} {% include icons/arrow-right.svg %}</a></p>
+        <p class="rsc-links"><a class="button primary" href="{{ page_id | url_for: pg.lang | relative_url }}">{{ t.rsc_see }} {% include icons/arrow-right.svg %}</a></p>
       </article>
       {%- endfor %}
     </div>
@@ -29,12 +29,10 @@
 </section>
 
 <section class="section tint" id="makers">
-  <div class="wrap perf-part">
-    <div>
-      <h2>{{ t.rsc_makers_title }}</h2>
-      <p class="lead">{{ t.rsc_makers_lead }}</p>
-    </div>
-    <div class="charts rsc-makers">
+  <div class="wrap">
+    <h2>{{ t.rsc_makers_title }}</h2>
+    <p class="lead narrow">{{ t.rsc_makers_lead }}</p>
+    <div class="cards">
       {%- for m in rsc.makers %}
       {% include resources-maker.html m=m %}
       {%- endfor %}

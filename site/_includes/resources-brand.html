@@ -1,4 +1,4 @@
-{%- comment %} A brand's Resources page (owner, 2026-12-05): its community firmware and camera apps, a table of every camera model they run on grouped by line with a tag per line, and the maker's own firmware page. Takes `brand`, an id of resources.yml `brands`; the models from site/_data/cameras.yml (each from the project's own list, its source and date there); words rsc_* and rsc_title_<brand>, rsc_desc_<brand> in i18n/<code>.yml. The notice heads the projects (owner, 2026-12-05). Each project's name and first button open its own page (resources-project.html). {% endcomment -%}
+{%- comment %} A brand's Resources page (owner, 2026-12-05): its community firmware and camera apps, a table of every camera model they run on grouped by line with a tag per line, and the maker's own firmware page. Takes `brand`, an id of resources.yml `brands`; the models from site/_data/cameras.yml (each from the project's own list, its source and date there); words rsc_* and rsc_title_<brand>, rsc_desc_<brand> in i18n/<code>.yml. The notice heads the projects, laid out as the index's `.cards` grid (owner, 2026-12-05). Each project's name and first button open its own page (resources-project.html). {% endcomment -%}
 {%- assign t = site.data.i18n[pg.lang] -%}
 {%- assign rsc = site.data.resources -%}
 {%- for b in rsc.brands %}{% if b.id == include.brand %}{% assign brand = b %}{% endif %}{% endfor -%}
@@ -15,13 +15,11 @@
 </section>
 
 <section class="section" id="projects">
-  <div class="wrap perf-part">
-    <div>
-      <h2>{{ t.rsc_open_title }}</h2>
-      <p class="lead">{{ t.rsc_open_lead }}</p>
-    </div>
-    <div class="charts">
-      {% include resources-notice.html %}
+  <div class="wrap">
+    <h2>{{ t.rsc_open_title }}</h2>
+    <p class="lead narrow">{{ t.rsc_open_lead }}</p>
+    {% include resources-notice.html %}
+    <div class="cards">
       {%- for id in brand.projects %}{% for p in rsc.open %}{% if p.id == id %}
       {%- assign words = t.rsc_items[p.id] %}
       <article class="card" id="{{ p.id }}">
@@ -71,12 +69,10 @@
 {%- endif %}
 
 <section class="section" id="maker">
-  <div class="wrap perf-part">
-    <div>
-      <h2>{{ t.rsc_maker_title }}</h2>
-      <p class="lead">{{ t.rsc_makers_lead }}</p>
-    </div>
-    <div class="charts">
+  <div class="wrap">
+    <h2>{{ t.rsc_maker_title }}</h2>
+    <p class="lead narrow">{{ t.rsc_makers_lead }}</p>
+    <div class="cards">
       {%- for m in rsc.makers %}{% if m.brand == include.brand %}
       {% include resources-maker.html m=m %}
       {%- endif %}{% endfor %}
