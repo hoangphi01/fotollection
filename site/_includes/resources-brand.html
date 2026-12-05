@@ -25,13 +25,10 @@
       {%- for id in brand.projects %}{% for p in rsc.open %}{% if p.id == id %}
       {%- assign words = t.rsc_items[p.id] %}
       <article class="card" id="{{ p.id }}">
-        <h3>{{ p.name }}{% if p.status %}{% assign status = 'rsc_status_' | append: p.status %} <span class="badge rsc-status">{{ t[status] }}</span>{% endif %}</h3>
+        <h3>{{ p.name }}{% if p.status %}{% assign status = 'rsc_status_' | append: p.status %} <span class="badge rsc-status rsc-{{ p.status }}">{% if p.status == 'dormant' %}{% include icons/circle-alert.svg %}{% else %}{% include icons/triangle-alert.svg %}{% endif %}{{ t[status] }}</span>{% endif %}</h3>
         <p>{{ words.adds }}</p>
         <p class="small muted">{{ t.rsc_cameras }}: {{ words.cameras }}{% if p.licence %} · {{ t.rsc_licence }}: {{ p.licence }}{% endif %}</p>
-        <p class="rsc-links"><a class="more" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="more" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}</p>
-        {%- if p.faq %}
-        <p><a class="button rsc-faq" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a></p>
-        {%- endif %}
+        <p class="rsc-links"><a class="button primary" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="button" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}{% if p.faq %}<a class="button" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a>{% endif %}</p>
       </article>
       {%- endif %}{% endfor %}{% endfor %}
     </div>
@@ -57,7 +54,7 @@
           <tr>
             <th scope="row">{{ c.model }}{% if c.aka %}<span class="rsc-aka small muted">{{ c.aka }}</span>{% endif %}</th>
             <td><span class="badge">{{ g.line }}</span></td>
-            <td>{% for id in c.projects %}{% for p in rsc.open %}{% if p.id == id %}<a href="#{{ p.id }}">{{ p.name }}</a>{% endif %}{% endfor %}{% unless forloop.last %} · {% endunless %}{% endfor %}{% if c.fw %} <span class="small muted">· {{ t.rsc_fw }} {{ c.fw }}</span>{% endif %}{% if c.state %}{% assign state = 'rsc_status_' | append: c.state %} <span class="badge rsc-status rsc-{{ c.state }}">{{ t[state] }}</span>{% endif %}</td>
+            <td>{% for id in c.projects %}{% for p in rsc.open %}{% if p.id == id %}<a href="#{{ p.id }}">{{ p.name }}</a>{% endif %}{% endfor %}{% unless forloop.last %} · {% endunless %}{% endfor %}{% if c.fw %} <span class="small muted">· {{ t.rsc_fw }} {{ c.fw }}</span>{% endif %}{% if c.state %}{% assign state = 'rsc_status_' | append: c.state %} <span class="badge rsc-status rsc-{{ c.state }}">{% unless c.state == 'signed' %}{% include icons/triangle-alert.svg %}{% endunless %}{{ t[state] }}</span>{% endif %}</td>
           </tr>
           {%- endfor %}
         </tbody>

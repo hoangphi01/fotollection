@@ -223,6 +223,15 @@ for (const code of files) {
     if (/^ {2}(kicker|before|accent|after|sub|shield): ".*\\n/.test(line)) problems.push(`${code}.yml:${i + 1} a link-preview card's line holds a line break`)
   })
 }
+// 3a'. Vietnamese text names the software in the third person, in technical words (owner,
+// 2026-12-05, said twice): never "app" or "nó", in the site's words or the manual. Names such
+// as App Store, AppImage or PlayMemories Camera Apps stay.
+for (const file of [path.join(wordsDir, 'vi.yml'), path.join(root, 'docs/USER_GUIDE.vi.md')]) {
+  if (!existsSync(file)) continue
+  readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+    if (/(?<![\p{L}\p{N}./-])(apps?|App(?= \p{Ll}))(?![\p{L}\p{N}])/u.test(line) || /(?<![\p{L}\p{N}])[Nn]ó(?![\p{L}\p{N}])/u.test(line)) problems.push(`${path.relative(root, file)}:${i + 1} says "app" or "nó": name Fotollection or the part of the interface`)
+  })
+}
 // 3b. A page's search description is at most 150 characters wide in every language (the five
 // experts' review, 2026-11-20: search engines cut what is longer); a Chinese, Japanese or Korean
 // character is as wide as two Latin ones (UI audit, 2026-11-21).

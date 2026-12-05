@@ -392,20 +392,33 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
   .lean-bar { height: 10px; }
 }
 @media (min-width: 900px) { .lean-grid { grid-template-columns: 5fr 7fr; gap: 64px; } }
-/* The Resources pages (#brands, #projects, #cameras): the notice's icon beside its words, a
+/* The Resources pages (#brands, #projects, #cameras): the notice in the warning's red (.alert-danger, owner
+   2026-12-05), its icon beside its words, a
    project's status as a badge in its title, the makers' cards in a grid, the camera lines as tags. */
 .rsc-notice { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; }
-.rsc-notice > .icon { margin: 2px 0 0; color: var(--accent); }
+.rsc-notice { border: 2px solid var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--surface)); --face: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
+.rsc-notice > .icon { margin: 2px 0 0; color: var(--danger); }
 .rsc-notice p { margin: 0; }
 .rsc-status { margin: 0 0 0 6px; vertical-align: 2px; }
-.rsc-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.rsc-faq { flex: none; }
+.rsc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+.rsc-links .button { flex: none; }
 .rsc-makers { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); max-width: none; }
 .rsc-tags { list-style: none; margin: 24px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .rsc-tags .badge, .rsc-table .badge { margin: 0; text-decoration: none; white-space: nowrap; }
 .rsc-table tbody + tbody { border-top: 2px solid var(--line); }
 .rsc-aka { display: block; font-weight: 400; }
-.rsc-status.rsc-signed { margin: 0; background: color-mix(in srgb, var(--ink) 8%, transparent); border-color: var(--line); color: var(--ink-2); }
+/* Every badge of the Resources pages as STYLE_RULE §4's badges (FR-099, owner 2026-12-05): raised a step below a
+   button (a 2 px lip in a shade of its own face, a small shadow), never reacting to the pointer. A state badge
+   is solid with white words and its own Lucide icon, as the app's: no longer updated in danger red
+   (CircleAlert), pre-release, in progress, unconfirmed and research in warning amber (TriangleAlert), with
+   ui/src/index.css's --danger-solid, --warning-solid and their lips; firmware that cannot run add-ons neutral. */
+.rsc-tags .badge, .rsc-table .badge, h3 .rsc-status { --face: var(--leaf-soft); display: inline-flex; align-items: center; gap: 5px; box-shadow: inset 0 1px 0 var(--highlight), inset 0 -2px 0 var(--lip-color, color-mix(in oklch, var(--face), var(--shade) var(--lip-mix))), 0 1px 2px color-mix(in oklch, var(--lip-color, var(--shade)), transparent 60%); }
+.rsc-status .icon { width: 14px; height: 14px; flex: none; }
+h3 .rsc-status { font-family: 'Be Vietnam Pro', system-ui, sans-serif; letter-spacing: 0; }
+.rsc-status.rsc-signed { --face: color-mix(in srgb, var(--ink) 8%, var(--surface)); margin: 0; background: var(--face); border-color: var(--line); color: var(--ink-2); }
+.rsc-status.rsc-dormant { --face: oklch(0.54 0.18 27); --lip-color: oklch(0.36 0.13 12); }
+.rsc-status.rsc-prerelease, .rsc-status.rsc-wip, .rsc-status.rsc-unconfirmed, .rsc-status.rsc-research { --face: oklch(0.565 0.13 62); --lip-color: oklch(0.41 0.1 52); }
+.rsc-status:is(.rsc-dormant, .rsc-prerelease, .rsc-wip, .rsc-unconfirmed, .rsc-research) { background: var(--face); border-color: var(--lip-color); color: #fff; }
 @media (max-width: 599px) {
   .rsc-table thead { display: none; }
   .rsc-table tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }

@@ -44,6 +44,7 @@ Read this table in full before any task; then read in full every entry whose Are
 - A block that is not a stack resets what its folds read from the stack around it (`--stack-gap`), and the measure opens and folds its groups both ways. Kept by: UI-LAYOUT-002 on RollSense's panel (folded years).
 - A theme's colour is a literal value, never a `color-mix` of two far hues, and a theme that changes the accent changes the shade its lips and shadows mix with. Kept by: no machine check yet (UI-MANUAL-009 by eye, both themes).
 - A row that is itself the control draws its check box as a picture, never a second control inside it. Kept by: UI-A11Y-002 (axe nested-interactive).
+- A new website page takes its actions, badges and notices from the site's blocks as STYLE_RULE §4 draws them (`.button`, `.alert-danger`, a badge raised a step below a button, a state badge solid with its icon), never a text link or a flat badge made for the page. Kept by: no machine check yet (the style-audit skill).
 
 ### text-i18n
 
@@ -52,6 +53,7 @@ Read this table in full before any task; then read in full every entry whose Are
 - Every site text is checked in every published language from the built pages, with every optional data file present. Kept by: `scripts/check-site-i18n.mjs --build`.
 - Website words are polite and neutral: a headline names Fotollection, never "the app"; each lead and caption one complete sentence, never a clipped phrase before a colon. Kept by: `check-site-i18n` (`scripts/site-register.json`).
 - The interface speaks in labels and one technical sentence, never a story, a reassurance or a roadmap; a shortcut is `{{mod}}`. Kept by: `check-i18n` (interface-voice list on en.json).
+- Vietnamese text names the software in the third person, Fotollection or the part of the interface, in technical words: never "app" or "nó". Kept by: `check-site-i18n` (vi.yml and USER_GUIDE.vi.md).
 
 ### rust-concurrency
 
@@ -156,6 +158,22 @@ Read this table in full before any task; then read in full every entry whose Are
 - When a feature moves to a new place, re-read the decisions that held only because of the old place. Kept by: no machine check yet.
 
 ## 2026-12-05
+
+### The Resources pages were built with hand-made links, badges and a notice, and the owner corrected them four times (site)
+
+- **Area:** ui-blocks
+- **Seen:** on 2026-12-05 the owner sent four screenshots in a row: the project links were underlined text, not the site's buttons; the "no longer updated" badge was green and flat; every other badge was flat; the notice above the projects was a plain card. "I already have full style docs, why must so much be fixed?"
+- **Why:** the pages were drawn from the site's general classes (`.more`, `.badge`, `.card`) without reading STYLE_RULE §4, which the website follows too: actions are raised buttons, a badge is raised a step below a button, a state badge is solid with white words and its own icon, a warning every visitor must read is red (`.alert-danger`). The style-audit skill was not run for a website page.
+- **Fix:** the project, source, questions, maker and brand links are `.button`s (the project's site in the brand face); every badge has the chip's 2 px lip; the states are solid danger red (CircleAlert) or warning amber (TriangleAlert); the notice wears `.alert-danger`'s red.
+- **Rule:** a new website page is checked against STYLE_RULE §4 and the site's existing blocks before the owner sees it, in both themes.
+
+### The Vietnamese manual and site still said "app" and "nó" (text)
+
+- **Area:** text-i18n
+- **Seen:** the owner found "Từng bước, đúng như app hiển thị" at the top of the Vietnamese manual, after asking before for no "app" and no "nó"; the manual held 27 "app" and 59 "nó", the site's words 25 and 15.
+- **Why:** the rule lived only in conversation; nothing checked it.
+- **Fix:** every sentence rewritten, naming Fotollection or the part of the interface; `check-site-i18n` fails on "app" or "nó" in `vi.yml` and `USER_GUIDE.vi.md`, shown failing on the old text (60 lines) first. Names such as App Store, AppImage and PlayMemories Camera Apps stay.
+- **Rule:** an owner's wording rule becomes a check in the commit that applies it.
 
 ### The Resources pages' link previews showed a stretch of the language file in their shield (site)
 
