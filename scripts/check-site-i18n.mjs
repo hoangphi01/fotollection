@@ -225,10 +225,12 @@ for (const code of files) {
 }
 // 3a'. Vietnamese text names the software in the third person, in technical words (owner,
 // 2026-12-05, said twice): never "app" or "nó", in the site's words or the manual. Names such
-// as App Store, AppImage or PlayMemories Camera Apps stay.
+// as App Store, AppImage or PlayMemories Camera Apps stay, and another program's own label
+// (pmca-gui's Install app from file).
 for (const file of [path.join(wordsDir, 'vi.yml'), path.join(root, 'docs/USER_GUIDE.vi.md')]) {
   if (!existsSync(file)) continue
-  readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+  readFileSync(file, 'utf8').split('\n').forEach((raw, i) => {
+    const line = raw.replace(/Install app from file/g, '')
     if (/(?<![\p{L}\p{N}./-])(apps?|App(?= \p{Ll}))(?![\p{L}\p{N}])/u.test(line) || /(?<![\p{L}\p{N}])[Nn]ó(?![\p{L}\p{N}])/u.test(line)) problems.push(`${path.relative(root, file)}:${i + 1} says "app" or "nó": name Fotollection or the part of the interface`)
   })
 }

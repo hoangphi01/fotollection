@@ -44,7 +44,7 @@
   og_locale: en_GB
   prefix: ""
   assets: en
-  pages: [home, features, download, performance, manual, story, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, story, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: docs/USER_GUIDE.md
   support: card
   flag: gb
@@ -58,7 +58,7 @@
   also: [sk]
   prefix: /cs
   assets: en
-  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: site/_includes/manual-short-cs.md
   support: card
   flag: cz
@@ -71,7 +71,7 @@
   regions: DE/AT
   prefix: /de
   assets: en
-  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: site/_includes/manual-short-de.md
   support: card
   flag: de
@@ -83,7 +83,7 @@
   og_locale: fr_FR
   prefix: /fr
   assets: en
-  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: site/_includes/manual-short-fr.md
   support: card
   kiosk: fr
@@ -96,7 +96,7 @@
   og_locale: hu_HU
   prefix: /hu
   assets: en
-  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: site/_includes/manual-short-hu.md
   support: card
   flag: hu
@@ -108,7 +108,7 @@
   og_locale: pl_PL
   prefix: /pl
   assets: en
-  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: site/_includes/manual-short-pl.md
   support: card
   flag: pl
@@ -121,7 +121,7 @@
   prefix: /vi
   assets: vi
   keynote: vi
-  pages: [home, features, download, performance, manual, story, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, story, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: docs/USER_GUIDE.vi.md
   support: vietqr
   community: vn
@@ -139,7 +139,7 @@
   addassist: true
   looks: ko
   keynote: ko
-  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: site/_includes/manual-short-ko.md
   support: card
   kiosk: kr
@@ -157,7 +157,7 @@
   addassist: true
   looks: ja
   keynote: ja
-  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm]
+  pages: [home, features, download, performance, manual, wiki, code-signing, resources, resources-sony, resources-canon, resources-panasonic, resources-nikon, resources-fujifilm, resources-recipe-lab, resources-openmemories, resources-magic-lantern, resources-chdk, resources-nova, resources-gx9-nova, resources-nikon-patch, resources-fujihack]
   guide: site/_includes/manual-short-ja.md
   support: card
   kiosk: jp

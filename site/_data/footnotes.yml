@@ -44,3 +44,27 @@ rsc_title_nikon:
 rsc_title_fujifilm:
   en: [fn_firmware]
   vi: [fn_firmware]
+rsc_title_p_recipe_lab:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_p_openmemories:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_p_magic_lantern:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_p_chdk:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_p_nova:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_p_gx9_nova:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_p_nikon_patch:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_p_fujihack:
+  en: [fn_firmware]
+  vi: [fn_firmware]

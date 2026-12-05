@@ -397,8 +397,19 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
    project's status as a badge in its title, the makers' cards in a grid, the camera lines as tags. */
 .rsc-notice { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; }
 .rsc-notice { border: 2px solid var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--surface)); --face: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
-.rsc-notice > .icon { margin: 2px 0 0; color: var(--danger); }
+.card.rsc-notice > .icon { margin: 2px 0 0; color: var(--danger); }
 .rsc-notice p { margin: 0; }
+#brands .rsc-notice { max-width: 820px; margin-top: 24px; }
+/* A project's own warning (resources-project.html): the notice's card in the warning state's amber with its
+   TriangleAlert (STYLE_RULE §4's three states); its header's buttons apart from the lines around them; a
+   model's fold as the Performance page's (.perf-fold), its parts headed and listed as the manual's. */
+.rsc-warn { border-color: oklch(0.565 0.13 62); background: color-mix(in srgb, oklch(0.565 0.13 62) 10%, var(--surface)); --face: color-mix(in srgb, oklch(0.565 0.13 62) 10%, var(--surface)); }
+.card.rsc-warn > .icon { color: oklch(0.565 0.13 62); }
+.perf-head .rsc-links { margin: 20px 0; }
+.rsc-guide h4 { margin: 18px 0 6px; font-size: 1rem; }
+.rsc-guide h4:first-child { margin-top: 0; }
+.rsc-guide :is(ul, ol) { margin: 0; padding-left: 1.3em; }
+.rsc-guide li + li { margin-top: 4px; }
 .rsc-status { margin: 0 0 0 6px; vertical-align: 2px; }
 .rsc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
 .rsc-links .button { flex: none; }

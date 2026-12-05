@@ -1,4 +1,4 @@
-{%- comment %} A brand's Resources page (owner, 2026-12-05): its community firmware and camera apps, a table of every camera model they run on grouped by line with a tag per line, and the maker's own firmware page. Takes `brand`, an id of resources.yml `brands`; the models from site/_data/cameras.yml (each from the project's own list, its source and date there); words rsc_* and rsc_title_<brand>, rsc_desc_<brand> in i18n/<code>.yml. The notice heads the projects (owner, 2026-12-05). {% endcomment -%}
+{%- comment %} A brand's Resources page (owner, 2026-12-05): its community firmware and camera apps, a table of every camera model they run on grouped by line with a tag per line, and the maker's own firmware page. Takes `brand`, an id of resources.yml `brands`; the models from site/_data/cameras.yml (each from the project's own list, its source and date there); words rsc_* and rsc_title_<brand>, rsc_desc_<brand> in i18n/<code>.yml. The notice heads the projects (owner, 2026-12-05). Each project's name and first button open its own page (resources-project.html). {% endcomment -%}
 {%- assign t = site.data.i18n[pg.lang] -%}
 {%- assign rsc = site.data.resources -%}
 {%- for b in rsc.brands %}{% if b.id == include.brand %}{% assign brand = b %}{% endif %}{% endfor -%}
@@ -25,10 +25,11 @@
       {%- for id in brand.projects %}{% for p in rsc.open %}{% if p.id == id %}
       {%- assign words = t.rsc_items[p.id] %}
       <article class="card" id="{{ p.id }}">
-        <h3>{{ p.name }}{% if p.status %}{% assign status = 'rsc_status_' | append: p.status %} <span class="badge rsc-status rsc-{{ p.status }}">{% if p.status == 'dormant' %}{% include icons/circle-alert.svg %}{% else %}{% include icons/triangle-alert.svg %}{% endif %}{{ t[status] }}</span>{% endif %}</h3>
+        {%- capture project_page %}resources-{{ p.id }}{% endcapture %}
+        <h3><a class="rsc-title" href="{{ project_page | url_for: pg.lang | relative_url }}">{{ p.name }}</a>{% if p.status %}{% assign status = 'rsc_status_' | append: p.status %} <span class="badge rsc-status rsc-{{ p.status }}">{% if p.status == 'dormant' %}{% include icons/circle-alert.svg %}{% else %}{% include icons/triangle-alert.svg %}{% endif %}{{ t[status] }}</span>{% endif %}</h3>
         <p>{{ words.adds }}</p>
         <p class="small muted">{{ t.rsc_cameras }}: {{ words.cameras }}{% if p.licence %} · {{ t.rsc_licence }}: {{ p.licence }}{% endif %}</p>
-        <p class="rsc-links"><a class="button primary" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="button" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}{% if p.faq %}<a class="button" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a>{% endif %}</p>
+        <p class="rsc-links"><a class="button primary" href="{{ project_page | url_for: pg.lang | relative_url }}">{{ t.rsc_details }} {% include icons/arrow-right.svg %}</a><a class="button" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="button" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}{% if p.faq %}<a class="button" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a>{% endif %}</p>
       </article>
       {%- endif %}{% endfor %}{% endfor %}
     </div>

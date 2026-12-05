@@ -1,4 +1,4 @@
-{%- comment %} The Resources index (owner, 2026-12-05): a card per brand that has community firmware or camera apps, each to its own page (resources-brand.html), then each maker's own firmware page, from site/_data/resources.yml; words rsc_* in i18n/<code>.yml. Laid out like the Code signing page (the same header, a part per topic, title on the left and cards on the right), with the way back to Fotollection under the header and the closing download call. A short notice heads the community projects (owner, 2026-12-05). Every link is to the project's or the maker's own page. {% endcomment -%}
+{%- comment %} The Resources index (owner, 2026-12-05): a card per brand that has community firmware or camera apps, each to its own page (resources-brand.html), then each maker's own firmware page, from site/_data/resources.yml; words rsc_* in i18n/<code>.yml. Laid out like the Code signing page (the same header, a part per topic), the brands as the site's `.cards` grid under the notice (owner, 2026-12-05: a grid, not one column), with the way back to Fotollection under the header and the closing download call. A short notice heads the community projects (owner, 2026-12-05). Every link is to the project's or the maker's own page. {% endcomment -%}
 {%- assign t = site.data.i18n[pg.lang] -%}
 {%- assign rsc = site.data.resources -%}
 <section class="section perf-head">
@@ -11,13 +11,11 @@
 </section>
 
 <section class="section" id="brands">
-  <div class="wrap perf-part">
-    <div>
-      <h2>{{ t.rsc_open_title }}</h2>
-      <p class="lead">{{ t.rsc_open_lead }}</p>
-    </div>
-    <div class="charts">
-      {% include resources-notice.html %}
+  <div class="wrap">
+    <h2>{{ t.rsc_open_title }}</h2>
+    <p class="lead narrow">{{ t.rsc_open_lead }}</p>
+    {% include resources-notice.html %}
+    <div class="cards">
       {%- for b in rsc.brands %}
       {%- assign page_id = 'resources-' | append: b.id %}
       <article class="card">

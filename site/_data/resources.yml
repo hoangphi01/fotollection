@@ -5,7 +5,8 @@
 # the maker's page, checked on 2026-12-05; never a download mirror. Each `id` has its words
 # (cameras, what it adds) in i18n/<code>.yml rsc_items; `status` names an rsc_status_* line;
 # `licence` only when the project states it; `repo`, its source code beside its own site; `faq`,
-# its questions page, a button that opens in a new tab (owner, 2026-12-05).
+# its questions page, a button that opens in a new tab (owner, 2026-12-05); `guide`, the project's own
+# install docs its page's guide (rsc_guides.<id>) is written from, checked on 2026-12-05.
 brands:
   - { id: sony, name: Sony, projects: [recipe-lab, openmemories] }
   - { id: canon, name: Canon, projects: [magic-lantern, chdk] }
@@ -17,6 +18,7 @@ open:
     name: Recipe Lab
     url: https://recipelab.io/
     repo: https://github.com/voxivoid/recipe-lab-sony-pmca
+    guide: [https://github.com/voxivoid/recipe-lab-sony-pmca#installing, https://recipelab.io/install]
     licence: GPL-3.0
   - id: magic-lantern
     name: Magic Lantern
@@ -30,6 +32,7 @@ open:
   - id: nova
     name: NOVA
     url: https://github.com/frxncyyy/nova
+    guide: [https://github.com/frxncyyy/nova/blob/main/docs/installation-first-time.md, https://github.com/frxncyyy/nova/blob/main/docs/region-unlock.md]
     licence: MIT + Commons Clause
     status: prerelease
   - id: gx9-nova
@@ -47,6 +50,7 @@ open:
   - id: fujihack
     name: Fujihack
     url: https://fujihack.org/
+    repo: https://github.com/fujihack/fujihack
     licence: GPL-3.0
     status: research
 makers:

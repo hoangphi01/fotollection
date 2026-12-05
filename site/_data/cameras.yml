@@ -5,7 +5,8 @@
 # a project's default build, firmware listed with no patch. `more`: a list too long to copy. `aka`:
 # the other names people search for (a Latin a, Sony's ILCE/DSC codes). `state: signed`: a newer Sony
 # body both projects list as unable to run camera apps (signed firmware), kept so a search for it
-# finds the answer.
+# finds the answer. `notes`: per project, the ids of what its docs say about that model
+# (rsc_guides.<project>.notes in i18n), shown in the model's fold of the project's guide.
 sony:
   source: "https://recipelab.io/compatibility, https://openmemories.readthedocs.io/devices.html"
   lines:
@@ -22,15 +23,15 @@ sony:
     - id: a5000-a5100
       line: "α5000 · α5100"
       models:
-        - { model: "α5000", aka: "a5000 · ILCE-5000", projects: [recipe-lab, openmemories] }
-        - { model: "α5100", aka: "a5100 · ILCE-5100", projects: [recipe-lab, openmemories] }
+        - { model: "α5000", aka: "a5000 · ILCE-5000", projects: [recipe-lab, openmemories], notes: { recipe-lab: [no-fn] } }
+        - { model: "α5100", aka: "a5100 · ILCE-5100", projects: [recipe-lab, openmemories], notes: { recipe-lab: [no-fn] } }
     - id: a7
       line: "α7"
       models:
         - { model: "α7", aka: "a7 · ILCE-7", projects: [recipe-lab, openmemories] }
         - { model: "α7 II", aka: "a7 II · ILCE-7M2", projects: [recipe-lab, openmemories] }
         - { model: "α7R", aka: "a7R · ILCE-7R", projects: [recipe-lab, openmemories] }
-        - { model: "α7R II", aka: "a7R II · ILCE-7RM2", projects: [recipe-lab, openmemories] }
+        - { model: "α7R II", aka: "a7R II · ILCE-7RM2", projects: [recipe-lab, openmemories], notes: { recipe-lab: [mode-dial] } }
         - { model: "α7S", aka: "a7S · ILCE-7S", projects: [recipe-lab, openmemories] }
         - { model: "α7S II", aka: "a7S II · ILCE-7SM2", projects: [recipe-lab, openmemories] }
         - { model: "α7 III", aka: "a7 III · ILCE-7M3", projects: [], state: signed }
@@ -44,14 +45,14 @@ sony:
     - id: nex
       line: "NEX"
       models:
-        - { model: "NEX-5R", projects: [recipe-lab, openmemories] }
+        - { model: "NEX-5R", projects: [recipe-lab, openmemories], notes: { recipe-lab: [nex5r] } }
         - { model: "NEX-5T", projects: [recipe-lab, openmemories] }
         - { model: "NEX-6", projects: [recipe-lab, openmemories] }
     - id: a-mount
       line: "A-mount"
       models:
-        - { model: "α68", aka: "a68 · ILCA-68", projects: [recipe-lab], state: unconfirmed }
-        - { model: "α99 II", aka: "a99 II · ILCA-99M2", projects: [recipe-lab], state: unconfirmed }
+        - { model: "α68", aka: "a68 · ILCA-68", projects: [recipe-lab], state: unconfirmed, notes: { recipe-lab: [no-installer, unconfirmed] } }
+        - { model: "α99 II", aka: "a99 II · ILCA-99M2", projects: [recipe-lab], state: unconfirmed, notes: { recipe-lab: [unconfirmed] } }
     - id: rx100
       line: "RX100"
       models:
@@ -63,7 +64,7 @@ sony:
     - id: rx10
       line: "RX10"
       models:
-        - { model: "RX10 II", aka: "DSC-RX10M2", projects: [recipe-lab, openmemories], state: unconfirmed }
+        - { model: "RX10 II", aka: "DSC-RX10M2", projects: [recipe-lab, openmemories], state: unconfirmed, notes: { recipe-lab: [unconfirmed] } }
         - { model: "RX10 III", aka: "DSC-RX10M3", projects: [recipe-lab, openmemories] }
         - { model: "RX10 IV", aka: "DSC-RX10M4", projects: [], state: signed }
     - id: rx1
@@ -75,7 +76,7 @@ sony:
       models:
         - { model: "HX60 · HX60V", aka: "DSC-HX60", projects: [recipe-lab, openmemories] }
         - { model: "HX90 · HX90V", aka: "DSC-HX90", projects: [recipe-lab, openmemories] }
-        - { model: "HX400 · HX400V", aka: "DSC-HX400", projects: [recipe-lab, openmemories], state: unconfirmed }
+        - { model: "HX400 · HX400V", aka: "DSC-HX400", projects: [recipe-lab, openmemories], state: unconfirmed, notes: { recipe-lab: [unconfirmed] } }
         - { model: "WX500", aka: "DSC-WX500", projects: [recipe-lab, openmemories] }
     - id: zv
       line: "ZV"
@@ -147,9 +148,9 @@ panasonic:
     - id: lumix-gx
       line: "Lumix GX"
       models:
-        - { model: "Lumix GX80", projects: [nova], fw: "1.2, 1.3" }
-        - { model: "Lumix GX85", projects: [nova], fw: "1.2, 1.3" }
-        - { model: "Lumix GX7 Mark II", projects: [nova], fw: "1.2, 1.3" }
+        - { model: "Lumix GX80", projects: [nova], fw: "1.2, 1.3", notes: { nova: [tested] } }
+        - { model: "Lumix GX85", projects: [nova], fw: "1.2, 1.3", notes: { nova: [untested] } }
+        - { model: "Lumix GX7 Mark II", projects: [nova], fw: "1.2, 1.3", notes: { nova: [untested, jp-lang] } }
         - { model: "Lumix GX9", projects: [gx9-nova], state: wip }
 nikon:
   source: "https://simeonpilgrim.com/nikon-patch/nikon-patch.html (firmware with patches only)"
