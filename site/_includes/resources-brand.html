@@ -1,0 +1,86 @@
+{%- comment %} A brand's Resources page (owner, 2026-12-05): its community firmware and camera apps, a table of every camera model they run on grouped by line with a tag per line, and the maker's own firmware page. Takes `brand`, an id of resources.yml `brands`; the models from site/_data/cameras.yml (each from the project's own list, its source and date there); words rsc_* and rsc_title_<brand>, rsc_desc_<brand> in i18n/<code>.yml. The notice heads the projects (owner, 2026-12-05). {% endcomment -%}
+{%- assign t = site.data.i18n[pg.lang] -%}
+{%- assign rsc = site.data.resources -%}
+{%- for b in rsc.brands %}{% if b.id == include.brand %}{% assign brand = b %}{% endif %}{% endfor -%}
+{%- assign cams = site.data.cameras[include.brand] -%}
+{%- capture title_key %}rsc_title_{{ include.brand }}{% endcapture -%}
+{%- capture desc_key %}rsc_desc_{{ include.brand }}{% endcapture -%}
+<section class="section perf-head">
+  <div class="wrap">
+    <p class="kicker"><a href="{{ 'resources' | url_for: pg.lang | relative_url }}">{{ t.rsc_title }}</a></p>
+    <h1>{{ t[title_key] }}</h1>
+    <p class="lead narrow">{{ t[desc_key] }}{% include fn.html keys="fn_firmware" %}</p>
+    <p><a class="more" href="{{ 'home' | url_for: pg.lang | relative_url }}">{{ t.rsc_try }} {% include icons/arrow-right.svg %}</a></p>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap perf-part">
+    <div>
+      <h2>{{ t.rsc_open_title }}</h2>
+      <p class="lead">{{ t.rsc_open_lead }}</p>
+    </div>
+    <div class="charts">
+      {% include resources-notice.html %}
+      {%- for id in brand.projects %}{% for p in rsc.open %}{% if p.id == id %}
+      {%- assign words = t.rsc_items[p.id] %}
+      <article class="card" id="{{ p.id }}">
+        <h3>{{ p.name }}{% if p.status %}{% assign status = 'rsc_status_' | append: p.status %} <span class="badge rsc-status">{{ t[status] }}</span>{% endif %}</h3>
+        <p>{{ words.adds }}</p>
+        <p class="small muted">{{ t.rsc_cameras }}: {{ words.cameras }}{% if p.licence %} · {{ t.rsc_licence }}: {{ p.licence }}{% endif %}</p>
+        <p class="rsc-links"><a class="more" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="more" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}</p>
+      </article>
+      {%- endif %}{% endfor %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if cams %}
+<section class="section tint" id="cameras">
+  <div class="wrap">
+    <h2>{{ t.rsc_table_title }}</h2>
+    <p class="lead narrow">{{ t.rsc_table_lead }}</p>
+    <ul class="rsc-tags">
+      {%- for g in cams.lines %}
+      <li><a class="badge" href="#line-{{ g.id }}">{{ g.line }}</a></li>
+      {%- endfor %}
+    </ul>
+    <div class="table-scroll card">
+      <table class="table rsc-table">
+        <thead><tr><th scope="col">{{ t.rsc_model }}</th><th scope="col">{{ t.rsc_line }}</th><th scope="col">{{ t.rsc_runs }}</th></tr></thead>
+        {%- for g in cams.lines %}
+        <tbody id="line-{{ g.id }}">
+          {%- for c in g.models %}
+          <tr>
+            <th scope="row">{{ c.model }}{% if c.aka %}<span class="rsc-aka small muted">{{ c.aka }}</span>{% endif %}</th>
+            <td><span class="badge">{{ g.line }}</span></td>
+            <td>{% for id in c.projects %}{% for p in rsc.open %}{% if p.id == id %}<a href="#{{ p.id }}">{{ p.name }}</a>{% endif %}{% endfor %}{% unless forloop.last %} · {% endunless %}{% endfor %}{% if c.fw %} <span class="small muted">· {{ t.rsc_fw }} {{ c.fw }}</span>{% endif %}{% if c.state %}{% assign state = 'rsc_status_' | append: c.state %} <span class="badge rsc-status rsc-{{ c.state }}">{{ t[state] }}</span>{% endif %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+        {%- endfor %}
+      </table>
+    </div>
+    {%- if cams.more %}
+    <p class="small muted">{{ t.rsc_more_models }} <a href="{{ cams.more.url }}" rel="noopener">{{ cams.more.name }}</a></p>
+    {%- endif %}
+    <p class="small muted">{{ t.rsc_table_source }}</p>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" id="maker">
+  <div class="wrap perf-part">
+    <div>
+      <h2>{{ t.rsc_maker_title }}</h2>
+      <p class="lead">{{ t.rsc_makers_lead }}</p>
+    </div>
+    <div class="charts">
+      {%- for m in rsc.makers %}{% if m.brand == include.brand %}
+      {% include resources-maker.html m=m %}
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include final-download.html more="manual" tint=true %}

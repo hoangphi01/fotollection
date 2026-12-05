@@ -155,6 +155,16 @@ Read this table in full before any task; then read in full every entry whose Are
 - A layout with a chosen board copies the board's measured numbers and has a test per part against them. Kept by: `fr_130_the_upright_card_matches_board_a` and its siblings.
 - When a feature moves to a new place, re-read the decisions that held only because of the old place. Kept by: no machine check yet.
 
+## 2026-12-05
+
+### The Resources pages' link previews showed a stretch of the language file in their shield (site)
+
+- **Area:** checks
+- **Seen:** the first `og.mjs` run for the new Resources pages drew, under each card, the shield line followed by the next keys of the file (`perf_sense_title: …`), in all nine languages.
+- **Why:** the script that wrote the cards copied the shield of `og_card_wiki` with a regular expression in `(?ms)` mode; with `s`, `.*` ran past the end of the line to the end of the file. Nothing checked that a card's words are one line, and the site build passed, because the value was still valid YAML.
+- **Fix:** each card's shield is the Wiki card's own line again; `check-site-i18n` fails when a link-preview card's line holds a line break, shown failing on a planted one first.
+- **Rule:** a value copied by a script is read back on the page it lands on (here the preview image) before it is trusted; a regular expression meant for one line never runs with `s`.
+
 ## 2026-12-04
 
 ### The Wiki's makeover overflowed its frame on a phone: today's layer was the 4:5 phone crop (site)

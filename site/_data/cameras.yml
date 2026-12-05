@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The cameras each community project runs on, per brand page (site/_includes/resources-brand.html),
+# copied from each project's own list on 2026-12-05 (`source`). `fw`: the camera firmware the
+# project needs; `state`: an rsc_status_* line. Left out: camcorders and action cams, ports outside
+# a project's default build, firmware listed with no patch. `more`: a list too long to copy. `aka`:
+# the other names people search for (a Latin a, Sony's ILCE/DSC codes). `state: signed`: a newer Sony
+# body both projects list as unable to run camera apps (signed firmware), kept so a search for it
+# finds the answer.
+sony:
+  source: "https://recipelab.io/compatibility, https://openmemories.readthedocs.io/devices.html"
+  lines:
+    - id: a6000
+      line: "α6000"
+      models:
+        - { model: "α6000", aka: "a6000 · ILCE-6000", projects: [recipe-lab, openmemories] }
+        - { model: "α6300", aka: "a6300 · ILCE-6300", projects: [recipe-lab, openmemories] }
+        - { model: "α6500", aka: "a6500 · ILCE-6500", projects: [recipe-lab, openmemories] }
+        - { model: "α6100", aka: "a6100 · ILCE-6100", projects: [], state: signed }
+        - { model: "α6400", aka: "a6400 · ILCE-6400", projects: [], state: signed }
+        - { model: "α6600", aka: "a6600 · ILCE-6600", projects: [], state: signed }
+        - { model: "α6700", aka: "a6700 · ILCE-6700", projects: [], state: signed }
+    - id: a5000-a5100
+      line: "α5000 · α5100"
+      models:
+        - { model: "α5000", aka: "a5000 · ILCE-5000", projects: [recipe-lab, openmemories] }
+        - { model: "α5100", aka: "a5100 · ILCE-5100", projects: [recipe-lab, openmemories] }
+    - id: a7
+      line: "α7"
+      models:
+        - { model: "α7", aka: "a7 · ILCE-7", projects: [recipe-lab, openmemories] }
+        - { model: "α7 II", aka: "a7 II · ILCE-7M2", projects: [recipe-lab, openmemories] }
+        - { model: "α7R", aka: "a7R · ILCE-7R", projects: [recipe-lab, openmemories] }
+        - { model: "α7R II", aka: "a7R II · ILCE-7RM2", projects: [recipe-lab, openmemories] }
+        - { model: "α7S", aka: "a7S · ILCE-7S", projects: [recipe-lab, openmemories] }
+        - { model: "α7S II", aka: "a7S II · ILCE-7SM2", projects: [recipe-lab, openmemories] }
+        - { model: "α7 III", aka: "a7 III · ILCE-7M3", projects: [], state: signed }
+        - { model: "α7 IV", aka: "a7 IV · ILCE-7M4", projects: [], state: signed }
+        - { model: "α7R III", aka: "a7R III · ILCE-7RM3", projects: [], state: signed }
+        - { model: "α7R IV", aka: "a7R IV · ILCE-7RM4", projects: [], state: signed }
+        - { model: "α7R V", aka: "a7R V · ILCE-7RM5", projects: [], state: signed }
+        - { model: "α7S III", aka: "a7S III · ILCE-7SM3", projects: [], state: signed }
+        - { model: "α7C", aka: "a7C · ILCE-7C", projects: [], state: signed }
+        - { model: "α7C II", aka: "a7C II · ILCE-7CM2", projects: [], state: signed }
+    - id: nex
+      line: "NEX"
+      models:
+        - { model: "NEX-5R", projects: [recipe-lab, openmemories] }
+        - { model: "NEX-5T", projects: [recipe-lab, openmemories] }
+        - { model: "NEX-6", projects: [recipe-lab, openmemories] }
+    - id: a-mount
+      line: "A-mount"
+      models:
+        - { model: "α68", aka: "a68 · ILCA-68", projects: [recipe-lab], state: unconfirmed }
+        - { model: "α99 II", aka: "a99 II · ILCA-99M2", projects: [recipe-lab], state: unconfirmed }
+    - id: rx100
+      line: "RX100"
+      models:
+        - { model: "RX100 III", aka: "DSC-RX100M3", projects: [recipe-lab, openmemories] }
+        - { model: "RX100 IV", aka: "DSC-RX100M4", projects: [recipe-lab, openmemories] }
+        - { model: "RX100 V", aka: "DSC-RX100M5", projects: [recipe-lab, openmemories] }
+        - { model: "RX100 VI", aka: "DSC-RX100M6", projects: [], state: signed }
+        - { model: "RX100 VII", aka: "DSC-RX100M7", projects: [], state: signed }
+    - id: rx10
+      line: "RX10"
+      models:
+        - { model: "RX10 II", aka: "DSC-RX10M2", projects: [recipe-lab, openmemories], state: unconfirmed }
+        - { model: "RX10 III", aka: "DSC-RX10M3", projects: [recipe-lab, openmemories] }
+        - { model: "RX10 IV", aka: "DSC-RX10M4", projects: [], state: signed }
+    - id: rx1
+      line: "RX1"
+      models:
+        - { model: "RX1R II", aka: "DSC-RX1RM2", projects: [recipe-lab, openmemories] }
+    - id: cyber-shot-hx-wx
+      line: "Cyber-shot HX · WX"
+      models:
+        - { model: "HX60 · HX60V", aka: "DSC-HX60", projects: [recipe-lab, openmemories] }
+        - { model: "HX90 · HX90V", aka: "DSC-HX90", projects: [recipe-lab, openmemories] }
+        - { model: "HX400 · HX400V", aka: "DSC-HX400", projects: [recipe-lab, openmemories], state: unconfirmed }
+        - { model: "WX500", aka: "DSC-WX500", projects: [recipe-lab, openmemories] }
+    - id: zv
+      line: "ZV"
+      models:
+        - { model: "ZV-E10", aka: "ILCE-ZV-E10", projects: [], state: signed }
+        - { model: "ZV-1", aka: "DC-ZV1", projects: [], state: signed }
+    - id: a9-a1
+      line: "α9 · α1"
+      models:
+        - { model: "α9", aka: "a9 · ILCE-9", projects: [], state: signed }
+        - { model: "α9 II", aka: "a9 II · ILCE-9M2", projects: [], state: signed }
+        - { model: "α1", aka: "a1 · ILCE-1", projects: [], state: signed }
+    - id: qx
+      line: "QX"
+      models:
+        - { model: "QX1", aka: "ILCE-QX1", projects: [openmemories] }
+canon:
+  source: "https://github.com/reticulatedpines/magiclantern_simplified (platform/Makefile ML_CAMS)"
+  more: { name: "mighty-hoernsche.de", url: "https://mighty-hoernsche.de/" }
+  lines:
+    - id: eos-5d-6d
+      line: "EOS 5D · 6D"
+      models:
+        - { model: "EOS 5D Mark II", projects: [magic-lantern], fw: "2.1.2" }
+        - { model: "EOS 5D Mark III", projects: [magic-lantern], fw: "1.1.3, 1.2.3" }
+        - { model: "EOS 5D Mark IV", projects: [magic-lantern], fw: "1.3.3" }
+        - { model: "EOS 6D", projects: [magic-lantern], fw: "1.1.6" }
+        - { model: "EOS 6D Mark II", projects: [magic-lantern], fw: "1.1.1" }
+    - id: eos-aps-c
+      line: "EOS APS-C"
+      models:
+        - { model: "EOS 7D Mark II", projects: [magic-lantern], fw: "1.1.2" }
+        - { model: "EOS 50D", projects: [magic-lantern], fw: "1.0.9" }
+        - { model: "EOS 60D", projects: [magic-lantern], fw: "1.1.1" }
+        - { model: "EOS 70D", projects: [magic-lantern], fw: "1.1.2" }
+        - { model: "EOS 77D", projects: [magic-lantern], fw: "1.1.0" }
+        - { model: "EOS 80D", projects: [magic-lantern], fw: "1.0.3" }
+        - { model: "EOS 100D · Rebel SL1", projects: [magic-lantern], fw: "1.0.1" }
+        - { model: "EOS 200D · Rebel SL2", projects: [magic-lantern], fw: "1.0.1" }
+        - { model: "EOS 500D · Rebel T1i", projects: [magic-lantern], fw: "1.1.1" }
+        - { model: "EOS 550D · Rebel T2i", projects: [magic-lantern], fw: "1.0.9" }
+        - { model: "EOS 600D · Rebel T3i", projects: [magic-lantern], fw: "1.0.2" }
+        - { model: "EOS 650D · Rebel T4i", projects: [magic-lantern], fw: "1.0.4" }
+        - { model: "EOS 700D · Rebel T5i", projects: [magic-lantern], fw: "1.1.5" }
+        - { model: "EOS 750D · Rebel T6i", projects: [magic-lantern], fw: "1.1.0" }
+        - { model: "EOS 850D · Rebel T8i", projects: [magic-lantern], fw: "1.0.0" }
+        - { model: "EOS 1100D · Rebel T3", projects: [magic-lantern], fw: "1.0.5" }
+        - { model: "EOS 1300D · Rebel T6", projects: [magic-lantern], fw: "1.1.0" }
+    - id: eos-m
+      line: "EOS M"
+      models:
+        - { model: "EOS M", projects: [magic-lantern], fw: "2.0.2" }
+        - { model: "EOS M50", projects: [magic-lantern], fw: "1.1.0" }
+        - { model: "EOS M6 Mark II", projects: [magic-lantern], fw: "1.1.1" }
+    - id: eos-r
+      line: "EOS R"
+      models:
+        - { model: "EOS R", projects: [magic-lantern], fw: "1.8.0" }
+        - { model: "EOS RP", projects: [magic-lantern], fw: "1.6.0" }
+        - { model: "EOS R5", projects: [magic-lantern], fw: "1.5.2" }
+    - id: powershot
+      line: "PowerShot"
+      models:
+        - { model: "PowerShot SX70 HS", projects: [magic-lantern], fw: "1.1.1" }
+        - { model: "PowerShot SX740 HS", projects: [magic-lantern], fw: "1.0.2" }
+panasonic:
+  source: "https://github.com/frxncyyy/nova, https://github.com/hoangphi01/GX9-nova"
+  lines:
+    - id: lumix-gx
+      line: "Lumix GX"
+      models:
+        - { model: "Lumix GX80", projects: [nova], fw: "1.2, 1.3" }
+        - { model: "Lumix GX85", projects: [nova], fw: "1.2, 1.3" }
+        - { model: "Lumix GX7 Mark II", projects: [nova], fw: "1.2, 1.3" }
+        - { model: "Lumix GX9", projects: [gx9-nova], state: wip }
+nikon:
+  source: "https://simeonpilgrim.com/nikon-patch/nikon-patch.html (firmware with patches only)"
+  lines:
+    - id: d3000-d5000
+      line: "D3000 · D5000"
+      models:
+        - { model: "D3100", projects: [nikon-patch], fw: "1.01, 1.02" }
+        - { model: "D3200", projects: [nikon-patch], fw: "1.01, 1.02, 1.03" }
+        - { model: "D3300", projects: [nikon-patch], fw: "1.02" }
+        - { model: "D5100", projects: [nikon-patch], fw: "1.01, 1.02" }
+        - { model: "D5200", projects: [nikon-patch], fw: "1.01, 1.02" }
+        - { model: "D5300", projects: [nikon-patch], fw: "1.02, 1.03" }
+    - id: d7000
+      line: "D7000"
+      models:
+        - { model: "D7000", projects: [nikon-patch], fw: "1.03, 1.04, 1.05" }
+    - id: d300
+      line: "D300"
+      models:
+        - { model: "D300", projects: [nikon-patch], fw: "1.11" }
+        - { model: "D300s", projects: [nikon-patch], fw: "1.02" }
+    - id: d600-d800
+      line: "D600 · D800"
+      models:
+        - { model: "D600", projects: [nikon-patch], fw: "1.01" }
+        - { model: "D610", projects: [nikon-patch], fw: "1.01, 1.04" }
+        - { model: "D800", projects: [nikon-patch], fw: "1.02, 1.10, 1.11" }
+        - { model: "D800E", projects: [nikon-patch], fw: "1.02, 1.10" }
+    - id: d4
+      line: "D4"
+      models:
+        - { model: "D4", projects: [nikon-patch], fw: "1.05" }
+fujifilm:
+  source: "https://github.com/fujihack/fujihack (models marked hacked)"
+  lines:
+    - id: x-a
+      line: "X-A"
+      models:
+        - { model: "X-A2", projects: [fujihack], fw: "1.30", state: research }
+    - id: xf
+      line: "XF"
+      models:
+        - { model: "XF1", projects: [fujihack], fw: "1.01", state: research }

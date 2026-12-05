@@ -26,3 +26,21 @@ cs_title:
 wiki_title:
   en: [fn_lut, fn_lightroom, fn_compare, fn_raw, fn_rawformats, fn_units, fn_srgb]
   vi: [fn_lut, fn_lightroom, fn_compare, fn_raw, fn_rawformats, fn_units, fn_srgb]
+rsc_title:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_sony:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_canon:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_panasonic:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_nikon:
+  en: [fn_firmware]
+  vi: [fn_firmware]
+rsc_title_fujifilm:
+  en: [fn_firmware]
+  vi: [fn_firmware]

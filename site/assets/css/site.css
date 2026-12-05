@@ -392,6 +392,26 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
   .lean-bar { height: 10px; }
 }
 @media (min-width: 900px) { .lean-grid { grid-template-columns: 5fr 7fr; gap: 64px; } }
+/* The Resources pages (#brands, #projects, #cameras): the notice's icon beside its words, a
+   project's status as a badge in its title, the makers' cards in a grid, the camera lines as tags. */
+.rsc-notice { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; }
+.rsc-notice > .icon { margin: 2px 0 0; color: var(--accent); }
+.rsc-notice p { margin: 0; }
+.rsc-status { margin: 0 0 0 6px; vertical-align: 2px; }
+.rsc-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.rsc-makers { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); max-width: none; }
+.rsc-tags { list-style: none; margin: 24px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rsc-tags .badge, .rsc-table .badge { margin: 0; text-decoration: none; white-space: nowrap; }
+.rsc-table tbody + tbody { border-top: 2px solid var(--line); }
+.rsc-aka { display: block; font-weight: 400; }
+.rsc-status.rsc-signed { margin: 0; background: color-mix(in srgb, var(--ink) 8%, transparent); border-color: var(--line); color: var(--ink-2); }
+@media (max-width: 599px) {
+  .rsc-table thead { display: none; }
+  .rsc-table tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
+  .rsc-table tbody tr:last-child { border-bottom: 0; }
+  .rsc-table th, .rsc-table td { border-bottom: 0; }
+  .rsc-table td:last-child { grid-column: 1 / -1; padding-top: 0; }
+}
 /* RollSense (home and Features, #rollsense): violet as a signal, never a coat (STYLE_RULE §4):
    its kicker, the link, and each point's icon on a small violet key with a deep-violet lip. */
 .sense-key { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--sense); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), inset 0 -2px 0 var(--sense-lip); }

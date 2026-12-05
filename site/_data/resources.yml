@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The Resources pages (owner 2026-12-05): an index (site/_includes/resources.html) and a page per
+# brand (resources-brand.html) with its community firmware and camera apps, the cameras each runs on
+# (site/_data/cameras.yml) and the maker's own firmware page. Only a project's own site or repository, or
+# the maker's page, checked on 2026-12-05; never a download mirror. Each `id` has its words
+# (cameras, what it adds) in i18n/<code>.yml rsc_items; `status` names an rsc_status_* line;
+# `licence` only when the project states it; `repo`, its source code beside its own site.
+brands:
+  - { id: sony, name: Sony, projects: [recipe-lab, openmemories] }
+  - { id: canon, name: Canon, projects: [magic-lantern, chdk] }
+  - { id: panasonic, name: Panasonic LUMIX, projects: [nova, gx9-nova] }
+  - { id: nikon, name: Nikon, projects: [nikon-patch] }
+  - { id: fujifilm, name: Fujifilm, projects: [fujihack] }
+open:
+  - id: recipe-lab
+    name: Recipe Lab
+    url: https://recipelab.io/
+    repo: https://github.com/voxivoid/recipe-lab-sony-pmca
+    licence: GPL-3.0
+  - id: magic-lantern
+    name: Magic Lantern
+    url: https://www.magiclantern.fm/
+    repo: https://github.com/reticulatedpines/magiclantern_simplified
+    licence: GPL-2.0
+  - id: chdk
+    name: CHDK
+    url: https://chdk.fandom.com/wiki/CHDK
+  - id: nova
+    name: NOVA
+    url: https://github.com/frxncyyy/nova
+    licence: MIT + Commons Clause
+    status: prerelease
+  - id: gx9-nova
+    name: GX9-nova
+    url: https://github.com/hoangphi01/GX9-nova
+    status: wip
+  - id: openmemories
+    name: OpenMemories-Tweak
+    url: https://github.com/ma1co/OpenMemories-Tweak
+    licence: MIT
+    status: dormant
+  - id: nikon-patch
+    name: Nikon Patch
+    url: https://simeonpilgrim.com/nikon-patch/nikon-patch.html
+  - id: fujihack
+    name: Fujihack
+    url: https://fujihack.org/
+    licence: GPL-3.0
+    status: research
+makers:
+  - name: Canon
+    brand: canon
+    url: https://global.canon/en/support/
+    regional: true
+  - name: Nikon
+    brand: nikon
+    url: https://downloadcenter.nikonimglib.com/en/index.html
+  - name: Sony
+    brand: sony
+    url: https://www.sony-asia.com/electronics/support/interchangeable-lens-cameras-e-mount-body
+    regional: true
+  - name: Fujifilm
+    brand: fujifilm
+    url: https://www.fujifilm-x.com/global/support/download/firmware/cameras/
+  - name: Panasonic LUMIX
+    brand: panasonic
+    url: https://av.jpn.support.panasonic.com/support/global/cs/dsc/download/index.html
+  - name: OM System · Olympus
+    url: https://explore.omsystem.com/c/en/firmware
+  - name: Leica
+    url: https://leica-camera.com/en-int/firmware
+  - name: Ricoh · Pentax
+    url: https://www.ricoh-imaging.co.jp/english/support/download_digital.html
+  - name: Sigma
+    url: https://www.sigma-global.com/en/support/firmware/

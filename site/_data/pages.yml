@@ -9,3 +9,9 @@ manual: /manual/
 story: /story/
 wiki: /wiki/
 code-signing: /code-signing/
+resources: /resources/
+resources-sony: /resources/sony/
+resources-canon: /resources/canon/
+resources-panasonic: /resources/panasonic/
+resources-nikon: /resources/nikon/
+resources-fujifilm: /resources/fujifilm/

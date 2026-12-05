@@ -1,0 +1,7 @@
+{%- comment %} One maker's own firmware page as a card (Resources index and brand pages); takes `m`, an item of resources.yml `makers`. {% endcomment -%}
+{%- assign t = site.data.i18n[pg.lang] -%}
+<article class="card">
+  <h3>{{ include.m.name }}</h3>
+  {%- if include.m.regional %}<p class="small muted">{{ t.rsc_regional }}</p>{% endif %}
+  <p><a class="more" href="{{ include.m.url }}" rel="noopener">{{ t.rsc_downloads }} {% include icons/arrow-right.svg %}</a></p>
+</article>

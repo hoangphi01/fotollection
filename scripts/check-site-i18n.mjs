@@ -216,6 +216,13 @@ for (const code of files) {
     if (/\d \/ (s\b|秒|초)/.test(line)) problems.push(`${code}.yml:${i + 1} "N / s": write N/s`)
   })
 }
+// 3a. A link-preview card's words are one line each (og.mjs draws them as they are): the
+// Resources cards of 2026-12-05 first carried a whole stretch of the file in their shield.
+for (const code of files) {
+  readFileSync(path.join(wordsDir, `${code}.yml`), 'utf8').split('\n').forEach((line, i) => {
+    if (/^ {2}(kicker|before|accent|after|sub|shield): ".*\\n/.test(line)) problems.push(`${code}.yml:${i + 1} a link-preview card's line holds a line break`)
+  })
+}
 // 3b. A page's search description is at most 150 characters wide in every language (the five
 // experts' review, 2026-11-20: search engines cut what is longer); a Chinese, Japanese or Korean
 // character is as wide as two Latin ones (UI audit, 2026-11-21).

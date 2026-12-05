@@ -7,6 +7,7 @@
 {%- assign path_signing = 'code-signing' | url_for: pg.lang | relative_url -%}
 {%- assign path_story = 'story' | url_for: pg.lang | relative_url -%}
 {%- assign path_wiki = 'wiki' | url_for: pg.lang | relative_url -%}
+{%- assign path_resources = 'resources' | url_for: pg.lang | relative_url -%}
 {%- assign path_features = 'features' | url_for: pg.lang | relative_url -%}
 {%- assign path_en = pg.page_id | url_for: 'en' -%}
 {%- if pg.title_key %}{% assign page_title = t[pg.title_key] | append: ' · Fotollection' %}{% else %}{% assign page_title = t.title %}{% endif -%}
@@ -332,6 +333,7 @@
           <li><a href="{{ path_signing }}">{{ t.footer_signing }}</a></li>
           <li><a href="{{ path_story }}">{{ t.footer_story }}</a></li>
           <li><a href="{{ path_wiki }}">{{ t.footer_wiki }}</a></li>
+          <li><a href="{{ path_resources }}">{{ t.footer_resources }}</a></li>
           <li><a class="pill" href="https://hoangphi01.github.io/blog/">{{ t.footer_blog }} {% include icons/arrow-right.svg %}</a></li>
         </ul>
       </div>
