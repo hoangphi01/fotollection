@@ -23,7 +23,9 @@ at commit time.
    full** (the process review, 2026-11-12: 157 entries no longer fit one read). Each entry
    carries `- **Area:**` tags; list an area's entries with
    `grep -n -A1 '^### ' docs/LESSONS.md | grep -B1 'Area:.*<area>'`. Search it as well for the
-   files, crates and words of the task (`grep -n -i "<word>" docs/LESSONS.md`).
+   files, crates and words of the task (`grep -n -i "<word>" docs/LESSONS.md`), and by the
+   symptom (`overflow`, `cut`, `wrap`, `clip`) on every new request: an app entry often holds
+   the website's rule (the badge cut on an iPhone, 2026-12-06).
 3. **`docs/STATUS.md`, "Next, in order"**: the session plan. Then the issues not triaged yet (`gh issue list --search "-label:triaged"`, CONTRIBUTING §7): name them to the owner; triage only on the owner's word. Take the first open box
    unless the owner asked for something else.
 4. **Only what the task needs from [docs/README.md](../../../docs/README.md)'s map**:

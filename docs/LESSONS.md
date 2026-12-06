@@ -14,7 +14,7 @@
 
 ## Rules
 
-Read this table in full before any task; then read in full every entry whose Area matches the task: `grep -n -A2 '^### ' docs/LESSONS.md | grep -B2 'Area:.*<area>' | grep '### '`.
+Read this table in full before any task; then read in full every entry whose Area matches the task: `grep -n -A2 '^### ' docs/LESSONS.md | grep -B2 'Area:.*<area>' | grep '### '`. Then search by the symptom too (`overflow`, `cut`, `wrap`, `clip`): an app entry often holds the website's rule (2026-12-06).
 
 ### ui-layout
 
@@ -22,13 +22,13 @@ Read this table in full before any task; then read in full every entry whose Are
 - An inset is measured from what shows, the same on every side, a row's own gap counted. Kept by: no machine check yet.
 - Two 32 px controls one under the other are two rows 12 px apart, never one field's 6 px. Kept by: no machine check yet (STYLE_RULE §4 table).
 - Measure every new row, column, control or summary at 1180 px and the narrowest panel, in Vietnamese and Hungarian, with its longest text, before keeping it. Kept by: `MEASURE=1` (UI-LAYOUT-001).
-- Words in a flex row get `min-w-0`, `truncate` gets a width (`w-full min-w-0`), a button stops at its container (`max-w-full`). Kept by: UI-LAYOUT-001 and the long custom size stress fixture.
+- Words in a flex row get `min-w-0`, `truncate` gets a width (`w-full min-w-0`), a button stops at its container (`max-w-full`); app and website: a badge that can hold a long state wraps inside its box (`max-width: 100%`), never `nowrap`. Kept by: UI-LAYOUT-001 and the long custom size stress fixture; on the site `site/screenshots/site-layout.mjs` (in `check-site-i18n --build`).
 - Nothing jumps: a box that holds something that comes and goes has a fixed size, and what a first change reveals is there from the start, off. Kept by: UI-STABLE-001.
 - What changes in turn (a photo behind a choice, a rotating word) stays mounted and only its opacity changes; never a `key` that remounts it to replay an animation: a remount flashes on a phone and moves what is centred. Kept by: no machine check yet.
 - A new control is pressed in a scene, not only shot: what was pressed stays within 1 px, no panel's foot or bar resizes, no scroll moves on its own for 2 s. Kept by: UI-STABLE-003 (`site/screenshots/side-panels.mjs`), the style-audit skill §4.
 - A bar or foot that holds actions is always there, its actions disabled until there is something to act on; a side panel keeps what the user looks at when content above it grows. Kept by: UI-STABLE-003; `SubToolbar`, `useScrollAnchor` in `SidePanel`.
 - A card whose height depends on an answer from Rust shows the last answer (`.data`, kept across remounts), never `return null` per photo. Kept by: no machine check yet.
-- A box that clips is sized for everything it draws (rings, knobs, the scroll bar); a popup is placed after measuring it, the title bar a collision edge. Kept by: UI-LAYOUT-016, UI-LAYOUT-021.
+- A box that clips is sized for everything it draws (rings, knobs, the scroll bar); a popup is placed after measuring it, the title bar a collision edge; app and website: overflow is measured against every box that clips (a table's scroll box), never the page's `scrollWidth` alone, in WebKit too. Kept by: UI-LAYOUT-016, UI-LAYOUT-021; on the site `site-layout.mjs`.
 - A picture is checked in the frame that shows it, on the built page; a carousel picture is the whole window at 1600 × 1000. Kept by: `check-site-i18n` (carousel sizes).
 - A picture inside a popover or anything closed is inlined or loaded with the page, never lazy. Kept by: `check-site-i18n` (lazy in a popover).
 - Pictures laid over each other (a before and after) keep one shape at every width; a shared include that changes by width (`shot.html`'s phone crop) is checked on every page that includes it, at 390 px too. Kept by: `check-site-i18n` (the makeover's `wide=true`).
@@ -157,6 +157,16 @@ Read this table in full before any task; then read in full every entry whose Are
 - A visual rule described in words is restated with numbers and gets a yes before coding. Kept by: no machine check yet.
 - A layout with a chosen board copies the board's measured numbers and has a test per part against them. Kept by: `fr_130_the_upright_card_matches_board_a` and its siblings.
 - When a feature moves to a new place, re-read the decisions that held only because of the old place. Kept by: no machine check yet.
+
+## 2026-12-06
+
+### A long badge was cut inside the Sony table on an iPhone, a day after the badges were unified (site)
+
+- **Area:** ui-layout, ui-blocks
+- **Seen:** on 2026-12-06 the owner sent iPhone screenshots (390 px, Vietnamese, dark): the red "Firmware có chữ ký: không chạy được ứng dụng" badge was cut at the card's edge in the Sony table; long badges never wrapped; a project card's state badge sat beside its title, or wrapped under it indented, by the title's length. "Why did it break again when it was just fixed, and why is the rule in LESSONS not read?"
+- **Why:** the unified `.badge` (2026-12-05) took `white-space: nowrap` with no `max-width`. In the phone row (`grid-template-columns: 1fr auto`) a track's minimum is the one-line badge, so the table grew past its card and `.table-scroll` clipped it; iOS hides the scroll bar, so only the cut words showed. A heading's badge kept `margin-left: 6px` when it wrapped. The check measured `document.documentElement.scrollWidth`, which never sees overflow inside a scroll box. The rules were written (a button stops at its container; a box that clips is measured against what it draws; stress the state the demo never reaches) but tagged for the app, and the lessons were searched by the site's area only. Once badges wrapped, a 320 px table was still 15 px too wide: the tables' 8.5 rem floor on the first column (`.table th:first-child`) plus the line badge.
+- **Fix:** `.badge` wraps (`max-width: 100%`, 1.5 lines for Vietnamese marks, 2 px padding so one line stays 26 px); a heading holding a badge is a flex row on a wide screen and a column on a phone, the badge flush left under the title; the fold's second row grows with a wrapped badge; the phone table's model cell drops the 8.5 rem floor. `site/screenshots/site-layout.mjs` (run by `check-site-i18n --build`, so by `check-docs.sh` and the pages workflow, which now installs Chromium and WebKit) opens the home and every Resources page in every published language at 320 and 390 px in Chromium and WebKit, then again with the language's longest state in every state badge, and fails on a badge past its cell, heading, card or clipping box, a table wider inside its scroll box, a phone heading's badge beside or indented from its title, and a `nowrap` badge. On the old CSS it failed 8,413 times (the Sony table in vi, de, fr, hu, cs and pl; Canon and Magic Lantern; every heading badge); it passes now. Keeping table badges on one line on desktop was tried and dropped: vi and de overflow even at 1024 px.
+- **Rule:** a layout check measures every box that clips, in WebKit as well, with the longest words; lessons are searched by symptom (overflow, cut, wrap) as well as by area, since an app rule often holds for the site.
 
 ## 2026-12-05
 

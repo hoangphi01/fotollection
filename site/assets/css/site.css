@@ -309,13 +309,16 @@ main:focus { outline: none; }
    reacting to the pointer, in the body font wherever it sits (a serif heading included). A name badge (a camera
    line, the hero's facts) wears the leaf; `brand` the theme's accent; `warning` and `danger` are the states, solid
    with white words and their Lucide icon (badge-state.html), with ui/src/index.css's --warning-solid,
-   --danger-solid and their lips. The hero's row (.badges) only makes them as tall as its 32 px. */
-.badge { --face: var(--leaf-soft); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--leaf) 25%, transparent); background: var(--face); color: var(--leaf-ink); font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 0.85rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; white-space: nowrap; text-decoration: none; vertical-align: middle; box-shadow: inset 0 1px 0 var(--highlight), inset 0 -2px 0 var(--lip-color, color-mix(in oklch, var(--face), var(--shade) var(--lip-mix))), 0 1px 2px color-mix(in oklch, var(--lip-color, var(--shade)), transparent 60%); }
+   --danger-solid and their lips. The hero's row (.badges) only makes them as tall as its 32 px. A long badge wraps
+   inside its box, never wider than it (owner, 2026-12-06: one cut in the Sony table on an iPhone, LESSONS). */
+.badge { --face: var(--leaf-soft); display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--leaf) 25%, transparent); background: var(--face); color: var(--leaf-ink); font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 0.85rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; text-decoration: none; vertical-align: middle; box-shadow: inset 0 1px 0 var(--highlight), inset 0 -2px 0 var(--lip-color, color-mix(in oklch, var(--face), var(--shade) var(--lip-mix))), 0 1px 2px color-mix(in oklch, var(--lip-color, var(--shade)), transparent 60%); }
 .badge .icon { width: 14px; height: 14px; flex: none; }
 .badge.brand { --face: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .badge.warning { --face: oklch(0.565 0.13 62); --lip-color: oklch(0.41 0.1 52); border-color: var(--lip-color); color: #fff; }
 .badge.danger { --face: oklch(0.54 0.18 27); --lip-color: oklch(0.36 0.13 12); border-color: var(--lip-color); color: #fff; }
-:is(h1, h2, h3, summary) .badge { margin-left: 6px; }
+/* A heading's badge beside its title on a wide screen, under it and flush left on a phone (owner, 2026-12-06). */
+:is(h1, h2, h3):has(> .badge) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+@media (max-width: 599px) { :is(h1, h2, h3):has(> .badge) { flex-direction: column; align-items: flex-start; gap: 8px; } }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 28px 0 12px; }
 .cta-count { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 /* Under the stacked buttons of a phone it centres on its own line; beside them on a wide screen. */
@@ -420,12 +423,12 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 .rsc-folds details[open] { grid-column: 1 / -1; }
 /* One shape for every model's fold (owner, 2026-12-05): the name across the first line, its other names on the
    second, which keeps its room when there are none, the state badge at that line's right, so the folds of a row match. */
-.rsc-guide.perf-fold summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto 28px; column-gap: 12px; align-items: center; }
+.rsc-guide.perf-fold summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto minmax(28px, auto); column-gap: 12px; align-items: center; }
 .rsc-guide .rsc-fold-model { grid-area: 1 / 1 / 2 / 3; }
 .rsc-guide summary .rsc-aka { grid-area: 2 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rsc-guide summary .badge { grid-area: 2 / 2; margin-left: 0; justify-self: end; }
+.rsc-guide summary .badge { grid-area: 2 / 2; justify-self: end; }
 .rsc-guide.perf-fold summary::after { grid-area: 1 / 3 / 3 / 4; }
-@media (max-width: 699px) { .rsc-guide.perf-fold summary { grid-template-rows: auto minmax(28px, auto); } .rsc-guide summary .rsc-aka { white-space: normal; } }
+@media (max-width: 699px) { .rsc-guide summary .rsc-aka { white-space: normal; } }
 @media (min-width: 700px) { :is(#projects, #maker) .cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } }
 .rsc-source a { overflow-wrap: anywhere; }
 .rsc-guide h4 { margin: 18px 0 6px; font-size: 1rem; }
@@ -451,6 +454,8 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
   .rsc-table tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
   .rsc-table tbody tr:last-child { border-bottom: 0; }
   .rsc-table th, .rsc-table td { border-bottom: 0; }
+  /* The row's grid sizes the model's cell, not the tables' 8.5 rem floor, which ran it 15 px past a 320 px card. */
+  .rsc-table tr > th:first-child { min-width: 0; }
   .rsc-table td:nth-child(n + 3) { grid-column: 1 / -1; padding-top: 0; }
   .rsc-table td:empty { display: none; }
   .rsc-table .rsc-fw-word { display: inline; }
@@ -989,7 +994,7 @@ h2.with-icon .icon { width: 0.85em; height: 0.85em; flex: none; color: var(--bra
 .card { --face: var(--surface); box-shadow: inset 0 1px 0 var(--highlight), inset 0 calc(-1 * var(--lip)) 0 color-mix(in oklch, var(--face), var(--shade) var(--lip-mix)), var(--lift); }
 .stat { box-shadow: inset 0 calc(-1 * var(--lip)) 0 color-mix(in oklch, var(--brand), var(--shade) var(--lip-mix)), var(--lift); }
 /* The hero's badges (owner, 2026-11-06): one 32 px height beside the buttons; the look is .badge's. */
-.badges .badge { min-height: 32px; padding: 4px 12px; white-space: normal; }
+.badges .badge { min-height: 32px; padding: 4px 12px; }
 /* "Listed on" badges beside the download buttons (owner, 2026-11-07: one border, the page's):
    one block, `.listed`, with the buttons' 44 px height, 10 px corners, lip and lift; only the
    colours are the listing's own. VNLF's greens (apps.vietnamlinuxfamily.net: --green-700

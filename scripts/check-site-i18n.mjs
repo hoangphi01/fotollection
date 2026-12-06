@@ -11,7 +11,8 @@
 //   - a published language lacks a page's link preview: its og_card_<page> words or the image.
 // With --build (the pages workflow, and check-docs.sh when the packages are installed) it also
 // builds the site with every borrowed English text marked (I18N_MARK=1, eleventy.config.mjs) and
-// fails when a published language's pages show any English, naming the keys and the pages.
+// fails when a published language's pages show any English, naming the keys and the pages, and when
+// a page's layout breaks on a phone (site/screenshots/site-layout.mjs).
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -323,6 +324,12 @@ if (process.argv.includes('--build') && !problems.length) {
         }
       }
     }
+    // 5. The layout on a phone, in Chromium and WebKit (site/screenshots/site-layout.mjs, owner 2026-12-06):
+    // a badge past its box or cut by a scroll box, a table wider inside its card, a heading's badge beside its title.
+    const { checkLayout } = await import(path.join(root, 'site/screenshots/site-layout.mjs'))
+    const layout = await checkLayout(out, langs, pages, root)
+    for (const n of layout.notes) console.log(n)
+    problems.push(...layout.problems)
   } finally {
     rmSync(out, { recursive: true, force: true })
   }

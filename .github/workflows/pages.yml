@@ -68,8 +68,14 @@ jobs:
       - name: Manual for the page
         run: scripts/site-manual.sh
 
+      # The browsers of the layout check on a phone (site/screenshots/site-layout.mjs): Chromium, and
+      # WebKit for the iPhone, where a cut badge was found (2026-12-06).
+      - name: Browsers for the layout check
+        run: npx playwright install --with-deps chromium webkit
+
       - name: Words of each language
-        # Fails when a published language's pages show English (site/_data/languages.yml).
+        # Fails when a published language's pages show English (site/_data/languages.yml), or a page's
+        # layout breaks on a phone.
         run: node scripts/check-site-i18n.mjs --build
 
       - name: Build the site
