@@ -157,7 +157,7 @@ panasonic:
         - { model: "Lumix GX80", projects: [nova], fw: "1.2, 1.3", notes: { nova: [tested] } }
         - { model: "Lumix GX85", projects: [nova], fw: "1.2, 1.3", notes: { nova: [untested] } }
         - { model: "Lumix GX7 Mark II", projects: [nova], fw: "1.2, 1.3", notes: { nova: [untested, jp-lang] } }
-        - { model: "Lumix GX9", projects: [gx9-nova], state: wip }
+        - { model: "Lumix GX9", aka: "GX7 Mark III", projects: [gx9-nova], fw: "1.4, 1.5", state: wip }
 nikon:
   source: "https://simeonpilgrim.com/nikon-patch/nikon-patch.html (firmware with patches only)"
   lines:

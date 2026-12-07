@@ -811,7 +811,7 @@ rsc_items:
   gx9-nova:
     cameras: "Panasonic Lumix GX9"
     adds: "Port NOVA pro GX9, který začal autor Fotollection."
-    note: "Port pro GX9 je v první fázi a čeká na klíč AES-5 modelu GX9: na GX9 se zatím nic nenainstaluje a kroky pro GX80 v jeho dokumentaci nejsou pro GX9."
+    note: "Port pro GX9 už má klíč modelu GX9 a hotové sestavení vyzkoušené v emulátoru; chybí ještě bezpečný způsob první instalace, takže se na GX9 zatím nic nenainstaluje. Je jen pro GX9 (GX7 Mark III), nikdy pro GX80, GX85 ani GX7 Mark II."
   openmemories:
     cameras: "Fotoaparáty Sony s PlayMemories Camera Apps (zhruba 2013 až 2018)"
     adds: "Ruší 30minutový limit videa a odemyká nabídku jazyků."

@@ -843,7 +843,7 @@ rsc_items:
   gx9-nova:
     cameras: "Panasonic Lumix GX9"
     adds: "A port of NOVA to the GX9, started by Fotollection's author."
-    note: "The GX9 port is at its first phase, blocked on the GX9's AES-5 key: nothing installs on a GX9 yet, and the GX80 steps in its docs are not for the GX9."
+    note: "The GX9 port has the GX9's key and a finished build tested in an emulator; a safe way to install it the first time is still missing, so nothing installs on a GX9 yet. It is only for the GX9 (GX7 Mark III), never a GX80, GX85 or GX7 Mark II."
   openmemories:
     cameras: "Sony cameras with PlayMemories Camera Apps (about 2013 to 2018)"
     adds: "Lifts the 30-minute video limit and unlocks the language menu."

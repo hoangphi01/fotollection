@@ -817,7 +817,7 @@ rsc_items:
   gx9-nova:
     cameras: "Panasonic Lumix GX9"
     adds: "Fotollectionの作者が始めた、NOVAのGX9への移植です。"
-    note: "GX9への移植は第一段階で、GX9のAES-5鍵で止まっています。GX9にはまだ何もインストールできず、資料にあるGX80の手順はGX9向けではありません。"
+    note: "GX9への移植は、GX9の鍵と、エミュレーターで試した完成ビルドがそろっています。初回に安全にインストールする方法がまだないため、GX9にはまだ何もインストールできません。GX9（GX7 Mark III）専用で、GX80、GX85、GX7 Mark IIには使えません。"
   openmemories:
     cameras: "PlayMemories Camera Apps対応のSonyのカメラ（およそ2013〜2018年）"
     adds: "動画の30分制限をなくし、言語メニューを開放します。"

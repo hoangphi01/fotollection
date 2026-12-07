@@ -840,7 +840,7 @@ rsc_items:
   gx9-nova:
     cameras: "Panasonic Lumix GX9"
     adds: "Un portage de NOVA sur la GX9, commencé par l’auteur de Fotollection."
-    note: "Le portage pour le GX9 en est à sa première phase, bloqué sur la clé AES-5 du GX9 : rien ne s'installe encore sur un GX9, et les étapes GX80 de sa documentation ne sont pas pour le GX9."
+    note: "Le portage pour le GX9 a la clé du GX9 et une version terminée, testée dans un émulateur. Il manque encore une façon sûre de l'installer la première fois, donc rien ne s'installe encore sur un GX9. Il est réservé au GX9 (GX7 Mark III), jamais au GX80, GX85 ou GX7 Mark II."
   openmemories:
     cameras: "Appareils Sony avec PlayMemories Camera Apps (environ 2013 à 2018)"
     adds: "Lève la limite de 30 minutes en vidéo et débloque le menu des langues."

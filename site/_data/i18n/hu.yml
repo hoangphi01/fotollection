@@ -809,7 +809,7 @@ rsc_items:
   gx9-nova:
     cameras: "Panasonic Lumix GX9"
     adds: "A NOVA GX9-re készülő portja, amelyet a Fotollection szerzője kezdett el."
-    note: "A GX9-átirat az első szakaszban tart, a GX9 AES-5 kulcsán akadt el: GX9-re még semmi sem telepíthető, és a dokumentáció GX80-as lépései nem a GX9-hez valók."
+    note: "A GX9-átiratnak már megvan a GX9 kulcsa és egy kész, emulátorban kipróbált build; még hiányzik a biztonságos első telepítés módja, így GX9-re még semmi sem telepíthető. Csak a GX9-hez (GX7 Mark III) való, sosem GX80-hoz, GX85-höz vagy GX7 Mark II-höz."
   openmemories:
     cameras: "PlayMemories Camera Apps-szal rendelkező Sony gépek (nagyjából 2013 és 2018 között)"
     adds: "Feloldja a 30 perces videókorlátot és a nyelvi menüt."

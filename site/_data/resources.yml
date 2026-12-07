@@ -43,6 +43,7 @@ open:
   - id: gx9-nova
     name: GX9-nova
     url: https://github.com/hoangphi01/GX9-nova
+    licence: MIT + Commons Clause
     status: wip
   - id: openmemories
     name: OpenMemories-Tweak

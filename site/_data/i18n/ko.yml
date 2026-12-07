@@ -816,7 +816,7 @@ rsc_items:
   gx9-nova:
     cameras: "Panasonic Lumix GX9"
     adds: "Fotollection 제작자가 시작한 NOVA의 GX9 이식판입니다."
-    note: "GX9 포팅은 첫 단계이며 GX9의 AES-5 키에서 막혀 있습니다. 아직 GX9에는 아무것도 설치할 수 없고, 문서의 GX80 단계는 GX9용이 아닙니다."
+    note: "GX9 포팅은 GX9의 키와 에뮬레이터에서 시험한 완성된 빌드를 갖추었습니다. 처음 설치하는 안전한 방법이 아직 없어 GX9에는 아직 아무것도 설치할 수 없습니다. GX9(GX7 Mark III) 전용이며 GX80, GX85, GX7 Mark II용이 아닙니다."
   openmemories:
     cameras: "PlayMemories Camera Apps를 지원하는 Sony 카메라(약 2013~2018년)"
     adds: "동영상 30분 제한을 없애고 언어 메뉴를 엽니다."
