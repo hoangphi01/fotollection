@@ -34,7 +34,8 @@ open:
     get: [{ name: CHDK, url: "https://mighty-hoernsche.de/" }]
   - id: nova
     name: NOVA
-    url: https://github.com/frxncyyy/nova
+    url: https://frxncyyy.github.io/nova/
+    repo: https://github.com/frxncyyy/nova
     guide: [https://github.com/frxncyyy/nova/blob/main/docs/installation-first-time.md, https://github.com/frxncyyy/nova/blob/main/docs/region-unlock.md]
     get: [{ name: NOVA Installer, url: "https://github.com/frxncyyy/nova/releases/latest" }]
     licence: MIT + Commons Clause
