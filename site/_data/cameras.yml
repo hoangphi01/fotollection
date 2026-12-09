@@ -149,7 +149,7 @@ canon:
         - { model: "PowerShot SX70 HS", projects: [magic-lantern], fw: "1.1.1", state: wip }
         - { model: "PowerShot SX740 HS", projects: [magic-lantern], fw: "1.0.2", state: wip }
 panasonic:
-  source: "https://github.com/frxncyyy/nova, https://github.com/hoangphi01/GX9-nova"
+  source: "https://github.com/frxncyyy/nova, https://github.com/hoangphi01/novax9"
   lines:
     - id: lumix-gx
       line: "Lumix GX"

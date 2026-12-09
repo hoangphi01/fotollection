@@ -43,7 +43,7 @@ open:
   - id: gx9-nova
     name: GX9-nova
     url: https://hoangphi01.github.io/novax9/
-    repo: https://github.com/hoangphi01/GX9-nova
+    repo: https://github.com/hoangphi01/novax9
     licence: MIT + Commons Clause
     status: wip
   - id: openmemories
