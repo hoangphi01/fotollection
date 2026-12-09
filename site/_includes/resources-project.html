@@ -17,7 +17,7 @@
     <h1>{{ t[title_key] }}{% if p.status %} {% include badge-state.html state=p.status %}{% endif %}</h1>
     <p class="lead narrow">{{ words.adds }}{% include fn.html keys="fn_firmware" %}</p>
     <p class="small muted">{{ t.rsc_cameras }}: {{ words.cameras }}{% if p.licence %} · {{ t.rsc_licence }}: {{ p.licence }}{% endif %}</p>
-    <p class="rsc-links"><a class="button primary" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="button" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}{% if p.faq %}<a class="button" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a>{% endif %}</p>
+    <p class="rsc-links"><a class="button primary" href="{{ p.url }}" rel="noopener">{{ t.rsc_visit }} {% include icons/arrow-right.svg %}</a>{% if p.repo %}<a class="button" href="{{ p.repo }}" rel="noopener">{{ t.rsc_source }} {% include icons/arrow-right.svg %}</a>{% endif %}{% if p.docs %}<a class="button" href="{{ p.docs }}" target="_blank" rel="noopener">{% include icons/file-text.svg %}{{ t.rsc_docs }}</a>{% endif %}{% if p.faq %}<a class="button" href="{{ p.faq }}" target="_blank" rel="noopener">{% include icons/book-open.svg %}{{ t.rsc_faq }}</a>{% endif %}</p>
     <p><a class="more" href="{{ 'home' | url_for: pg.lang | relative_url }}">{{ t.rsc_try }} {% include icons/arrow-right.svg %}</a></p>
   </div>
 </section>
