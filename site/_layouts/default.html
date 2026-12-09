@@ -144,9 +144,9 @@
         </a>
         <nav class="nav-links" aria-label="Main">
           <a href="{{ path_features }}"{% if pg.page_id == 'features' %} aria-current="page"{% endif %}>{{ t.nav_features }}</a>
-          <a href="{{ path_features }}#privacy">{{ t.nav_privacy }}</a>
           <a href="{{ path_perf }}"{% if pg.title_key == 'perf_title' %} aria-current="page"{% endif %}>{{ t.nav_numbers }}</a>
           <a href="{{ path_manual }}"{% if pg.title_key == 'man_title' %} aria-current="page"{% endif %}>{{ t.nav_manual }}</a>
+          <a href="{{ 'resources' | url_for: pg.lang | relative_url }}"{% if pg.page_id contains 'resources' %} aria-current="page"{% endif %}>{{ t.nav_resources }}</a>
         </nav>
         <div class="nav-actions">
           {% include lang-menu.html %}

@@ -7,7 +7,7 @@ popover (chapter-list.html), shown below 960 px only, where the top bar has no r
 {%- assign nav_manual = 'manual' | url_for: pg.lang | relative_url -%}
 <ul class="nav-menu-links">
   <li><a href="{{ nav_features }}"{% if pg.page_id == 'features' %} aria-current="page"{% endif %}>{{ t.nav_features }}</a></li>
-  <li><a href="{{ nav_features }}#privacy">{{ t.nav_privacy }}</a></li>
   <li><a href="{{ nav_perf }}"{% if pg.title_key == 'perf_title' %} aria-current="page"{% endif %}>{{ t.nav_numbers }}</a></li>
   <li><a href="{{ nav_manual }}"{% if pg.title_key == 'man_title' %} aria-current="page"{% endif %}>{{ t.nav_manual }}</a></li>
+  <li><a href="{{ 'resources' | url_for: pg.lang | relative_url }}"{% if pg.page_id contains 'resources' %} aria-current="page"{% endif %}>{{ t.nav_resources }}</a></li>
 </ul>

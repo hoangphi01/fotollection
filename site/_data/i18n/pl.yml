@@ -212,7 +212,7 @@ select_text: "Zaznacz zmienia siatkę w pola wyboru, jak na iPhonie, a Shift+kli
 estimate_title: "Znaj rozmiar przed eksportem"
 estimate_text: "Karta eksportu mówi, ile będą ważyć pliki, zanim cokolwiek zostanie zapisane, na podstawie kilku zdjęć zakodowanych z twoimi ustawieniami. Zdjęcia z aparatu udostępniane na Facebooka wychodzą około sześć razy lżejsze, a widzisz to, zanim klikniesz."
 nav_numbers: "Wydajność"
-nav_privacy: "Prywatność"
+nav_resources: "Zasoby"
 nav_kiosk: "Punkty foto"
 changelog_title: "Nowości"
 changelog_lead: "Każda wydana wersja, od najnowszej, zaczynając od tej, którą tu pobierzesz."

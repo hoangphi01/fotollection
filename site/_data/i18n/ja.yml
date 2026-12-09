@@ -214,7 +214,7 @@ select_text: "「選択」でグリッドがiPhoneのようにチェックボッ
 estimate_title: "書き出す前に、サイズがわかる。"
 estimate_text: "書き出しカードは、書き込む前にファイルのサイズを教えてくれます。あなたの設定で数枚をエンコードして見積もります。Facebook向けのカメラの写真はおよそ6分の1の軽さになり、それがクリックする前にわかります。"
 nav_numbers: "パフォーマンス"
-nav_privacy: "プライバシー"
+nav_resources: "リソース"
 nav_kiosk: "プリント店"
 changelog_title: "新機能"
 changelog_lead: "リリースしたすべてのバージョンを、ここでダウンロードできる最新版から順に。"

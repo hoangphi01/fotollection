@@ -212,7 +212,7 @@ select_text: "Select změní mřížku na zaškrtávací políčka a Shift+klikn
 estimate_title: "Velikost souborů před exportem"
 estimate_text: "Karta exportu zobrazí odhad velikosti souborů ještě před zápisem, podle několika fotek zakódovaných s aktuálním nastavením. Fotky z fotoaparátu pro Facebook vyjdou asi šestkrát menší."
 nav_numbers: "Výkon"
-nav_privacy: "Soukromí"
+nav_resources: "Zdroje"
 nav_kiosk: "Fotolaby"
 changelog_title: "Novinky"
 changelog_lead: "Všechny vydané verze od nejnovější, počínaje verzí ke stažení na této stránce."

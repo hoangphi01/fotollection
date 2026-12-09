@@ -212,7 +212,7 @@ select_text: "A Kijelölés jelölőnégyzetekké alakítja a rácsot, mint az i
 estimate_title: "Tudd a méretet exportálás előtt"
 estimate_text: "Az exportkártya még az írás előtt megmondja, mekkorák lesznek a fájlok, néhány, a beállításaiddal kódolt fotó alapján. A Facebookra szánt gépes fotók nagyjából hatszor könnyebbek lesznek, és ezt még kattintás előtt látod."
 nav_numbers: "Teljesítmény"
-nav_privacy: "Adatvédelem"
+nav_resources: "Források"
 nav_kiosk: "Fotóboltok"
 changelog_title: "Újdonságok"
 changelog_lead: "Minden kiadott verzió, a legújabbal kezdve, azzal, amelyiket itt letöltöd."

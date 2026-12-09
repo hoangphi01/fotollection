@@ -212,7 +212,7 @@ select_text: "Auswählen macht aus dem Raster Kästchen zum Abhaken, wie auf dem
 estimate_title: "Kenne die Größe vor dem Export"
 estimate_text: "Die Exportkarte sagt dir, wie groß die Dateien werden, bevor etwas geschrieben wird, anhand einiger Fotos, die mit deinen Einstellungen kodiert werden. Kamerafotos für Facebook werden etwa sechsmal leichter, und du siehst es, bevor du klickst."
 nav_numbers: "Leistung"
-nav_privacy: "Datenschutz"
+nav_resources: "Ressourcen"
 nav_kiosk: "Fotoläden"
 changelog_title: "Was ist neu"
 changelog_lead: "Jede veröffentlichte Version, die neueste zuerst, beginnend mit der, die du hier lädst."

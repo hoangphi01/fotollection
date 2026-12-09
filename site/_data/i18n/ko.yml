@@ -214,7 +214,7 @@ select_text: "‘선택’을 누르면 그리드가 iPhone처럼 체크 상자�
 estimate_title: "내보내기 전에, 크기를 알 수 있습니다."
 estimate_text: "내보내기 카드는 파일을 쓰기 전에 얼마나 무거울지 알려 줍니다. 내 설정으로 사진 몇 장을 인코딩해 추정합니다. Facebook용 카메라 사진은 약 6분의 1로 가벼워지고, 클릭하기 전에 그것을 알 수 있습니다."
 nav_numbers: "성능"
-nav_privacy: "프라이버시"
+nav_resources: "리소스"
 nav_kiosk: "사진 인화"
 changelog_title: "새로운 기능"
 changelog_lead: "출시한 모든 버전을, 여기서 받는 최신 버전부터 차례로."
