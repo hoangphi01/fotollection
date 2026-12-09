@@ -240,6 +240,29 @@ export default function (eleventyConfig) {
 `)
       }
     }
+    // A page's old address (owner, 2026-12-10: GX9-nova renamed NOVAX9): in each language that
+    // has the page, a stub that opens its new address at once, never indexed, so old links work.
+    const moved = { 'resources-gx9-nova': '/resources/panasonic/gx9-nova/' }
+    for (const [id, old] of Object.entries(moved)) {
+      for (const l of published.filter((v) => v.pages.includes(id))) {
+        const to = urlFor(id, l.code)
+        const dir = path.join(out, `${l.prefix}${old}`)
+        mkdirSync(dir, { recursive: true })
+        writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
+<html lang="${l.html_lang}">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://fotollection.org${to}" />
+<meta http-equiv="refresh" content="0; url=${to}" />
+<title>Fotollection</title>
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>
+</head>
+<body><p><a href="${to}">Fotollection</a></p></body>
+</html>
+`)
+      }
+    }
   })
   eleventyConfig.setLibrary('md', md)
   eleventyConfig.addFilter('markdownify', (value) => md.render(`${value ?? ''}`))

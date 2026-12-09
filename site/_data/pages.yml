@@ -20,6 +20,6 @@ resources-openmemories: /resources/sony/openmemories/
 resources-magic-lantern: /resources/canon/magic-lantern/
 resources-chdk: /resources/canon/chdk/
 resources-nova: /resources/panasonic/nova/
-resources-gx9-nova: /resources/panasonic/gx9-nova/
+resources-gx9-nova: /resources/panasonic/novax9/
 resources-nikon-patch: /resources/nikon/nikon-patch/
 resources-fujihack: /resources/fujifilm/fujihack/
