@@ -809,9 +809,8 @@ rsc_items:
     cameras: "Panasonic Lumix GX80, GX85 a GX7 Mark II (firmware 1.2 a 1.3)"
     adds: "Filmové simulace, LUT v reálném čase, V-Log L, Open Gate a 1080p USB webkamera, spouštěné z SD karty."
   gx9-nova:
-    cameras: "Panasonic Lumix GX9"
-    adds: "Port NOVA pro GX9, který začal autor Fotollection."
-    note: "Port pro GX9 už má klíč modelu GX9 a hotové sestavení vyzkoušené v emulátoru; chybí ještě bezpečný způsob první instalace, takže se na GX9 zatím nic nenainstaluje. Je jen pro GX9 (GX7 Mark III), nikdy pro GX80, GX85 ani GX7 Mark II."
+    cameras: "Panasonic Lumix GX9 (GX7 Mark III) s firmwarem 1.5"
+    adds: "Filmové vzhledy v reálném čase, 96 filmů jako 3D LUT a filmové menu na displeji, spouštěné z SD karty."
   openmemories:
     cameras: "Fotoaparáty Sony s PlayMemories Camera Apps (zhruba 2013 až 2018)"
     adds: "Ruší 30minutový limit videa a odemyká nabídku jazyků."
@@ -894,7 +893,7 @@ rsc_desc_p_chdk: "CHDK na kompaktech Canon PowerShot a IXUS: co přidává, mode
 rsc_title_p_nova: "NOVA: custom firmware pro Lumix GX80 a GX85"
 rsc_desc_p_nova: "NOVA na Lumix GX80, GX85 a GX7 Mark II: co přidává a kroky instalace pro každý model podle dokumentace projektu."
 rsc_title_p_gx9_nova: "NOVAX9: custom firmware NOVA pro Lumix GX9"
-rsc_desc_p_gx9_nova: "NOVAX9, port NOVA pro Lumix GX9: stav práce a stránka projektu."
+rsc_desc_p_gx9_nova: "NOVAX9 na Lumix GX9: co přidává a postup instalace podle vlastní dokumentace projektu."
 rsc_title_p_nikon_patch: "Nikon Patch: custom firmware pro Nikon DSLR"
 rsc_desc_p_nikon_patch: "Nikon Patch na zrcadlovkách Nikon: co přidává, všechny modely a firmwary a stránka projektu."
 rsc_title_p_fujihack: "Fujihack: výzkum custom firmwaru Fujifilm"
@@ -956,6 +955,24 @@ rsc_guides:
       tested: "Autor NOVA otestoval na GX80 (region EG) s firmwarem 1.2 a 1.3."
       untested: "Uveden jako podporovaný, autor NOVA ho zatím netestoval; podle servisního manuálu Panasonic používá stejný firmware."
       jp-lang: "U japonského těla přidá odemčení regionu úplný seznam jazyků."
+  gx9-nova:
+    warn: "Nahrání NOVAX9 jednou přepíše firmware fotoaparátu a tento krok nelze vrátit. Přerušené nahrávání může fotoaparát nechat nespustitelný: použijte plně nabitou baterii a během něj fotoaparát nevypínejte ani nevyndávejte kartu. NOVAX9 je jen pro GX9 (GX7 Mark III, MC282), nikdy pro GX80, GX85 nebo GX7 Mark II."
+    need:
+      - "Lumix GX9 nebo GX7 Mark III (model MC282) s firmwarem 1.5 (menu Setup > Firmware version)."
+      - "Plně nabitou baterii, SD kartu ve formátu FAT32 a počítač s USB kabelem."
+      - "Soubory vydání 0.1.0: MC282.upd a MC282e.upd (firmware), GX9LDR.BIN (běhové prostředí), NOVALUTS.BIN (balíček filmů) a gx9_setpolicy.py (nástroj k odemčení), každý ověřený podle SHA256SUMS."
+    install:
+      - "Nejprve zálohujte tovární nastavení fotoaparátu a zálohu nemějte na SD kartě, ze které budete nahrávat."
+      - "Proveďte jednorázové odemčení: gx9_setpolicy.py na výpisu EEPROM vašeho fotoaparátu, aby fotoaparát doplněk přijal."
+      - "Nahrajte firmware z karty přes vlastní obrazovku aktualizace fotoaparátu, s MC282.upd i MC282e.upd na kartě. Poté Settings ukazuje firmware Ver 1.6."
+      - "Zkopírujte GX9LDR.BIN a NOVALUTS.BIN do kořene SD karty."
+    first:
+      - "Studený start: fotoaparát úplně vypněte a zapněte, nebo vyndejte a vraťte baterii. Probuzení ze spánku NOVAX9 nenačte."
+      - "Filmový vzhled se projeví v živém náhledu. Podržením DISP otevřete filmové menu, šipkami se pohybujte a SET film použije."
+      - "Když se fotoaparát nespustí, vyndejte kartu a zapněte ho: spustí se jako původní GX9."
+    remove:
+      - "Vyndejte kartu nebo z ní smažte soubory NOVAX9 a fotoaparát je opět původní GX9; krok s firmwarem zanechá malý zavaděč, který bez karty nic nedělá."
+      - "Pro úplný návrat k továrnímu firmwaru postupujte podle poznámek k vydání projektu."
   recipe-lab:
     need:
       - "Fotoaparát Sony s MENU → Application, nabitá baterie, paměťová karta a kabel USB fotoaparátu."
@@ -1019,7 +1036,7 @@ og_card_resources_gx9_nova:
   before: ""
   accent: "NOVAX9"
   after: " pro GX9"
-  sub: "NOVAX9, port NOVA pro Lumix GX9: stav práce a stránka projektu."
+  sub: "NOVAX9 na Lumix GX9: co přidává a postup instalace podle vlastní dokumentace projektu."
   shield: "Zdarma, open source, offline"
 og_card_resources_nikon_patch:
   kicker: "Zdroje"

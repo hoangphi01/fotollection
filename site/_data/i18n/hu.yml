@@ -807,9 +807,8 @@ rsc_items:
     cameras: "Panasonic Lumix GX80, GX85 és GX7 Mark II (firmware 1.2 és 1.3)"
     adds: "Filmszimulációk, valós idejű LUT-ok, V-Log L, Open Gate és 1080p USB-webkamera, az SD-kártyáról futtatva."
   gx9-nova:
-    cameras: "Panasonic Lumix GX9"
-    adds: "A NOVA GX9-re készülő portja, amelyet a Fotollection szerzője kezdett el."
-    note: "A GX9-átiratnak már megvan a GX9 kulcsa és egy kész, emulátorban kipróbált build; még hiányzik a biztonságos első telepítés módja, így GX9-re még semmi sem telepíthető. Csak a GX9-hez (GX7 Mark III) való, sosem GX80-hoz, GX85-höz vagy GX7 Mark II-höz."
+    cameras: "Panasonic Lumix GX9 (GX7 Mark III), 1.5-ös firmware-rel"
+    adds: "Valós idejű filmes megjelenés, 96 film 3D LUT-ként és filmválasztó menü a kijelzőn, az SD-kártyáról futtatva."
   openmemories:
     cameras: "PlayMemories Camera Apps-szal rendelkező Sony gépek (nagyjából 2013 és 2018 között)"
     adds: "Feloldja a 30 perces videókorlátot és a nyelvi menüt."
@@ -892,7 +891,7 @@ rsc_desc_p_chdk: "CHDK Canon PowerShot és IXUS kompaktokon: mit ad hozzá, a mo
 rsc_title_p_nova: "NOVA custom firmware Lumix GX80 és GX85-re"
 rsc_desc_p_nova: "NOVA a Lumix GX80, GX85 és GX7 Mark II gépeken: mit ad hozzá, és modellenkénti telepítési lépések a dokumentációból."
 rsc_title_p_gx9_nova: "NOVAX9: NOVA custom firmware a Lumix GX9-re"
-rsc_desc_p_gx9_nova: "NOVAX9, a NOVA átirata a Lumix GX9-re: hol tart a munka, és a projekt oldala."
+rsc_desc_p_gx9_nova: "NOVAX9 a Lumix GX9-en: mit ad hozzá, és a telepítés lépései a projekt saját leírása szerint."
 rsc_title_p_nikon_patch: "Nikon Patch custom firmware Nikon DSLR-ekre"
 rsc_desc_p_nikon_patch: "Nikon Patch Nikon DSLR gépeken: mit ad hozzá, minden gép és firmware, és a projekt oldala."
 rsc_title_p_fujihack: "Fujihack: Fujifilm custom firmware kutatás"
@@ -954,6 +953,24 @@ rsc_guides:
       tested: "A NOVA szerzője kipróbálta egy GX80-on (EG régió) 1.2-es és 1.3-as firmware-rel."
       untested: "Támogatottként szerepel, de a NOVA szerzője még nem próbálta ki; a Panasonic szervizkönyve szerint ugyanaz a firmware szolgálja ki."
       jp-lang: "Japán vázon a régiófeloldás a teljes nyelvlistát elérhetővé teszi."
+  gx9-nova:
+    warn: "A NOVAX9 felírása egyszer újraírja a fényképezőgép firmware-ét, és ez a lépés nem vonható vissza. A megszakított felírás után a gép nem biztos, hogy elindul: teljesen feltöltött akkut használjon, és közben ne kapcsolja ki a gépet, és ne vegye ki a kártyát. A NOVAX9 csak a GX9-hez való (GX7 Mark III, MC282), soha nem GX80-hoz, GX85-höz vagy GX7 Mark II-höz."
+    need:
+      - "Egy Lumix GX9 vagy GX7 Mark III (MC282-es modell) 1.5-ös firmware-rel (Setup menü > Firmware version)."
+      - "Teljesen feltöltött akku, FAT32-re formázott SD-kártya és egy számítógép USB-kábellel."
+      - "A 0.1.0-s kiadás fájljai: MC282.upd és MC282e.upd (a firmware), GX9LDR.BIN (a futtatókörnyezet), NOVALUTS.BIN (a filmcsomag) és gx9_setpolicy.py (a feloldó eszköz), mindegyik a SHA256SUMS alapján ellenőrizve."
+    install:
+      - "Először mentse el a gép gyári beállításait, és a mentést ne azon az SD-kártyán tartsa, amelyről felír."
+      - "Futtassa az egyszeri feloldást: gx9_setpolicy.py a gép EEPROM-mentésén, hogy a gép elfogadja a kiegészítőt."
+      - "Írja fel a firmware-t a kártyáról a gép saját frissítő képernyőjén, a kártyán az MC282.upd és az MC282e.upd fájllal is. Ezután a Settings a Ver 1.6 firmware-t mutatja."
+      - "Másolja a GX9LDR.BIN és a NOVALUTS.BIN fájlt az SD-kártya gyökerébe."
+    first:
+      - "Hidegindítás: kapcsolja ki teljesen a gépet, majd be, vagy vegye ki és tegye vissza az akkut. Az alvásból ébredés nem tölti be a NOVAX9-et."
+      - "A filmes megjelenés az élőképen látszik. A DISP nyomva tartásával nyílik a filmmenü, a nyilakkal lehet lépkedni, a SET pedig alkalmazza a filmet."
+      - "Ha a gép nem indul, vegye ki a kártyát és kapcsolja be: gyári GX9-ként indul."
+    remove:
+      - "Vegye ki a kártyát, vagy törölje róla a NOVAX9 fájljait, és a gép újra gyári GX9; a firmware-lépés egy kis betöltőt hagy, amely kártya nélkül nem csinál semmit."
+      - "A gyári firmware teljes visszaállításához kövesse a projekt kiadási jegyzetét."
   recipe-lab:
     need:
       - "Sony gép MENU → Application menüvel, feltöltött akkumulátor, memóriakártya és a gép USB-kábele."
@@ -1017,7 +1034,7 @@ og_card_resources_gx9_nova:
   before: ""
   accent: "NOVAX9"
   after: " a GX9-re"
-  sub: "NOVAX9, a NOVA átirata a Lumix GX9-re: hol tart a munka, és a projekt oldala."
+  sub: "NOVAX9 a Lumix GX9-en: mit ad hozzá, és a telepítés lépései a projekt saját leírása szerint."
   shield: "Ingyenes, nyílt forráskódú, offline"
 og_card_resources_nikon_patch:
   kicker: "Források"

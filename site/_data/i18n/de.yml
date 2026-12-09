@@ -807,9 +807,8 @@ rsc_items:
     cameras: "Panasonic Lumix GX80, GX85 und GX7 Mark II (Firmware 1.2 und 1.3)"
     adds: "Filmsimulationen, Echtzeit-LUTs, V-Log L, Open Gate und eine 1080p-USB-Webcam, von der SD-Karte gestartet."
   gx9-nova:
-    cameras: "Panasonic Lumix GX9"
-    adds: "Eine Portierung von NOVA auf die GX9, begonnen vom Autor von Fotollection."
-    note: "Die GX9-Portierung hat den Schlüssel der GX9 und einen fertigen, im Emulator getesteten Build; es fehlt noch ein sicherer Weg für die erste Installation, daher lässt sich noch nichts auf einer GX9 installieren. Sie ist nur für die GX9 (GX7 Mark III), nie für GX80, GX85 oder GX7 Mark II."
+    cameras: "Panasonic Lumix GX9 (GX7 Mark III) mit Firmware 1.5"
+    adds: "Filmlooks in Echtzeit, 96 Filme als 3D-LUTs und ein Filmmenü auf dem Display, gestartet von der SD-Karte."
   openmemories:
     cameras: "Sony-Kameras mit PlayMemories Camera Apps (etwa 2013 bis 2018)"
     adds: "Hebt die 30-Minuten-Grenze für Video auf und schaltet das Sprachmenü frei."
@@ -892,7 +891,7 @@ rsc_desc_p_chdk: "CHDK auf Canon PowerShot und IXUS: was es hinzufügt, die Mode
 rsc_title_p_nova: "NOVA: Custom-Firmware für Lumix GX80 und GX85"
 rsc_desc_p_nova: "NOVA auf Lumix GX80, GX85 und GX7 Mark II: was es hinzufügt und die Installationsschritte je Modell aus der Doku."
 rsc_title_p_gx9_nova: "NOVAX9: Custom-Firmware für Lumix GX9"
-rsc_desc_p_gx9_nova: "NOVAX9, die Portierung von NOVA auf die Lumix GX9: der Stand der Arbeit und die Seite des Projekts."
+rsc_desc_p_gx9_nova: "NOVAX9 auf der Lumix GX9: was es hinzufügt und die Installationsschritte, nach der Dokumentation des Projekts."
 rsc_title_p_nikon_patch: "Nikon Patch: Custom-Firmware für Nikon-DSLRs"
 rsc_desc_p_nikon_patch: "Nikon Patch auf Nikon-DSLRs: was es hinzufügt, jedes Modell und jede Firmware und die Seite des Projekts."
 rsc_title_p_fujihack: "Fujihack: Fujifilm-Custom-Firmware-Forschung"
@@ -954,6 +953,24 @@ rsc_guides:
       tested: "Vom Autor von NOVA an einer GX80 (Region EG) mit Firmware 1.2 und 1.3 getestet."
       untested: "Als unterstützt gelistet, vom Autor von NOVA aber noch nicht getestet; laut Panasonics Servicehandbuch dient ihr dieselbe Firmware."
       jp-lang: "Bei einem japanischen Gerät schaltet die Regionsfreischaltung die volle Sprachliste frei."
+  gx9-nova:
+    warn: "Das Flashen von NOVAX9 schreibt die Firmware der Kamera einmal neu, und dieser Schritt lässt sich nicht rückgängig machen. Ein unterbrochener Flash kann die Kamera startunfähig machen: Nutzen Sie einen vollen Akku, und schalten Sie die Kamera währenddessen nie aus und nehmen Sie die Karte nicht heraus. NOVAX9 ist nur für die GX9 (GX7 Mark III, MC282), nie für eine GX80, GX85 oder GX7 Mark II."
+    need:
+      - "Eine Lumix GX9 oder GX7 Mark III (Modell MC282) mit Firmware 1.5 (Setup-Menü > Firmware version)."
+      - "Einen vollen Akku, eine SD-Karte in FAT32 und einen Computer mit USB-Kabel."
+      - "Die Dateien von Version 0.1.0: MC282.upd und MC282e.upd (die Firmware), GX9LDR.BIN (die Laufzeit), NOVALUTS.BIN (das Filmpaket) und gx9_setpolicy.py (das Entsperr-Werkzeug), jede mit SHA256SUMS geprüft."
+    install:
+      - "Sichern Sie zuerst die Werkseinstellungen der Kamera und bewahren Sie die Sicherung nicht auf der SD-Karte auf, von der Sie flashen."
+      - "Führen Sie die einmalige Entsperrung aus: gx9_setpolicy.py auf dem EEPROM-Abbild Ihrer Kamera, damit die Kamera die Erweiterung annimmt."
+      - "Flashen Sie die Firmware von der Karte über den eigenen Update-Bildschirm der Kamera, mit MC282.upd und MC282e.upd auf der Karte. Danach zeigt Settings die Firmware Ver 1.6."
+      - "Kopieren Sie GX9LDR.BIN und NOVALUTS.BIN in das Hauptverzeichnis der SD-Karte."
+    first:
+      - "Kaltstart: Schalten Sie die Kamera ganz aus und wieder ein, oder nehmen Sie den Akku heraus und setzen ihn wieder ein. Das Aufwachen aus dem Ruhezustand lädt NOVAX9 nicht."
+      - "Der Filmlook wirkt im Live-View. Halten Sie DISP, um das Filmmenü zu öffnen, wählen Sie mit den Pfeiltasten und wenden Sie einen Film mit SET an."
+      - "Startet die Kamera nicht, nehmen Sie die Karte heraus und schalten Sie ein: Sie startet als originale GX9."
+    remove:
+      - "Nehmen Sie die Karte heraus oder löschen Sie die NOVAX9-Dateien darauf, und die Kamera ist wieder eine originale GX9; der Firmware-Schritt hinterlässt einen kleinen Lader, der ohne Karte nichts tut."
+      - "Für die vollständige Rückkehr zur Werksfirmware folgen Sie den Versionshinweisen des Projekts."
   recipe-lab:
     need:
       - "Eine Sony-Kamera mit MENU → Application, ein geladener Akku, eine Speicherkarte und das USB-Kabel der Kamera."
@@ -1017,7 +1034,7 @@ og_card_resources_gx9_nova:
   before: ""
   accent: "NOVAX9"
   after: " für die GX9"
-  sub: "NOVAX9, die Portierung von NOVA auf die Lumix GX9: der Stand der Arbeit und die Seite des Projekts."
+  sub: "NOVAX9 auf der Lumix GX9: was es hinzufügt und die Installationsschritte, nach der Dokumentation des Projekts."
   shield: "Kostenlos, Open Source, offline"
 og_card_resources_nikon_patch:
   kicker: "Ressourcen"

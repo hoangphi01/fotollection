@@ -818,9 +818,8 @@ rsc_items:
     cameras: "Panasonic Lumix GX80, GX85 và GX7 Mark II (firmware 1.2 và 1.3)"
     adds: "Giả lập phim, LUT thời gian thực, V-Log L, Open Gate và webcam USB 1080p, chạy từ thẻ SD."
   gx9-nova:
-    cameras: "Panasonic Lumix GX9"
-    adds: "Bản port NOVA cho GX9, do tác giả Fotollection bắt đầu làm."
-    note: "Bản port cho GX9 đã có khoá của GX9 và một bản build hoàn chỉnh, đã chạy thử trên trình giả lập; còn thiếu một cách cài an toàn cho lần đầu, nên chưa có gì cài được lên GX9. Bản port chỉ dành cho GX9 (GX7 Mark III), không dành cho GX80, GX85 hay GX7 Mark II."
+    cameras: "Panasonic Lumix GX9 (GX7 Mark III) với firmware 1.5"
+    adds: "Màu phim theo thời gian thực, 96 loại phim dưới dạng LUT 3D, và menu chọn phim trên màn hình, chạy từ thẻ SD."
   openmemories:
     cameras: "Máy Sony có PlayMemories Camera Apps (khoảng 2013 đến 2018)"
     adds: "Bỏ giới hạn quay video 30 phút và mở menu ngôn ngữ."
@@ -903,7 +902,7 @@ rsc_desc_p_chdk: "CHDK trên máy compact Canon PowerShot và IXUS: tính năng 
 rsc_title_p_nova: "NOVA: custom firmware cho Lumix GX80 và GX85"
 rsc_desc_p_nova: "NOVA trên Lumix GX80, GX85 và GX7 Mark II: tính năng thêm vào và các bước cài cho từng đời máy, theo tài liệu của dự án."
 rsc_title_p_gx9_nova: "NOVAX9: custom firmware NOVA cho Lumix GX9"
-rsc_desc_p_gx9_nova: "NOVAX9, bản port NOVA cho Lumix GX9: tiến độ hiện tại và trang của chính dự án."
+rsc_desc_p_gx9_nova: "NOVAX9 trên Lumix GX9: tính năng thêm vào và các bước cài, theo tài liệu của dự án."
 rsc_title_p_nikon_patch: "Nikon Patch: custom firmware cho DSLR Nikon"
 rsc_desc_p_nikon_patch: "Nikon Patch trên máy DSLR Nikon: tính năng thêm vào, mọi đời máy và firmware chạy được, và trang của dự án."
 rsc_title_p_fujihack: "Fujihack: nghiên cứu custom firmware Fujifilm"
@@ -965,6 +964,24 @@ rsc_guides:
       tested: "Tác giả NOVA đã thử trên GX80 (vùng EG) với firmware 1.2 và 1.3."
       untested: "Có trong danh sách hỗ trợ nhưng tác giả NOVA chưa thử; theo tài liệu dịch vụ của Panasonic, đời máy này dùng chung firmware."
       jp-lang: "Với máy bán tại Nhật, mở khoá vùng thêm đủ danh sách ngôn ngữ."
+  gx9-nova:
+    warn: "Cài NOVAX9 ghi lại firmware của máy ảnh một lần, và bước này không hoàn tác được. Nếu bị ngắt giữa chừng, máy ảnh có thể không khởi động được nữa: dùng pin đầy, không tắt máy và không rút thẻ khi đang ghi. NOVAX9 chỉ dành cho GX9 (GX7 Mark III, MC282), không bao giờ dùng cho GX80, GX85 hay GX7 Mark II."
+    need:
+      - "Một máy Lumix GX9 hoặc GX7 Mark III (model MC282) chạy firmware 1.5 (menu Setup > Firmware version)."
+      - "Pin đầy, một thẻ SD định dạng FAT32 và một máy tính có cáp USB."
+      - "Các tệp của bản 0.1.0: MC282.upd và MC282e.upd (firmware), GX9LDR.BIN (phần chạy trên thẻ), NOVALUTS.BIN (gói phim) và gx9_setpolicy.py (công cụ mở khoá), mỗi tệp đối chiếu với SHA256SUMS."
+    install:
+      - "Sao lưu cài đặt gốc của máy ảnh trước, và giữ bản sao lưu ngoài thẻ SD dùng để cài."
+      - "Chạy bước mở khoá một lần: gx9_setpolicy.py trên bản dump EEPROM của máy ảnh, để máy ảnh nhận phần bổ sung."
+      - "Cài firmware từ thẻ bằng màn hình cập nhật của chính máy ảnh, với cả MC282.upd và MC282e.upd trên thẻ. Sau đó Settings hiện firmware Ver 1.6."
+      - "Chép GX9LDR.BIN và NOVALUTS.BIN vào thư mục gốc của thẻ SD."
+    first:
+      - "Khởi động nguội: tắt hẳn máy ảnh rồi bật lại, hoặc tháo pin ra rồi lắp vào. Đánh thức từ chế độ ngủ không nạp NOVAX9."
+      - "Màu phim hiện ngay trên live view. Giữ DISP để mở menu phim, dùng các phím mũi tên để chọn và bấm SET để áp dụng."
+      - "Nếu máy ảnh không khởi động, rút thẻ ra rồi bật máy: máy ảnh chạy như một GX9 gốc."
+    remove:
+      - "Rút thẻ ra, hoặc xoá các tệp NOVAX9 trên thẻ, là máy ảnh trở lại GX9 gốc; bước firmware chỉ để lại một bộ nạp nhỏ, không làm gì khi không có thẻ."
+      - "Để đưa máy ảnh về hẳn firmware gốc, làm theo ghi chú phát hành của dự án."
   recipe-lab:
     need:
       - "Máy ảnh Sony có MENU → Application, pin đã sạc, thẻ nhớ và cáp USB của máy."
@@ -1028,7 +1045,7 @@ og_card_resources_gx9_nova:
   before: ""
   accent: "NOVAX9"
   after: " cho GX9"
-  sub: "NOVAX9, bản port NOVA cho Lumix GX9: tiến độ hiện tại và trang của chính dự án."
+  sub: "NOVAX9 trên Lumix GX9: tính năng thêm vào và các bước cài, theo tài liệu của dự án."
   shield: "Miễn phí, mã nguồn mở, offline"
 og_card_resources_nikon_patch:
   kicker: "Tài nguyên"

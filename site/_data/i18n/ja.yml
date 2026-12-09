@@ -815,9 +815,8 @@ rsc_items:
     cameras: "Panasonic Lumix GX80、GX85、GX7 Mark II（ファームウェア1.2と1.3）"
     adds: "フィルムシミュレーション、リアルタイムLUT、V-Log L、Open Gate、1080pのUSBウェブカメラ。SDカードから動きます。"
   gx9-nova:
-    cameras: "Panasonic Lumix GX9"
-    adds: "Fotollectionの作者が始めた、NOVAのGX9への移植です。"
-    note: "GX9への移植は、GX9の鍵と、エミュレーターで試した完成ビルドがそろっています。初回に安全にインストールする方法がまだないため、GX9にはまだ何もインストールできません。GX9（GX7 Mark III）専用で、GX80、GX85、GX7 Mark IIには使えません。"
+    cameras: "ファームウェア1.5のPanasonic Lumix GX9（GX7 Mark III）"
+    adds: "リアルタイムのフィルムルック、3D LUTによる96種のフィルム、画面のフィルムメニューをSDカードから実行。"
   openmemories:
     cameras: "PlayMemories Camera Apps対応のSonyのカメラ（およそ2013〜2018年）"
     adds: "動画の30分制限をなくし、言語メニューを開放します。"
@@ -900,7 +899,7 @@ rsc_desc_p_chdk: "Canon PowerShot・IXUSでCHDK。追加される機能、対応
 rsc_title_p_nova: "NOVA：GX80・GX85用カスタムファームウェア"
 rsc_desc_p_nova: "Lumix GX80・GX85・GX7 Mark IIでNOVA。追加される機能と、資料による機種ごとのインストール手順。"
 rsc_title_p_gx9_nova: "NOVAX9：GX9用カスタムファームウェア"
-rsc_desc_p_gx9_nova: "Lumix GX9へのNOVAの移植、NOVAX9。作業の現状とプロジェクトのページ。"
+rsc_desc_p_gx9_nova: "Lumix GX9のNOVAX9。追加される機能とインストール手順を、プロジェクトの文書のとおりに。"
 rsc_title_p_nikon_patch: "Nikon Patch：Nikon用カスタムファームウェア"
 rsc_desc_p_nikon_patch: "Nikon一眼レフでNikon Patch。追加される機能、対応する機種とファームウェア、プロジェクトのページ。"
 rsc_title_p_fujihack: "Fujihack：Fujifilmカスタムファームウェア研究"
@@ -962,6 +961,24 @@ rsc_guides:
       tested: "NOVAの作者がGX80（地域EG）、ファームウェア1.2と1.3で確認済み。"
       untested: "対応と記載されていますが、NOVAの作者はまだ試していません。Panasonicのサービスマニュアルでは同じファームウェアです。"
       jp-lang: "日本国内向けの本体では、地域ロック解除ですべての言語が選べるようになります。"
+  gx9-nova:
+    warn: "NOVAX9の書き込みはカメラのファームウェアを一度書き換え、この手順は元に戻せません。書き込みが中断されるとカメラが起動しなくなることがあります。満充電のバッテリーを使い、書き込み中は電源を切らず、カードも抜かないでください。NOVAX9はGX9（GX7 Mark III、MC282）専用で、GX80、GX85、GX7 Mark IIには絶対に使わないでください。"
+    need:
+      - "ファームウェア1.5のLumix GX9またはGX7 Mark III（型番MC282）（Setupメニュー > Firmware version）。"
+      - "満充電のバッテリー、FAT32でフォーマットしたSDカード、USBケーブルのあるパソコン。"
+      - "0.1.0のリリースファイル：MC282.updとMC282e.upd（ファームウェア）、GX9LDR.BIN（ランタイム）、NOVALUTS.BIN（フィルムパック）、gx9_setpolicy.py（ロック解除ツール）。それぞれSHA256SUMSで確認します。"
+    install:
+      - "まずカメラの工場出荷時の設定をバックアップし、書き込みに使うSDカードとは別の場所に保管します。"
+      - "一度だけのロック解除を実行します。カメラのEEPROMダンプにgx9_setpolicy.pyを使い、カメラが追加機能を受け入れるようにします。"
+      - "カードにMC282.updとMC282e.updの両方を入れ、カメラ自身のアップデート画面からファームウェアを書き込みます。その後、SettingsにファームウェアVer 1.6と表示されます。"
+      - "GX9LDR.BINとNOVALUTS.BINをSDカードのルートにコピーします。"
+    first:
+      - "コールドブート：カメラの電源を完全に切って入れ直すか、バッテリーを抜いて入れ直します。スリープからの復帰ではNOVAX9は読み込まれません。"
+      - "フィルムルックはライブビューに反映されます。DISPを長押ししてフィルムメニューを開き、十字キーで選んでSETで適用します。"
+      - "カメラが起動しないときは、カードを抜いて電源を入れてください。純正のGX9として起動します。"
+    remove:
+      - "カードを抜くか、カードからNOVAX9のファイルを消せば、カメラは純正のGX9に戻ります。ファームウェアの手順で残るのは、カードがなければ何もしない小さなローダーだけです。"
+      - "工場出荷時のファームウェアに完全に戻すには、プロジェクトのリリースノートに従ってください。"
   recipe-lab:
     need:
       - "MENU → Applicationがあるソニーのカメラ、充電したバッテリー、メモリーカード、カメラのUSBケーブル。"
@@ -1025,7 +1042,7 @@ og_card_resources_gx9_nova:
   before: ""
   accent: "NOVAX9"
   after: "（GX9用）"
-  sub: "Lumix GX9へのNOVAの移植、NOVAX9。作業の現状とプロジェクトのページ。"
+  sub: "Lumix GX9のNOVAX9。追加される機能とインストール手順を、プロジェクトの文書のとおりに。"
   shield: "無料、オープンソース、オフライン"
 og_card_resources_nikon_patch:
   kicker: "リソース"

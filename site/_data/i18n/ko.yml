@@ -814,9 +814,8 @@ rsc_items:
     cameras: "Panasonic Lumix GX80, GX85, GX7 Mark II(펌웨어 1.2와 1.3)"
     adds: "필름 시뮬레이션, 실시간 LUT, V-Log L, Open Gate, 1080p USB 웹캠. SD 카드에서 실행됩니다."
   gx9-nova:
-    cameras: "Panasonic Lumix GX9"
-    adds: "Fotollection 제작자가 시작한 NOVA의 GX9 이식판입니다."
-    note: "GX9 포팅은 GX9의 키와 에뮬레이터에서 시험한 완성된 빌드를 갖추었습니다. 처음 설치하는 안전한 방법이 아직 없어 GX9에는 아직 아무것도 설치할 수 없습니다. GX9(GX7 Mark III) 전용이며 GX80, GX85, GX7 Mark II용이 아닙니다."
+    cameras: "펌웨어 1.5의 Panasonic Lumix GX9(GX7 Mark III)"
+    adds: "실시간 필름 룩, 3D LUT로 된 필름 96종, 화면의 필름 메뉴를 SD 카드에서 실행합니다."
   openmemories:
     cameras: "PlayMemories Camera Apps를 지원하는 Sony 카메라(약 2013~2018년)"
     adds: "동영상 30분 제한을 없애고 언어 메뉴를 엽니다."
@@ -899,7 +898,7 @@ rsc_desc_p_chdk: "Canon PowerShot·IXUS의 CHDK. 추가되는 기능, 지원 기
 rsc_title_p_nova: "Lumix GX80·GX85용 NOVA 커스텀 펌웨어"
 rsc_desc_p_nova: "Lumix GX80·GX85·GX7 Mark II의 NOVA. 추가되는 기능과 문서에 따른 기종별 설치 단계."
 rsc_title_p_gx9_nova: "NOVAX9: Lumix GX9용 NOVA 커스텀 펌웨어"
-rsc_desc_p_gx9_nova: "Lumix GX9로의 NOVA 포팅, NOVAX9. 작업 현황과 프로젝트 페이지."
+rsc_desc_p_gx9_nova: "Lumix GX9의 NOVAX9: 추가되는 기능과 설치 단계, 프로젝트 문서 기준."
 rsc_title_p_nikon_patch: "Nikon DSLR용 Nikon Patch 커스텀 펌웨어"
 rsc_desc_p_nikon_patch: "Nikon DSLR의 Nikon Patch. 추가되는 기능, 지원 기종과 펌웨어, 프로젝트 페이지."
 rsc_title_p_fujihack: "Fujihack: Fujifilm 커스텀 펌웨어 연구"
@@ -961,6 +960,24 @@ rsc_guides:
       tested: "NOVA 개발자가 GX80(지역 EG), 펌웨어 1.2와 1.3에서 시험했습니다."
       untested: "지원 목록에 있지만 NOVA 개발자는 아직 시험하지 않았습니다. Panasonic 서비스 매뉴얼에 따르면 같은 펌웨어를 씁니다."
       jp-lang: "일본 내수용 본체에서는 지역 잠금 해제로 모든 언어를 고를 수 있습니다."
+  gx9-nova:
+    warn: "NOVAX9를 플래시하면 카메라 펌웨어를 한 번 다시 쓰며, 이 단계는 되돌릴 수 없습니다. 플래시가 중단되면 카메라가 켜지지 않을 수 있습니다. 완전히 충전한 배터리를 쓰고, 진행 중에는 전원을 끄거나 카드를 빼지 마십시오. NOVAX9는 GX9(GX7 Mark III, MC282) 전용이며 GX80, GX85, GX7 Mark II에는 절대 쓰지 마십시오."
+    need:
+      - "펌웨어 1.5의 Lumix GX9 또는 GX7 Mark III(모델 MC282)(Setup 메뉴 > Firmware version)."
+      - "완전히 충전한 배터리, FAT32로 포맷한 SD 카드, USB 케이블이 있는 컴퓨터."
+      - "0.1.0 릴리스 파일: MC282.upd와 MC282e.upd(펌웨어), GX9LDR.BIN(런타임), NOVALUTS.BIN(필름 팩), gx9_setpolicy.py(잠금 해제 도구). 각각 SHA256SUMS로 확인합니다."
+    install:
+      - "먼저 카메라의 공장 설정을 백업하고, 백업은 플래시에 쓸 SD 카드가 아닌 곳에 보관합니다."
+      - "1회 잠금 해제를 실행합니다: 카메라의 EEPROM 덤프에 gx9_setpolicy.py를 적용해 카메라가 추가 기능을 받아들이게 합니다."
+      - "카드에 MC282.upd와 MC282e.upd를 모두 넣고 카메라 자체의 업데이트 화면으로 펌웨어를 플래시합니다. 그 뒤 Settings에 펌웨어 Ver 1.6이 표시됩니다."
+      - "GX9LDR.BIN과 NOVALUTS.BIN을 SD 카드의 최상위 폴더에 복사합니다."
+    first:
+      - "콜드 부팅: 카메라를 완전히 껐다 켜거나 배터리를 뺐다 다시 넣습니다. 절전에서 깨어나는 것으로는 NOVAX9가 불러와지지 않습니다."
+      - "필름 룩은 라이브 뷰에 적용됩니다. DISP를 길게 눌러 필름 메뉴를 열고, 방향 키로 이동한 뒤 SET으로 필름을 적용합니다."
+      - "카메라가 켜지지 않으면 카드를 빼고 전원을 켜십시오. 순정 GX9로 켜집니다."
+    remove:
+      - "카드를 빼거나 카드의 NOVAX9 파일을 지우면 카메라는 다시 순정 GX9입니다. 펌웨어 단계는 카드 없이는 아무것도 하지 않는 작은 로더만 남깁니다."
+      - "공장 펌웨어로 완전히 되돌리려면 프로젝트의 릴리스 노트를 따르십시오."
   recipe-lab:
     need:
       - "MENU → Application이 있는 Sony 카메라, 충전한 배터리, 메모리 카드, 카메라의 USB 케이블."
@@ -1024,7 +1041,7 @@ og_card_resources_gx9_nova:
   before: ""
   accent: "NOVAX9"
   after: " (GX9용)"
-  sub: "Lumix GX9로의 NOVA 포팅, NOVAX9. 작업 현황과 프로젝트 페이지."
+  sub: "Lumix GX9의 NOVAX9: 추가되는 기능과 설치 단계, 프로젝트 문서 기준."
   shield: "무료, 오픈 소스, 오프라인"
 og_card_resources_nikon_patch:
   kicker: "리소스"

@@ -44,8 +44,10 @@ open:
     name: NOVAX9
     url: https://hoangphi01.github.io/novax9/
     repo: https://github.com/hoangphi01/novax9
+    guide: [https://hoangphi01.github.io/novax9/install.html, https://github.com/hoangphi01/novax9/releases/tag/v0.1.0]
+    get: [{ name: NOVAX9, url: "https://github.com/hoangphi01/novax9/releases/latest" }]
     licence: MIT + Commons Clause
-    status: wip
+    status: prerelease
   - id: openmemories
     name: OpenMemories-Tweak
     url: https://github.com/ma1co/OpenMemories-Tweak
