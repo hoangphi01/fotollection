@@ -431,6 +431,7 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 @media (max-width: 699px) { .rsc-guide summary .rsc-aka { white-space: normal; } }
 @media (min-width: 700px) { :is(#projects, #maker) .cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } }
 .rsc-source a { overflow-wrap: anywhere; }
+.rsc-source + .rsc-links { margin-top: 16px; }
 .rsc-guide h4 { margin: 18px 0 6px; font-size: 1rem; }
 .rsc-guide h4:first-child { margin-top: 0; }
 .rsc-guide :is(ul, ol) { margin: 0; padding-left: 1.3em; }
