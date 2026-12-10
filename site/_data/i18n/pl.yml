@@ -960,12 +960,12 @@ rsc_guides:
     need:
       - "Lumix GX9 lub GX7 Mark III (model MC282) z firmware 1.5 (menu Setup > Firmware version)."
       - "Pełną baterię, kartę SD sformatowaną w FAT32, czytnik kart i komputer z Pythonem 3 (Windows: z python.org z zaznaczonym Add python.exe to PATH; macOS: jeśli brak python3, uruchom xcode-select --install)."
-      - "Pliki wydania 0.1.0: MC282.upd (firmware), GX9LDR.BIN (środowisko uruchomieniowe), NOVALUTS.BIN (pakiet filmów) i gx9_setpolicy.py (narzędzie do odblokowania), każdy sprawdzony z SHA256SUMS; nigdy nie wgrywaj pliku, którego suma się nie zgadza."
+      - "Pliki wydania 0.1.0: GX9__V15.bin (firmware NOVAX9, nie oryginalny od Panasonica: wgraj go dopiero po odblokowaniu), GX9LDR.BIN (środowisko uruchomieniowe), NOVALUTS.BIN (pakiet filmów) i gx9_setpolicy.py (narzędzie do odblokowania), każdy sprawdzony z SHA256SUMS; nigdy nie wgrywaj pliku, którego suma się nie zgadza. Pobrany wcześniej MC282.upd lub MC282e.upd to ten sam firmware: zmień jego nazwę na GX9__V15.bin."
     install:
       - "Kopia w trybie serwisowym: z kartą SD w aparacie (bez pliku .upd), trybem migawki Single i pokrętłem na P przytrzymaj przy włączaniu w prawo (WB) + Playback + AF, potem naciśnij AF + MENU/SET + w lewo. Uruchom ROM BACKUP (DSC → SD), następnie skopiuj GX9F.TXT, GX9A.TXT i GX9U.TXT na komputer i trzymaj wszystkie trzy poza kartą: to jedyna droga powrotu do własnych ustawień aparatu."
       - "Umieść GX9F.TXT i gx9_setpolicy.py w jednym folderze, otwórz w nim terminal i uruchom python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (w Windows python zamiast python3). Powstanie GX9F_policy1.txt, twój zrzut z jednym zmienionym bajtem policy."
       - "Zmień nazwę GX9F_policy1.txt na GX9F.TXT i skopiuj go do katalogu głównego karty w miejsce oryginału: aparat czyta tylko tę nazwę. Włóż kartę z powrotem i zapisz plik w ROM BACKUP menu serwisowego, wybierając SD → DSC. Zawsze tylko plik ze zrzutu twojego własnego aparatu, nigdy cudzego."
-      - "Skopiuj MC282.upd do katalogu głównego karty jako GX9__V15.bin, włóż kartę, włącz aparat i naciśnij Playback. Przy Version up? Ver 1.6 wybierz Yes i poczekaj. Jeśli proponuje wersję starszą niż 1.6, usuń z karty wszystkie inne pliki firmware .upd i .bin, skopiuj plik ponownie i spróbuj jeszcze raz."
+      - "Skopiuj GX9__V15.bin do katalogu głównego karty, włóż kartę, włącz aparat i naciśnij Playback. Przy Version up? Ver 1.6 wybierz Yes i poczekaj. Jeśli proponuje wersję starszą niż 1.6, usuń z karty wszystkie inne pliki firmware .upd i .bin, skopiuj plik ponownie i spróbuj jeszcze raz."
       - "Skopiuj GX9LDR.BIN i NOVALUTS.BIN obok siebie do katalogu głównego karty, nie do folderu."
     first:
       - "Zimny start: wyjmij baterię, odczekaj kilka sekund i włóż ją z powrotem; zwykłe wyłączenie nie wystarczy, a wybudzenie z uśpienia nie wczytuje NOVAX9."

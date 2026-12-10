@@ -994,12 +994,12 @@ rsc_guides:
     need:
       - "A Lumix GX9 or GX7 Mark III (model MC282) with firmware 1.5 (Setup menu > Firmware version)."
       - "A full battery, an SD card formatted FAT32, a card reader and a computer with Python 3 (Windows: from python.org, with Add python.exe to PATH ticked; macOS: run xcode-select --install if python3 is missing)."
-      - "The 0.1.0 release files: MC282.upd (the firmware), GX9LDR.BIN (the runtime), NOVALUTS.BIN (the film pack) and gx9_setpolicy.py (the unlock tool), each checked against SHA256SUMS; never flash a file whose checksum does not match."
+      - "The 0.1.0 release files: GX9__V15.bin (the NOVAX9 firmware, not Panasonic's own: flash it only after the unlock), GX9LDR.BIN (the runtime), NOVALUTS.BIN (the film pack) and gx9_setpolicy.py (the unlock tool), each checked against SHA256SUMS; never flash a file whose checksum does not match. An MC282.upd or MC282e.upd downloaded earlier is the same firmware: rename it to GX9__V15.bin."
     install:
       - "Back up in service mode: with the SD card in the camera (no .upd file on it), the drive mode on Single and the mode dial on P, hold Right (WB) + Playback + AF while you switch on, then press AF + MENU/SET + Left. Run ROM BACKUP (DSC → SD), then copy GX9F.TXT, GX9A.TXT and GX9U.TXT to the computer and keep all three off the card: they are the only way back to the camera's own settings."
       - "Put GX9F.TXT and gx9_setpolicy.py in one folder, open a terminal there and run python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (on Windows, python instead of python3). It writes GX9F_policy1.txt, your dump with one policy byte changed."
       - "Rename GX9F_policy1.txt to GX9F.TXT and copy it to the root of the card, replacing the original: the camera reads only that name. Put the card back and write it in the service menu's ROM BACKUP with SD → DSC. Only ever a file made from your own camera's dump, never someone else's."
-      - "Copy MC282.upd to the root of the card as GX9__V15.bin, put the card in, switch on and press Playback. At Version up? Ver 1.6, choose Yes and wait. If it offers a version older than 1.6, delete every other .upd or .bin firmware file from the card, copy the file again and retry."
+      - "Copy GX9__V15.bin to the root of the card, put the card in, switch on and press Playback. At Version up? Ver 1.6, choose Yes and wait. If it offers a version older than 1.6, delete every other .upd or .bin firmware file from the card, copy the file again and retry."
       - "Copy GX9LDR.BIN and NOVALUTS.BIN to the root of the card, side by side, not in a folder."
     first:
       - "Cold boot: take the battery out, wait a few seconds and put it back; a normal power-off is not enough, and waking from sleep does not load NOVAX9."

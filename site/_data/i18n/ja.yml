@@ -968,12 +968,12 @@ rsc_guides:
     need:
       - "ファームウェア1.5のLumix GX9またはGX7 Mark III（型番MC282）（Setupメニュー > Firmware version）。"
       - "満充電のバッテリー、FAT32でフォーマットしたSDカード、カードリーダー、Python 3の入ったパソコン（Windows：python.orgから入れ、Add python.exe to PATHにチェック。macOS：python3がなければxcode-select --installを実行）。"
-      - "0.1.0のリリースファイル：MC282.upd（ファームウェア）、GX9LDR.BIN（ランタイム）、NOVALUTS.BIN（フィルムパック）、gx9_setpolicy.py（ロック解除ツール）。それぞれSHA256SUMSで確認し、チェックサムが合わないファイルは絶対に書き込まないでください。"
+      - "0.1.0のリリースファイル：GX9__V15.bin（NOVAX9のファームウェアで、Panasonic純正ではありません。ロック解除の後にだけ書き込みます）、GX9LDR.BIN（ランタイム）、NOVALUTS.BIN（フィルムパック）、gx9_setpolicy.py（ロック解除ツール）。それぞれSHA256SUMSで確認し、チェックサムが合わないファイルは絶対に書き込まないでください。以前にダウンロードしたMC282.updやMC282e.updは同じファームウェアなので、名前をGX9__V15.binに変えれば使えます。"
     install:
       - "サービスモードでバックアップ：SDカードをカメラに入れ（.updファイルなし）、ドライブモードをSingle、モードダイヤルをPにして、右（WB）+ Playback + AFを押しながら電源を入れ、続けてAF + MENU/SET + 左を押します。ROM BACKUP（DSC → SD）を実行し、GX9F.TXT、GX9A.TXT、GX9U.TXTをパソコンにコピーして、3つともカードとは別に保管します。カメラ本来の設定に戻す唯一の手段です。"
       - "GX9F.TXTとgx9_setpolicy.pyを同じフォルダーに置き、そこでターミナルを開いてpython3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txtを実行します（Windowsではpython3の代わりにpython）。ポリシーのバイトを一つ変えたダンプ、GX9F_policy1.txtができます。"
       - "GX9F_policy1.txtの名前をGX9F.TXTに変え、元のファイルと置き換えてカードのルートにコピーします。カメラはこの名前しか読みません。カードを戻し、サービスメニューのROM BACKUPでSD → DSCを選んで書き込みます。必ず自分のカメラのダンプから作ったファイルだけを使い、他人のものは使わないでください。"
-      - "MC282.updをGX9__V15.binという名前でカードのルートにコピーし、カードを入れて電源を入れ、Playbackを押します。Version up? Ver 1.6でYesを選んで待ちます。1.6より古いバージョンが表示されたら、カードのほかの.updや.binのファームウェアファイルをすべて消し、ファイルをコピーし直してやり直します。"
+      - "GX9__V15.binをカードのルートにコピーし、カードを入れて電源を入れ、Playbackを押します。Version up? Ver 1.6でYesを選んで待ちます。1.6より古いバージョンが表示されたら、カードのほかの.updや.binのファームウェアファイルをすべて消し、ファイルをコピーし直してやり直します。"
       - "GX9LDR.BINとNOVALUTS.BINを、フォルダーに入れずカードのルートに並べてコピーします。"
     first:
       - "コールドブート：バッテリーを抜き、数秒待ってから入れ直します。通常の電源オフでは足りず、スリープからの復帰でもNOVAX9は読み込まれません。"

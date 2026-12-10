@@ -971,12 +971,12 @@ rsc_guides:
     need:
       - "Một máy Lumix GX9 hoặc GX7 Mark III (model MC282) chạy firmware 1.5 (menu Setup > Firmware version)."
       - "Pin đầy, một thẻ SD định dạng FAT32, đầu đọc thẻ và một máy tính có Python 3 (Windows: tải từ python.org và đánh dấu Add python.exe to PATH; macOS: chạy xcode-select --install nếu chưa có python3)."
-      - "Các tệp của bản 0.1.0: MC282.upd (firmware), GX9LDR.BIN (phần chạy trên thẻ), NOVALUTS.BIN (gói phim) và gx9_setpolicy.py (công cụ mở khoá), mỗi tệp đối chiếu với SHA256SUMS; không bao giờ cài tệp có checksum không khớp."
+      - "Các tệp của bản 0.1.0: GX9__V15.bin (firmware NOVAX9, không phải firmware gốc của Panasonic: chỉ cài sau bước mở khoá), GX9LDR.BIN (phần chạy trên thẻ), NOVALUTS.BIN (gói phim) và gx9_setpolicy.py (công cụ mở khoá), mỗi tệp đối chiếu với SHA256SUMS; không bao giờ cài tệp có checksum không khớp. Tệp MC282.upd hoặc MC282e.upd đã tải trước đó là cùng firmware: chỉ cần đổi tên thành GX9__V15.bin."
     install:
       - "Sao lưu trong chế độ service: để thẻ SD trong máy ảnh (không có tệp .upd), chế độ chụp đơn (Single) và vòng chế độ ở P, giữ Phải (WB) + Playback + AF trong lúc bật máy, rồi bấm AF + MENU/SET + Trái. Chạy ROM BACKUP (DSC → SD), sau đó chép GX9F.TXT, GX9A.TXT và GX9U.TXT sang máy tính và giữ cả ba ngoài thẻ: đây là cách duy nhất để đưa máy ảnh về cài đặt gốc."
       - "Đặt GX9F.TXT và gx9_setpolicy.py vào cùng một thư mục, mở terminal ở đó và chạy python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (trên Windows dùng python thay cho python3). Lệnh này tạo GX9F_policy1.txt, bản dump với một byte policy đã đổi."
       - "Đổi tên GX9F_policy1.txt thành GX9F.TXT và chép vào thư mục gốc của thẻ, thay tệp cũ: máy ảnh chỉ đọc đúng tên này. Lắp thẻ lại và ghi tệp trong mục ROM BACKUP của menu service, chọn SD → DSC. Chỉ dùng tệp tạo từ bản dump của chính máy ảnh mình, không bao giờ của máy khác."
-      - "Chép MC282.upd vào thư mục gốc của thẻ với tên GX9__V15.bin, lắp thẻ, bật máy và bấm Playback. Khi hiện Version up? Ver 1.6, chọn Yes và chờ. Nếu máy đề nghị phiên bản cũ hơn 1.6, xoá mọi tệp firmware .upd hoặc .bin khác trên thẻ, chép lại tệp rồi thử lại."
+      - "Chép GX9__V15.bin vào thư mục gốc của thẻ, lắp thẻ, bật máy và bấm Playback. Khi hiện Version up? Ver 1.6, chọn Yes và chờ. Nếu máy đề nghị phiên bản cũ hơn 1.6, xoá mọi tệp firmware .upd hoặc .bin khác trên thẻ, chép lại tệp rồi thử lại."
       - "Chép GX9LDR.BIN và NOVALUTS.BIN vào thư mục gốc của thẻ, đặt cạnh nhau, không để trong thư mục con."
     first:
       - "Khởi động nguội: tháo pin ra, chờ vài giây rồi lắp lại; tắt máy bình thường là chưa đủ, và đánh thức từ chế độ ngủ không nạp NOVAX9."
