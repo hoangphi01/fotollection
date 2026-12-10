@@ -960,17 +960,18 @@ rsc_guides:
     need:
       - "Eine Lumix GX9 oder GX7 Mark III (Modell MC282) mit Firmware 1.5 (Setup-Menü > Firmware version)."
       - "Einen vollen Akku, eine SD-Karte in FAT32, ein Kartenlesegerät und einen Computer mit Python 3 (Windows: von python.org, mit angehaktem Add python.exe to PATH; macOS: fehlt python3, xcode-select --install ausführen)."
-      - "Die Dateien von Version 0.1.0: MC282.upd und MC282e.upd (die Firmware), GX9LDR.BIN (die Laufzeit), NOVALUTS.BIN (das Filmpaket) und gx9_setpolicy.py (das Entsperr-Werkzeug), jede mit SHA256SUMS geprüft."
+      - "Die Dateien von Version 0.1.0: MC282.upd (die Firmware), GX9LDR.BIN (die Laufzeit), NOVALUTS.BIN (das Filmpaket) und gx9_setpolicy.py (das Entsperr-Werkzeug), jede mit SHA256SUMS geprüft; flashen Sie nie eine Datei, deren Prüfsumme nicht passt."
     install:
-      - "Sichern im Service-Modus: Mit der SD-Karte in der Kamera (ohne .upd-Datei), Bildfolge auf Single und Moduswahlrad auf P halten Sie beim Einschalten AF + Playback + WB, dann drücken Sie AF + MENU/SET + Links. Führen Sie ROM BACKUP (DSC → SD) aus, kopieren Sie GX9F.TXT, GX9A.TXT und GX9U.TXT auf den Computer und bewahren Sie sie nicht auf der Karte auf, von der Sie flashen."
+      - "Sichern im Service-Modus: Mit der SD-Karte in der Kamera (ohne .upd-Datei), Bildfolge auf Single und Moduswahlrad auf P halten Sie beim Einschalten Rechts (WB) + Playback + AF, dann drücken Sie AF + MENU/SET + Links. Führen Sie ROM BACKUP (DSC → SD) aus, kopieren Sie GX9F.TXT, GX9A.TXT und GX9U.TXT auf den Computer und bewahren Sie alle drei nicht auf der Karte auf: Sie sind der einzige Weg zurück zu den eigenen Einstellungen der Kamera."
       - "Legen Sie GX9F.TXT und gx9_setpolicy.py in einen Ordner, öffnen Sie dort ein Terminal und führen Sie python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt aus (unter Windows python statt python3). Es entsteht GX9F_policy1.txt, Ihr Abbild mit einem geänderten Policy-Byte."
-      - "Schreiben Sie GX9F_policy1.txt im ROM BACKUP des Service-Menüs mit SD → DSC zurück. Immer nur eine Datei aus dem Abbild Ihrer eigenen Kamera, nie die einer anderen."
-      - "Kopieren Sie MC282.upd und MC282e.upd ins Hauptverzeichnis der Karte, setzen Sie sie in die Kamera und schalten Sie ein. Bei Ver 1.6 Update? wählen Sie Yes und warten; danach zeigt Settings Ver 1.6."
+      - "Benennen Sie GX9F_policy1.txt in GX9F.TXT um und kopieren Sie sie ins Hauptverzeichnis der Karte, anstelle der originalen: Die Kamera liest nur diesen Namen. Setzen Sie die Karte wieder ein und schreiben Sie die Datei im ROM BACKUP des Service-Menüs mit SD → DSC. Immer nur eine Datei aus dem Abbild Ihrer eigenen Kamera, nie die einer anderen."
+      - "Kopieren Sie MC282.upd als GX9__V15.bin ins Hauptverzeichnis der Karte, setzen Sie sie ein, schalten Sie ein und drücken Sie Playback. Bei Version up? Ver 1.6 wählen Sie Yes und warten. Bietet sie eine ältere Version als 1.6 an, löschen Sie alle anderen .upd- und .bin-Firmwaredateien von der Karte, kopieren die Datei erneut und versuchen es noch einmal."
       - "Kopieren Sie GX9LDR.BIN und NOVALUTS.BIN nebeneinander ins Hauptverzeichnis der Karte, nicht in einen Ordner."
     first:
-      - "Kaltstart: Schalten Sie die Kamera ganz aus und wieder ein, oder nehmen Sie den Akku heraus und setzen ihn wieder ein. Das Aufwachen aus dem Ruhezustand lädt NOVAX9 nicht."
+      - "Kaltstart: Nehmen Sie den Akku heraus, warten Sie einige Sekunden und setzen Sie ihn wieder ein; normales Ausschalten reicht nicht, und das Aufwachen aus dem Ruhezustand lädt NOVAX9 nicht."
       - "Halten Sie DISP, um das Filmmenü zu öffnen: Oben und Unten blättern durch die Filme, Links und Rechts wechseln die Familie, SET wendet einen Film an und kehrt zum Live-View zurück, Trash schließt ohne Anwenden. NONE oben in jedem Reiter schaltet den Look aus; das Schild oben im Live-View nennt den aktiven Film."
-      - "Startet die Kamera nicht, nehmen Sie die Karte heraus und schalten Sie ein: Sie startet als originale GX9."
+      - "Startet die Kamera nicht, nehmen Sie die Karte heraus, dann den Akku heraus und wieder hinein: Sie startet als originale GX9."
+      - "Startet sie immer wieder neu und klickt es innen, nehmen Sie sofort Akku und Karte zusammen heraus, warten Sie etwa 20 Sekunden und setzen Sie nur den Akku wieder ein: Das Klicken ist der Stabilisator, der immer wieder Strom bekommt, und das kann ihn dauerhaft beschädigen."
     remove:
       - "Nehmen Sie die Karte heraus oder löschen Sie GX9LDR.BIN und NOVALUTS.BIN darauf, und die Kamera ist wieder eine originale GX9; der Firmware-Schritt hinterlässt einen kleinen Lader, der ohne Karte nichts tut."
       - "Um das EEPROM ganz in den Werkszustand zu bringen, schreiben Sie Ihre originale GX9F.TXT im ROM BACKUP des Service-Menüs zurück (SD → DSC)."

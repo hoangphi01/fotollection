@@ -962,17 +962,18 @@ rsc_guides:
     need:
       - "Lumix GX9 nebo GX7 Mark III (model MC282) s firmwarem 1.5 (menu Setup > Firmware version)."
       - "Plně nabitou baterii, SD kartu ve formátu FAT32, čtečku karet a počítač s Pythonem 3 (Windows: z python.org se zaškrtnutým Add python.exe to PATH; macOS: chybí-li python3, spusťte xcode-select --install)."
-      - "Soubory vydání 0.1.0: MC282.upd a MC282e.upd (firmware), GX9LDR.BIN (běhové prostředí), NOVALUTS.BIN (balíček filmů) a gx9_setpolicy.py (nástroj k odemčení), každý ověřený podle SHA256SUMS."
+      - "Soubory vydání 0.1.0: MC282.upd (firmware), GX9LDR.BIN (běhové prostředí), NOVALUTS.BIN (balíček filmů) a gx9_setpolicy.py (nástroj k odemčení), každý ověřený podle SHA256SUMS; soubor s nesouhlasným součtem nikdy nenahrávejte."
     install:
-      - "Zálohujte v servisním režimu: s SD kartou ve fotoaparátu (bez souboru .upd), režimem závěrky Single a voličem na P podržte při zapnutí AF + Playback + WB, pak stiskněte AF + MENU/SET + vlevo. Spusťte ROM BACKUP (DSC → SD), pak zkopírujte GX9F.TXT, GX9A.TXT a GX9U.TXT do počítače a nemějte je na kartě, ze které budete nahrávat."
+      - "Zálohujte v servisním režimu: s SD kartou ve fotoaparátu (bez souboru .upd), režimem závěrky Single a voličem na P podržte při zapnutí vpravo (WB) + Playback + AF, pak stiskněte AF + MENU/SET + vlevo. Spusťte ROM BACKUP (DSC → SD), pak zkopírujte GX9F.TXT, GX9A.TXT a GX9U.TXT do počítače a všechny tři mějte mimo kartu: jsou jedinou cestou zpět k vlastnímu nastavení fotoaparátu."
       - "Dejte GX9F.TXT a gx9_setpolicy.py do jedné složky, otevřete v ní terminál a spusťte python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (ve Windows python místo python3). Vznikne GX9F_policy1.txt, váš výpis se změněným jedním bajtem policy."
-      - "Zapište GX9F_policy1.txt zpět v ROM BACKUP servisního menu volbou SD → DSC. Vždy jen soubor z výpisu vlastního fotoaparátu, nikdy cizí."
-      - "Zkopírujte MC282.upd a MC282e.upd do kořene karty, vložte ji do fotoaparátu a zapněte ho. U Ver 1.6 Update? zvolte Yes a počkejte; poté Settings ukazuje Ver 1.6."
+      - "Přejmenujte GX9F_policy1.txt na GX9F.TXT a zkopírujte ho do kořene karty místo původního: fotoaparát čte jen tento název. Vložte kartu zpět a zapište ho v ROM BACKUP servisního menu volbou SD → DSC. Vždy jen soubor z výpisu vlastního fotoaparátu, nikdy cizí."
+      - "Zkopírujte MC282.upd do kořene karty jako GX9__V15.bin, vložte kartu, zapněte fotoaparát a stiskněte Playback. U Version up? Ver 1.6 zvolte Yes a počkejte. Nabídne-li starší verzi než 1.6, smažte z karty všechny ostatní soubory firmwaru .upd a .bin, zkopírujte soubor znovu a zkuste to znovu."
       - "Zkopírujte GX9LDR.BIN a NOVALUTS.BIN do kořene karty vedle sebe, ne do složky."
     first:
-      - "Studený start: fotoaparát úplně vypněte a zapněte, nebo vyndejte a vraťte baterii. Probuzení ze spánku NOVAX9 nenačte."
+      - "Studený start: vyndejte baterii, počkejte pár sekund a vraťte ji; běžné vypnutí nestačí a probuzení ze spánku NOVAX9 nenačte."
       - "Podržením DISP otevřete filmové menu: nahoru a dolů procházíte filmy, vlevo a vpravo měníte skupinu, SET film použije a vrátí živý náhled, Trash menu zavře bez použití. NONE nahoře v každé záložce vzhled vypne; štítek nahoře v živém náhledu ukazuje název aktivního filmu."
-      - "Když se fotoaparát nespustí, vyndejte kartu a zapněte ho: spustí se jako původní GX9."
+      - "Když se fotoaparát nespustí, vyndejte kartu, pak vyndejte a vraťte baterii: spustí se jako původní GX9."
+      - "Když se stále dokola restartuje a uvnitř cvaká, vyndejte hned baterii i kartu najednou, počkejte asi 20 sekund a vraťte jen baterii: cvakání je stabilizátor napájený znovu a znovu, což ho může trvale poškodit."
     remove:
       - "Vyndejte kartu nebo z ní smažte GX9LDR.BIN a NOVALUTS.BIN a fotoaparát je opět původní GX9; krok s firmwarem zanechá malý zavaděč, který bez karty nic nedělá."
       - "Pro úplný návrat EEPROM do továrního stavu zapište zpět původní GX9F.TXT v ROM BACKUP servisního menu (SD → DSC)."

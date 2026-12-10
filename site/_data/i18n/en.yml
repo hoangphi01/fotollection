@@ -994,17 +994,18 @@ rsc_guides:
     need:
       - "A Lumix GX9 or GX7 Mark III (model MC282) with firmware 1.5 (Setup menu > Firmware version)."
       - "A full battery, an SD card formatted FAT32, a card reader and a computer with Python 3 (Windows: from python.org, with Add python.exe to PATH ticked; macOS: run xcode-select --install if python3 is missing)."
-      - "The 0.1.0 release files: MC282.upd and MC282e.upd (the firmware), GX9LDR.BIN (the runtime), NOVALUTS.BIN (the film pack) and gx9_setpolicy.py (the unlock tool), each checked against SHA256SUMS."
+      - "The 0.1.0 release files: MC282.upd (the firmware), GX9LDR.BIN (the runtime), NOVALUTS.BIN (the film pack) and gx9_setpolicy.py (the unlock tool), each checked against SHA256SUMS; never flash a file whose checksum does not match."
     install:
-      - "Back up in service mode: with the SD card in the camera (no .upd file on it), the drive mode on Single and the mode dial on P, hold AF + Playback + WB while you switch on, then press AF + MENU/SET + Left. Run ROM BACKUP (DSC → SD), then copy GX9F.TXT, GX9A.TXT and GX9U.TXT to the computer and keep them off the card you flash from."
+      - "Back up in service mode: with the SD card in the camera (no .upd file on it), the drive mode on Single and the mode dial on P, hold Right (WB) + Playback + AF while you switch on, then press AF + MENU/SET + Left. Run ROM BACKUP (DSC → SD), then copy GX9F.TXT, GX9A.TXT and GX9U.TXT to the computer and keep all three off the card: they are the only way back to the camera's own settings."
       - "Put GX9F.TXT and gx9_setpolicy.py in one folder, open a terminal there and run python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (on Windows, python instead of python3). It writes GX9F_policy1.txt, your dump with one policy byte changed."
-      - "Write GX9F_policy1.txt back in the service menu's ROM BACKUP with SD → DSC. Only ever a file made from your own camera's dump, never someone else's."
-      - "Copy MC282.upd and MC282e.upd to the root of the card, put it in the camera and switch on. At Ver 1.6 Update?, choose Yes and wait; afterwards Settings shows Ver 1.6."
+      - "Rename GX9F_policy1.txt to GX9F.TXT and copy it to the root of the card, replacing the original: the camera reads only that name. Put the card back and write it in the service menu's ROM BACKUP with SD → DSC. Only ever a file made from your own camera's dump, never someone else's."
+      - "Copy MC282.upd to the root of the card as GX9__V15.bin, put the card in, switch on and press Playback. At Version up? Ver 1.6, choose Yes and wait. If it offers a version older than 1.6, delete every other .upd or .bin firmware file from the card, copy the file again and retry."
       - "Copy GX9LDR.BIN and NOVALUTS.BIN to the root of the card, side by side, not in a folder."
     first:
-      - "Cold boot: switch the camera fully off and on, or take the battery out and back in. Waking from sleep does not load NOVAX9."
+      - "Cold boot: take the battery out, wait a few seconds and put it back; a normal power-off is not enough, and waking from sleep does not load NOVAX9."
       - "Hold DISP to open the film menu: Up and Down browse the films, Left and Right switch the family, SET applies a film and returns to live view, Trash closes without applying. NONE at the top of each tab turns the look off; the chip at the top of live view names the active film."
-      - "If the camera does not start, take the card out and switch on: it starts as a stock GX9."
+      - "If the camera does not start, take the card out, then the battery out and back in: it starts as a stock GX9."
+      - "If it restarts over and over with a clicking sound from inside, take the battery and the card out together at once, wait about 20 seconds and put back only the battery: the click is the stabiliser being powered again and again, which can damage it for good."
     remove:
       - "Take the card out, or delete GX9LDR.BIN and NOVALUTS.BIN from it, and the camera is a stock GX9 again; the firmware step leaves a small loader that does nothing without the card."
       - "To return the EEPROM fully to factory, write your original GX9F.TXT back in the service menu's ROM BACKUP (SD → DSC)."
