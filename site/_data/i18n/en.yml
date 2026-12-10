@@ -989,23 +989,24 @@ rsc_guides:
       untested: "Listed as supported but not yet tested by NOVA's author; by Panasonic's service manual, the same firmware serves it."
       jp-lang: "On a Japanese body, the region unlock adds the full language list."
   gx9-nova:
-    warn: "Flashing NOVAX9 rewrites the camera's firmware once, and that step cannot be undone. An interrupted flash can leave the camera unable to start: use a full battery, and never switch off or take the card out while it runs. NOVAX9 is only for the GX9 (GX7 Mark III, MC282), never a GX80, GX85 or GX7 Mark II."
+    warn: "Writing the EEPROM and flashing the firmware cannot be undone, and an interrupted flash can leave the camera unable to start: use a full battery, never interrupt either step and never take the card out during an update. NOVAX9 is only for the GX9 (GX7 Mark III, MC282), never a GX80, GX85 or GX7 Mark II."
     need:
       - "A Lumix GX9 or GX7 Mark III (model MC282) with firmware 1.5 (Setup menu > Firmware version)."
-      - "A full battery, an SD card formatted FAT32, and a computer with a USB cable."
+      - "A full battery, an SD card formatted FAT32, a card reader and a computer with Python 3 (Windows: from python.org, with Add python.exe to PATH ticked; macOS: run xcode-select --install if python3 is missing)."
       - "The 0.1.0 release files: MC282.upd and MC282e.upd (the firmware), GX9LDR.BIN (the runtime), NOVALUTS.BIN (the film pack) and gx9_setpolicy.py (the unlock tool), each checked against SHA256SUMS."
     install:
-      - "Back up the camera's factory settings first, and keep the backup off the SD card you flash from."
-      - "Run the one-time unlock: gx9_setpolicy.py on your camera's EEPROM dump, so the camera accepts the add-on."
-      - "Flash the firmware from the card with the camera's own update screen, with both MC282.upd and MC282e.upd on the card. Afterwards Settings shows firmware Ver 1.6."
-      - "Copy GX9LDR.BIN and NOVALUTS.BIN to the root of the SD card."
+      - "Back up in service mode: with the SD card in the camera (no .upd file on it), the drive mode on Single and the mode dial on P, hold AF + Playback + WB while you switch on, then press AF + MENU/SET + Left. Run ROM BACKUP (DSC → SD), then copy GX9F.TXT, GX9A.TXT and GX9U.TXT to the computer and keep them off the card you flash from."
+      - "Put GX9F.TXT and gx9_setpolicy.py in one folder, open a terminal there and run python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (on Windows, python instead of python3). It writes GX9F_policy1.txt, your dump with one policy byte changed."
+      - "Write GX9F_policy1.txt back in the service menu's ROM BACKUP with SD → DSC. Only ever a file made from your own camera's dump, never someone else's."
+      - "Copy MC282.upd and MC282e.upd to the root of the card, put it in the camera and switch on. At Ver 1.6 Update?, choose Yes and wait; afterwards Settings shows Ver 1.6."
+      - "Copy GX9LDR.BIN and NOVALUTS.BIN to the root of the card, side by side, not in a folder."
     first:
       - "Cold boot: switch the camera fully off and on, or take the battery out and back in. Waking from sleep does not load NOVAX9."
-      - "The film look applies in live view. Hold DISP to open the film menu, move with the arrows and press SET to apply a film."
+      - "Hold DISP to open the film menu: Up and Down browse the films, Left and Right switch the family, SET applies a film and returns to live view, Trash closes without applying. NONE at the top of each tab turns the look off; the chip at the top of live view names the active film."
       - "If the camera does not start, take the card out and switch on: it starts as a stock GX9."
     remove:
-      - "Take the card out, or delete the NOVAX9 files from it, and the camera is a stock GX9 again; the firmware step leaves a small loader that does nothing without the card."
-      - "For a full return to the factory firmware, follow the project's release notes."
+      - "Take the card out, or delete GX9LDR.BIN and NOVALUTS.BIN from it, and the camera is a stock GX9 again; the firmware step leaves a small loader that does nothing without the card."
+      - "To return the EEPROM fully to factory, write your original GX9F.TXT back in the service menu's ROM BACKUP (SD → DSC)."
   recipe-lab:
     need:
       - "A Sony camera with MENU → Application, a charged battery, a memory card and the camera's USB cable."

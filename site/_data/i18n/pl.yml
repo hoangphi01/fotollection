@@ -955,23 +955,24 @@ rsc_guides:
       untested: "Wymieniony jako obsługiwany, ale autor NOVA jeszcze go nie testował; według instrukcji serwisowej Panasonic działa na tym samym firmware."
       jp-lang: "W korpusie japońskim odblokowanie regionu dodaje pełną listę języków."
   gx9-nova:
-    warn: "Wgranie NOVAX9 raz nadpisuje firmware aparatu i tego kroku nie da się cofnąć. Przerwane wgrywanie może sprawić, że aparat się nie uruchomi: użyj pełnej baterii i w trakcie nigdy nie wyłączaj aparatu ani nie wyjmuj karty. NOVAX9 jest tylko dla GX9 (GX7 Mark III, MC282), nigdy dla GX80, GX85 ani GX7 Mark II."
+    warn: "Zapisu EEPROM i wgrania firmware nie da się cofnąć, a przerwane wgrywanie może sprawić, że aparat się nie uruchomi: użyj pełnej baterii, nie przerywaj żadnego z tych kroków i nie wyjmuj karty w trakcie aktualizacji. NOVAX9 jest tylko dla GX9 (GX7 Mark III, MC282), nigdy dla GX80, GX85 ani GX7 Mark II."
     need:
       - "Lumix GX9 lub GX7 Mark III (model MC282) z firmware 1.5 (menu Setup > Firmware version)."
-      - "Pełną baterię, kartę SD sformatowaną w FAT32 i komputer z kablem USB."
+      - "Pełną baterię, kartę SD sformatowaną w FAT32, czytnik kart i komputer z Pythonem 3 (Windows: z python.org z zaznaczonym Add python.exe to PATH; macOS: jeśli brak python3, uruchom xcode-select --install)."
       - "Pliki wydania 0.1.0: MC282.upd i MC282e.upd (firmware), GX9LDR.BIN (środowisko uruchomieniowe), NOVALUTS.BIN (pakiet filmów) i gx9_setpolicy.py (narzędzie do odblokowania), każdy sprawdzony z SHA256SUMS."
     install:
-      - "Najpierw zrób kopię ustawień fabrycznych aparatu i trzymaj ją poza kartą SD, z której wgrywasz."
-      - "Wykonaj jednorazowe odblokowanie: gx9_setpolicy.py na zrzucie EEPROM twojego aparatu, by aparat przyjął dodatek."
-      - "Wgraj firmware z karty przez własny ekran aktualizacji aparatu, z MC282.upd i MC282e.upd na karcie. Potem Settings pokazuje firmware Ver 1.6."
-      - "Skopiuj GX9LDR.BIN i NOVALUTS.BIN do katalogu głównego karty SD."
+      - "Kopia w trybie serwisowym: z kartą SD w aparacie (bez pliku .upd), trybem migawki Single i pokrętłem na P przytrzymaj przy włączaniu AF + Playback + WB, potem naciśnij AF + MENU/SET + w lewo. Uruchom ROM BACKUP (DSC → SD), następnie skopiuj GX9F.TXT, GX9A.TXT i GX9U.TXT na komputer i trzymaj je poza kartą, z której wgrywasz."
+      - "Umieść GX9F.TXT i gx9_setpolicy.py w jednym folderze, otwórz w nim terminal i uruchom python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (w Windows python zamiast python3). Powstanie GX9F_policy1.txt, twój zrzut z jednym zmienionym bajtem policy."
+      - "Zapisz GX9F_policy1.txt z powrotem w ROM BACKUP menu serwisowego, wybierając SD → DSC. Zawsze tylko plik ze zrzutu twojego własnego aparatu, nigdy cudzego."
+      - "Skopiuj MC282.upd i MC282e.upd do katalogu głównego karty, włóż ją do aparatu i włącz go. Przy Ver 1.6 Update? wybierz Yes i poczekaj; potem Settings pokazuje Ver 1.6."
+      - "Skopiuj GX9LDR.BIN i NOVALUTS.BIN obok siebie do katalogu głównego karty, nie do folderu."
     first:
       - "Zimny start: całkowicie wyłącz i włącz aparat albo wyjmij i włóż baterię. Wybudzenie z uśpienia nie wczytuje NOVAX9."
-      - "Wygląd filmu działa w podglądzie na żywo. Przytrzymaj DISP, by otworzyć menu filmów, poruszaj się strzałkami i naciśnij SET, by zastosować film."
+      - "Przytrzymaj DISP, by otworzyć menu filmów: w górę i w dół przeglądasz filmy, w lewo i w prawo zmieniasz rodzinę, SET stosuje film i wraca do podglądu, Trash zamyka bez zmian. NONE na górze każdej karty wyłącza wygląd; etykieta u góry podglądu pokazuje aktywny film."
       - "Jeśli aparat się nie uruchamia, wyjmij kartę i włącz go: uruchomi się jako fabryczny GX9."
     remove:
-      - "Wyjmij kartę albo usuń z niej pliki NOVAX9, a aparat znów jest fabrycznym GX9; krok z firmware zostawia mały program ładujący, który bez karty nic nie robi."
-      - "By w pełni wrócić do fabrycznego firmware, postępuj według informacji o wydaniu projektu."
+      - "Wyjmij kartę albo usuń z niej GX9LDR.BIN i NOVALUTS.BIN, a aparat znów jest fabrycznym GX9; krok z firmware zostawia mały program ładujący, który bez karty nic nie robi."
+      - "By w pełni przywrócić fabryczny EEPROM, zapisz z powrotem oryginalny GX9F.TXT w ROM BACKUP menu serwisowego (SD → DSC)."
   recipe-lab:
     need:
       - "Aparat Sony z MENU → Application, naładowana bateria, karta pamięci i kabel USB aparatu."

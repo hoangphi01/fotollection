@@ -955,23 +955,24 @@ rsc_guides:
       untested: "Támogatottként szerepel, de a NOVA szerzője még nem próbálta ki; a Panasonic szervizkönyve szerint ugyanaz a firmware szolgálja ki."
       jp-lang: "Japán vázon a régiófeloldás a teljes nyelvlistát elérhetővé teszi."
   gx9-nova:
-    warn: "A NOVAX9 felírása egyszer újraírja a fényképezőgép firmware-ét, és ez a lépés nem vonható vissza. A megszakított felírás után a gép nem biztos, hogy elindul: teljesen feltöltött akkut használjon, és közben ne kapcsolja ki a gépet, és ne vegye ki a kártyát. A NOVAX9 csak a GX9-hez való (GX7 Mark III, MC282), soha nem GX80-hoz, GX85-höz vagy GX7 Mark II-höz."
+    warn: "Az EEPROM írása és a firmware felírása nem vonható vissza, és a megszakított felírás után a gép nem biztos, hogy elindul: teljesen feltöltött akkut használjon, egyik lépést se szakítsa meg, és frissítés közben ne vegye ki a kártyát. A NOVAX9 csak a GX9-hez való (GX7 Mark III, MC282), soha nem GX80-hoz, GX85-höz vagy GX7 Mark II-höz."
     need:
       - "Egy Lumix GX9 vagy GX7 Mark III (MC282-es modell) 1.5-ös firmware-rel (Setup menü > Firmware version)."
-      - "Teljesen feltöltött akku, FAT32-re formázott SD-kártya és egy számítógép USB-kábellel."
+      - "Teljesen feltöltött akku, FAT32-re formázott SD-kártya, kártyaolvasó és egy számítógép Python 3-mal (Windows: a python.org-ról, bejelölt Add python.exe to PATH opcióval; macOS: ha nincs python3, futtassa az xcode-select --install parancsot)."
       - "A 0.1.0-s kiadás fájljai: MC282.upd és MC282e.upd (a firmware), GX9LDR.BIN (a futtatókörnyezet), NOVALUTS.BIN (a filmcsomag) és gx9_setpolicy.py (a feloldó eszköz), mindegyik a SHA256SUMS alapján ellenőrizve."
     install:
-      - "Először mentse el a gép gyári beállításait, és a mentést ne azon az SD-kártyán tartsa, amelyről felír."
-      - "Futtassa az egyszeri feloldást: gx9_setpolicy.py a gép EEPROM-mentésén, hogy a gép elfogadja a kiegészítőt."
-      - "Írja fel a firmware-t a kártyáról a gép saját frissítő képernyőjén, a kártyán az MC282.upd és az MC282e.upd fájllal is. Ezután a Settings a Ver 1.6 firmware-t mutatja."
-      - "Másolja a GX9LDR.BIN és a NOVALUTS.BIN fájlt az SD-kártya gyökerébe."
+      - "Mentés szervizmódban: az SD-kártyával a gépben (.upd fájl nélkül), Single felvételi módban és P állású módválasztóval tartsa nyomva bekapcsoláskor az AF + Playback + WB gombot, majd nyomja meg az AF + MENU/SET + Bal gombot. Futtassa a ROM BACKUP (DSC → SD) mentést, majd másolja a GX9F.TXT, GX9A.TXT és GX9U.TXT fájlt a számítógépre, és ne azon a kártyán tartsa, amelyről felír."
+      - "Tegye a GX9F.TXT és a gx9_setpolicy.py fájlt egy mappába, nyisson ott terminált, és futtassa: python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (Windowson python3 helyett python). Ez létrehozza a GX9F_policy1.txt fájlt, a mentését egy megváltoztatott policy-bájttal."
+      - "Írja vissza a GX9F_policy1.txt fájlt a szervizmenü ROM BACKUP pontjában, SD → DSC irányban. Mindig csak a saját gépe mentéséből készült fájlt, soha másét."
+      - "Másolja az MC282.upd és az MC282e.upd fájlt a kártya gyökerébe, tegye a gépbe, és kapcsolja be. A Ver 1.6 Update? kérdésre válassza a Yes lehetőséget, és várjon; ezután a Settings a Ver 1.6-ot mutatja."
+      - "Másolja a GX9LDR.BIN és a NOVALUTS.BIN fájlt egymás mellé a kártya gyökerébe, ne mappába."
     first:
       - "Hidegindítás: kapcsolja ki teljesen a gépet, majd be, vagy vegye ki és tegye vissza az akkut. Az alvásból ébredés nem tölti be a NOVAX9-et."
-      - "A filmes megjelenés az élőképen látszik. A DISP nyomva tartásával nyílik a filmmenü, a nyilakkal lehet lépkedni, a SET pedig alkalmazza a filmet."
+      - "A DISP nyomva tartásával nyílik a filmmenü: a Fel és Le gomb lapoz a filmek közt, a Bal és Jobb gomb a családot váltja, a SET alkalmazza a filmet és visszatér az élőképhez, a Trash alkalmazás nélkül zár. Az egyes fülek tetején a NONE kikapcsolja a megjelenést; az élőkép tetején a címke mutatja az aktív filmet."
       - "Ha a gép nem indul, vegye ki a kártyát és kapcsolja be: gyári GX9-ként indul."
     remove:
-      - "Vegye ki a kártyát, vagy törölje róla a NOVAX9 fájljait, és a gép újra gyári GX9; a firmware-lépés egy kis betöltőt hagy, amely kártya nélkül nem csinál semmit."
-      - "A gyári firmware teljes visszaállításához kövesse a projekt kiadási jegyzetét."
+      - "Vegye ki a kártyát, vagy törölje róla a GX9LDR.BIN és a NOVALUTS.BIN fájlt, és a gép újra gyári GX9; a firmware-lépés egy kis betöltőt hagy, amely kártya nélkül nem csinál semmit."
+      - "Az EEPROM teljes gyári visszaállításához írja vissza az eredeti GX9F.TXT fájlt a szervizmenü ROM BACKUP pontjában (SD → DSC)."
   recipe-lab:
     need:
       - "Sony gép MENU → Application menüvel, feltöltött akkumulátor, memóriakártya és a gép USB-kábele."

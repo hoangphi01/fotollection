@@ -957,23 +957,24 @@ rsc_guides:
       untested: "Uveden jako podporovaný, autor NOVA ho zatím netestoval; podle servisního manuálu Panasonic používá stejný firmware."
       jp-lang: "U japonského těla přidá odemčení regionu úplný seznam jazyků."
   gx9-nova:
-    warn: "Nahrání NOVAX9 jednou přepíše firmware fotoaparátu a tento krok nelze vrátit. Přerušené nahrávání může fotoaparát nechat nespustitelný: použijte plně nabitou baterii a během něj fotoaparát nevypínejte ani nevyndávejte kartu. NOVAX9 je jen pro GX9 (GX7 Mark III, MC282), nikdy pro GX80, GX85 nebo GX7 Mark II."
+    warn: "Zápis do EEPROM a nahrání firmwaru nelze vrátit a přerušené nahrávání může fotoaparát nechat nespustitelný: použijte plně nabitou baterii, ani jeden krok nepřerušujte a během aktualizace nevyndávejte kartu. NOVAX9 je jen pro GX9 (GX7 Mark III, MC282), nikdy pro GX80, GX85 nebo GX7 Mark II."
     need:
       - "Lumix GX9 nebo GX7 Mark III (model MC282) s firmwarem 1.5 (menu Setup > Firmware version)."
-      - "Plně nabitou baterii, SD kartu ve formátu FAT32 a počítač s USB kabelem."
+      - "Plně nabitou baterii, SD kartu ve formátu FAT32, čtečku karet a počítač s Pythonem 3 (Windows: z python.org se zaškrtnutým Add python.exe to PATH; macOS: chybí-li python3, spusťte xcode-select --install)."
       - "Soubory vydání 0.1.0: MC282.upd a MC282e.upd (firmware), GX9LDR.BIN (běhové prostředí), NOVALUTS.BIN (balíček filmů) a gx9_setpolicy.py (nástroj k odemčení), každý ověřený podle SHA256SUMS."
     install:
-      - "Nejprve zálohujte tovární nastavení fotoaparátu a zálohu nemějte na SD kartě, ze které budete nahrávat."
-      - "Proveďte jednorázové odemčení: gx9_setpolicy.py na výpisu EEPROM vašeho fotoaparátu, aby fotoaparát doplněk přijal."
-      - "Nahrajte firmware z karty přes vlastní obrazovku aktualizace fotoaparátu, s MC282.upd i MC282e.upd na kartě. Poté Settings ukazuje firmware Ver 1.6."
-      - "Zkopírujte GX9LDR.BIN a NOVALUTS.BIN do kořene SD karty."
+      - "Zálohujte v servisním režimu: s SD kartou ve fotoaparátu (bez souboru .upd), režimem závěrky Single a voličem na P podržte při zapnutí AF + Playback + WB, pak stiskněte AF + MENU/SET + vlevo. Spusťte ROM BACKUP (DSC → SD), pak zkopírujte GX9F.TXT, GX9A.TXT a GX9U.TXT do počítače a nemějte je na kartě, ze které budete nahrávat."
+      - "Dejte GX9F.TXT a gx9_setpolicy.py do jedné složky, otevřete v ní terminál a spusťte python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (ve Windows python místo python3). Vznikne GX9F_policy1.txt, váš výpis se změněným jedním bajtem policy."
+      - "Zapište GX9F_policy1.txt zpět v ROM BACKUP servisního menu volbou SD → DSC. Vždy jen soubor z výpisu vlastního fotoaparátu, nikdy cizí."
+      - "Zkopírujte MC282.upd a MC282e.upd do kořene karty, vložte ji do fotoaparátu a zapněte ho. U Ver 1.6 Update? zvolte Yes a počkejte; poté Settings ukazuje Ver 1.6."
+      - "Zkopírujte GX9LDR.BIN a NOVALUTS.BIN do kořene karty vedle sebe, ne do složky."
     first:
       - "Studený start: fotoaparát úplně vypněte a zapněte, nebo vyndejte a vraťte baterii. Probuzení ze spánku NOVAX9 nenačte."
-      - "Filmový vzhled se projeví v živém náhledu. Podržením DISP otevřete filmové menu, šipkami se pohybujte a SET film použije."
+      - "Podržením DISP otevřete filmové menu: nahoru a dolů procházíte filmy, vlevo a vpravo měníte skupinu, SET film použije a vrátí živý náhled, Trash menu zavře bez použití. NONE nahoře v každé záložce vzhled vypne; štítek nahoře v živém náhledu ukazuje název aktivního filmu."
       - "Když se fotoaparát nespustí, vyndejte kartu a zapněte ho: spustí se jako původní GX9."
     remove:
-      - "Vyndejte kartu nebo z ní smažte soubory NOVAX9 a fotoaparát je opět původní GX9; krok s firmwarem zanechá malý zavaděč, který bez karty nic nedělá."
-      - "Pro úplný návrat k továrnímu firmwaru postupujte podle poznámek k vydání projektu."
+      - "Vyndejte kartu nebo z ní smažte GX9LDR.BIN a NOVALUTS.BIN a fotoaparát je opět původní GX9; krok s firmwarem zanechá malý zavaděč, který bez karty nic nedělá."
+      - "Pro úplný návrat EEPROM do továrního stavu zapište zpět původní GX9F.TXT v ROM BACKUP servisního menu (SD → DSC)."
   recipe-lab:
     need:
       - "Fotoaparát Sony s MENU → Application, nabitá baterie, paměťová karta a kabel USB fotoaparátu."

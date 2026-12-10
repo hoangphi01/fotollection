@@ -986,23 +986,24 @@ rsc_guides:
       untested: "Indiqué comme pris en charge, pas encore testé par l'auteur de NOVA ; selon le manuel de service Panasonic, le même firmware le sert."
       jp-lang: "Sur un boîtier japonais, le déverrouillage de région ajoute la liste complète des langues."
   gx9-nova:
-    warn: "Flasher NOVAX9 réécrit une fois le firmware de l'appareil, et cette étape est irréversible. Un flash interrompu peut empêcher l'appareil de démarrer : utilisez une batterie pleine, et n'éteignez jamais l'appareil ni ne retirez la carte pendant l'opération. NOVAX9 est réservé au GX9 (GX7 Mark III, MC282), jamais à un GX80, GX85 ou GX7 Mark II."
+    warn: "L'écriture de l'EEPROM et le flash du firmware sont irréversibles, et un flash interrompu peut empêcher l'appareil de démarrer : utilisez une batterie pleine, n'interrompez aucune des deux étapes et ne retirez jamais la carte pendant une mise à jour. NOVAX9 est réservé au GX9 (GX7 Mark III, MC282), jamais à un GX80, GX85 ou GX7 Mark II."
     need:
       - "Un Lumix GX9 ou GX7 Mark III (modèle MC282) avec le firmware 1.5 (menu Setup > Firmware version)."
-      - "Une batterie pleine, une carte SD formatée en FAT32 et un ordinateur avec un câble USB."
+      - "Une batterie pleine, une carte SD formatée en FAT32, un lecteur de cartes et un ordinateur avec Python 3 (Windows : depuis python.org, Add python.exe to PATH coché ; macOS : lancez xcode-select --install si python3 manque)."
       - "Les fichiers de la version 0.1.0 : MC282.upd et MC282e.upd (le firmware), GX9LDR.BIN (le programme sur la carte), NOVALUTS.BIN (le pack de films) et gx9_setpolicy.py (l'outil de déverrouillage), chacun vérifié avec SHA256SUMS."
     install:
-      - "Sauvegardez d'abord les réglages d'usine de l'appareil, et gardez la sauvegarde hors de la carte SD qui sert au flash."
-      - "Lancez le déverrouillage unique : gx9_setpolicy.py sur le dump EEPROM de votre appareil, pour que l'appareil accepte l'extension."
-      - "Flashez le firmware depuis la carte avec l'écran de mise à jour de l'appareil, MC282.upd et MC282e.upd tous deux sur la carte. Ensuite, Settings affiche le firmware Ver 1.6."
-      - "Copiez GX9LDR.BIN et NOVALUTS.BIN à la racine de la carte SD."
+      - "Sauvegardez en mode service : carte SD dans l'appareil (sans fichier .upd), mode d'entraînement sur Single et molette sur P, maintenez AF + Playback + WB en allumant, puis appuyez sur AF + MENU/SET + Gauche. Lancez ROM BACKUP (DSC → SD), puis copiez GX9F.TXT, GX9A.TXT et GX9U.TXT sur l'ordinateur et gardez-les hors de la carte qui sert au flash."
+      - "Mettez GX9F.TXT et gx9_setpolicy.py dans un même dossier, ouvrez-y un terminal et lancez python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (sous Windows, python au lieu de python3). Il écrit GX9F_policy1.txt, votre dump avec un octet de policy modifié."
+      - "Réécrivez GX9F_policy1.txt dans l'appareil depuis le ROM BACKUP du menu service, avec SD → DSC. Uniquement un fichier tiré du dump de votre propre appareil, jamais de celui d'un autre."
+      - "Copiez MC282.upd et MC282e.upd à la racine de la carte, insérez-la et allumez l'appareil. À Ver 1.6 Update?, choisissez Yes et patientez ; ensuite, Settings affiche Ver 1.6."
+      - "Copiez GX9LDR.BIN et NOVALUTS.BIN côte à côte à la racine de la carte, pas dans un dossier."
     first:
       - "Démarrage à froid : éteignez complètement l'appareil puis rallumez-le, ou retirez et remettez la batterie. Le réveil après une mise en veille ne charge pas NOVAX9."
-      - "Le rendu film s'applique en visée directe. Maintenez DISP pour ouvrir le menu des films, naviguez avec les flèches et appuyez sur SET pour appliquer un film."
+      - "Maintenez DISP pour ouvrir le menu des films : Haut et Bas parcourent les films, Gauche et Droite changent de famille, SET applique un film et revient à la visée, Trash ferme sans appliquer. NONE en haut de chaque onglet coupe le rendu ; l'étiquette en haut de la visée affiche le film actif."
       - "Si l'appareil ne démarre pas, retirez la carte et allumez-le : il démarre comme un GX9 d'origine."
     remove:
-      - "Retirez la carte, ou effacez-en les fichiers NOVAX9, et l'appareil redevient un GX9 d'origine ; l'étape du firmware laisse un petit chargeur qui ne fait rien sans la carte."
-      - "Pour revenir entièrement au firmware d'usine, suivez les notes de version du projet."
+      - "Retirez la carte, ou effacez-en GX9LDR.BIN et NOVALUTS.BIN, et l'appareil redevient un GX9 d'origine ; l'étape du firmware laisse un petit chargeur qui ne fait rien sans la carte."
+      - "Pour remettre entièrement l'EEPROM d'usine, réécrivez votre GX9F.TXT d'origine depuis le ROM BACKUP du menu service (SD → DSC)."
   recipe-lab:
     need:
       - "Un appareil Sony avec MENU → Application, une batterie chargée, une carte mémoire et le câble USB de l'appareil."

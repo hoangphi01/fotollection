@@ -966,23 +966,24 @@ rsc_guides:
       untested: "Có trong danh sách hỗ trợ nhưng tác giả NOVA chưa thử; theo tài liệu dịch vụ của Panasonic, đời máy này dùng chung firmware."
       jp-lang: "Với máy bán tại Nhật, mở khoá vùng thêm đủ danh sách ngôn ngữ."
   gx9-nova:
-    warn: "Cài NOVAX9 ghi lại firmware của máy ảnh một lần, và bước này không hoàn tác được. Nếu bị ngắt giữa chừng, máy ảnh có thể không khởi động được nữa: dùng pin đầy, không tắt máy và không rút thẻ khi đang ghi. NOVAX9 chỉ dành cho GX9 (GX7 Mark III, MC282), không bao giờ dùng cho GX80, GX85 hay GX7 Mark II."
+    warn: "Ghi EEPROM và cài firmware là hai bước không hoàn tác được, và nếu việc cài bị ngắt, máy ảnh có thể không khởi động được nữa: dùng pin đầy, không ngắt giữa chừng và không rút thẻ khi đang cập nhật. NOVAX9 chỉ dành cho GX9 (GX7 Mark III, MC282), không bao giờ dùng cho GX80, GX85 hay GX7 Mark II."
     need:
       - "Một máy Lumix GX9 hoặc GX7 Mark III (model MC282) chạy firmware 1.5 (menu Setup > Firmware version)."
-      - "Pin đầy, một thẻ SD định dạng FAT32 và một máy tính có cáp USB."
+      - "Pin đầy, một thẻ SD định dạng FAT32, đầu đọc thẻ và một máy tính có Python 3 (Windows: tải từ python.org và đánh dấu Add python.exe to PATH; macOS: chạy xcode-select --install nếu chưa có python3)."
       - "Các tệp của bản 0.1.0: MC282.upd và MC282e.upd (firmware), GX9LDR.BIN (phần chạy trên thẻ), NOVALUTS.BIN (gói phim) và gx9_setpolicy.py (công cụ mở khoá), mỗi tệp đối chiếu với SHA256SUMS."
     install:
-      - "Sao lưu cài đặt gốc của máy ảnh trước, và giữ bản sao lưu ngoài thẻ SD dùng để cài."
-      - "Chạy bước mở khoá một lần: gx9_setpolicy.py trên bản dump EEPROM của máy ảnh, để máy ảnh nhận phần bổ sung."
-      - "Cài firmware từ thẻ bằng màn hình cập nhật của chính máy ảnh, với cả MC282.upd và MC282e.upd trên thẻ. Sau đó Settings hiện firmware Ver 1.6."
-      - "Chép GX9LDR.BIN và NOVALUTS.BIN vào thư mục gốc của thẻ SD."
+      - "Sao lưu trong chế độ service: để thẻ SD trong máy ảnh (không có tệp .upd), chế độ chụp đơn (Single) và vòng chế độ ở P, giữ AF + Playback + WB trong lúc bật máy, rồi bấm AF + MENU/SET + Trái. Chạy ROM BACKUP (DSC → SD), sau đó chép GX9F.TXT, GX9A.TXT và GX9U.TXT sang máy tính và giữ chúng ngoài thẻ dùng để cài."
+      - "Đặt GX9F.TXT và gx9_setpolicy.py vào cùng một thư mục, mở terminal ở đó và chạy python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (trên Windows dùng python thay cho python3). Lệnh này tạo GX9F_policy1.txt, bản dump với một byte policy đã đổi."
+      - "Ghi GX9F_policy1.txt trở lại máy ảnh trong mục ROM BACKUP của menu service, chọn SD → DSC. Chỉ dùng tệp tạo từ bản dump của chính máy ảnh mình, không bao giờ của máy khác."
+      - "Chép MC282.upd và MC282e.upd vào thư mục gốc của thẻ, lắp thẻ vào máy ảnh và bật máy. Khi hiện Ver 1.6 Update?, chọn Yes và chờ; xong thì Settings hiện Ver 1.6."
+      - "Chép GX9LDR.BIN và NOVALUTS.BIN vào thư mục gốc của thẻ, đặt cạnh nhau, không để trong thư mục con."
     first:
       - "Khởi động nguội: tắt hẳn máy ảnh rồi bật lại, hoặc tháo pin ra rồi lắp vào. Đánh thức từ chế độ ngủ không nạp NOVAX9."
-      - "Màu phim hiện ngay trên live view. Giữ DISP để mở menu phim, dùng các phím mũi tên để chọn và bấm SET để áp dụng."
+      - "Giữ DISP để mở menu phim: Lên và Xuống để duyệt phim, Trái và Phải để đổi nhóm phim, SET để áp dụng và quay về live view, Trash để đóng mà không áp dụng. Mục NONE ở đầu mỗi tab tắt màu phim; nhãn ở giữa phía trên live view hiện tên phim đang dùng."
       - "Nếu máy ảnh không khởi động, rút thẻ ra rồi bật máy: máy ảnh chạy như một GX9 gốc."
     remove:
-      - "Rút thẻ ra, hoặc xoá các tệp NOVAX9 trên thẻ, là máy ảnh trở lại GX9 gốc; bước firmware chỉ để lại một bộ nạp nhỏ, không làm gì khi không có thẻ."
-      - "Để đưa máy ảnh về hẳn firmware gốc, làm theo ghi chú phát hành của dự án."
+      - "Rút thẻ ra, hoặc xoá GX9LDR.BIN và NOVALUTS.BIN trên thẻ, là máy ảnh trở lại GX9 gốc; bước firmware chỉ để lại một bộ nạp nhỏ, không làm gì khi không có thẻ."
+      - "Để đưa EEPROM về hẳn trạng thái gốc, ghi lại tệp GX9F.TXT gốc trong mục ROM BACKUP của menu service (SD → DSC)."
   recipe-lab:
     need:
       - "Máy ảnh Sony có MENU → Application, pin đã sạc, thẻ nhớ và cáp USB của máy."

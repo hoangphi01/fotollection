@@ -955,23 +955,24 @@ rsc_guides:
       untested: "Als unterstützt gelistet, vom Autor von NOVA aber noch nicht getestet; laut Panasonics Servicehandbuch dient ihr dieselbe Firmware."
       jp-lang: "Bei einem japanischen Gerät schaltet die Regionsfreischaltung die volle Sprachliste frei."
   gx9-nova:
-    warn: "Das Flashen von NOVAX9 schreibt die Firmware der Kamera einmal neu, und dieser Schritt lässt sich nicht rückgängig machen. Ein unterbrochener Flash kann die Kamera startunfähig machen: Nutzen Sie einen vollen Akku, und schalten Sie die Kamera währenddessen nie aus und nehmen Sie die Karte nicht heraus. NOVAX9 ist nur für die GX9 (GX7 Mark III, MC282), nie für eine GX80, GX85 oder GX7 Mark II."
+    warn: "Das Schreiben des EEPROM und das Flashen der Firmware lassen sich nicht rückgängig machen, und ein unterbrochener Flash kann die Kamera startunfähig machen: Nutzen Sie einen vollen Akku, unterbrechen Sie keinen der beiden Schritte und nehmen Sie während eines Updates nie die Karte heraus. NOVAX9 ist nur für die GX9 (GX7 Mark III, MC282), nie für eine GX80, GX85 oder GX7 Mark II."
     need:
       - "Eine Lumix GX9 oder GX7 Mark III (Modell MC282) mit Firmware 1.5 (Setup-Menü > Firmware version)."
-      - "Einen vollen Akku, eine SD-Karte in FAT32 und einen Computer mit USB-Kabel."
+      - "Einen vollen Akku, eine SD-Karte in FAT32, ein Kartenlesegerät und einen Computer mit Python 3 (Windows: von python.org, mit angehaktem Add python.exe to PATH; macOS: fehlt python3, xcode-select --install ausführen)."
       - "Die Dateien von Version 0.1.0: MC282.upd und MC282e.upd (die Firmware), GX9LDR.BIN (die Laufzeit), NOVALUTS.BIN (das Filmpaket) und gx9_setpolicy.py (das Entsperr-Werkzeug), jede mit SHA256SUMS geprüft."
     install:
-      - "Sichern Sie zuerst die Werkseinstellungen der Kamera und bewahren Sie die Sicherung nicht auf der SD-Karte auf, von der Sie flashen."
-      - "Führen Sie die einmalige Entsperrung aus: gx9_setpolicy.py auf dem EEPROM-Abbild Ihrer Kamera, damit die Kamera die Erweiterung annimmt."
-      - "Flashen Sie die Firmware von der Karte über den eigenen Update-Bildschirm der Kamera, mit MC282.upd und MC282e.upd auf der Karte. Danach zeigt Settings die Firmware Ver 1.6."
-      - "Kopieren Sie GX9LDR.BIN und NOVALUTS.BIN in das Hauptverzeichnis der SD-Karte."
+      - "Sichern im Service-Modus: Mit der SD-Karte in der Kamera (ohne .upd-Datei), Bildfolge auf Single und Moduswahlrad auf P halten Sie beim Einschalten AF + Playback + WB, dann drücken Sie AF + MENU/SET + Links. Führen Sie ROM BACKUP (DSC → SD) aus, kopieren Sie GX9F.TXT, GX9A.TXT und GX9U.TXT auf den Computer und bewahren Sie sie nicht auf der Karte auf, von der Sie flashen."
+      - "Legen Sie GX9F.TXT und gx9_setpolicy.py in einen Ordner, öffnen Sie dort ein Terminal und führen Sie python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt aus (unter Windows python statt python3). Es entsteht GX9F_policy1.txt, Ihr Abbild mit einem geänderten Policy-Byte."
+      - "Schreiben Sie GX9F_policy1.txt im ROM BACKUP des Service-Menüs mit SD → DSC zurück. Immer nur eine Datei aus dem Abbild Ihrer eigenen Kamera, nie die einer anderen."
+      - "Kopieren Sie MC282.upd und MC282e.upd ins Hauptverzeichnis der Karte, setzen Sie sie in die Kamera und schalten Sie ein. Bei Ver 1.6 Update? wählen Sie Yes und warten; danach zeigt Settings Ver 1.6."
+      - "Kopieren Sie GX9LDR.BIN und NOVALUTS.BIN nebeneinander ins Hauptverzeichnis der Karte, nicht in einen Ordner."
     first:
       - "Kaltstart: Schalten Sie die Kamera ganz aus und wieder ein, oder nehmen Sie den Akku heraus und setzen ihn wieder ein. Das Aufwachen aus dem Ruhezustand lädt NOVAX9 nicht."
-      - "Der Filmlook wirkt im Live-View. Halten Sie DISP, um das Filmmenü zu öffnen, wählen Sie mit den Pfeiltasten und wenden Sie einen Film mit SET an."
+      - "Halten Sie DISP, um das Filmmenü zu öffnen: Oben und Unten blättern durch die Filme, Links und Rechts wechseln die Familie, SET wendet einen Film an und kehrt zum Live-View zurück, Trash schließt ohne Anwenden. NONE oben in jedem Reiter schaltet den Look aus; das Schild oben im Live-View nennt den aktiven Film."
       - "Startet die Kamera nicht, nehmen Sie die Karte heraus und schalten Sie ein: Sie startet als originale GX9."
     remove:
-      - "Nehmen Sie die Karte heraus oder löschen Sie die NOVAX9-Dateien darauf, und die Kamera ist wieder eine originale GX9; der Firmware-Schritt hinterlässt einen kleinen Lader, der ohne Karte nichts tut."
-      - "Für die vollständige Rückkehr zur Werksfirmware folgen Sie den Versionshinweisen des Projekts."
+      - "Nehmen Sie die Karte heraus oder löschen Sie GX9LDR.BIN und NOVALUTS.BIN darauf, und die Kamera ist wieder eine originale GX9; der Firmware-Schritt hinterlässt einen kleinen Lader, der ohne Karte nichts tut."
+      - "Um das EEPROM ganz in den Werkszustand zu bringen, schreiben Sie Ihre originale GX9F.TXT im ROM BACKUP des Service-Menüs zurück (SD → DSC)."
   recipe-lab:
     need:
       - "Eine Sony-Kamera mit MENU → Application, ein geladener Akku, eine Speicherkarte und das USB-Kabel der Kamera."
