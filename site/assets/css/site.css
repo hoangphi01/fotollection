@@ -316,6 +316,7 @@ main:focus { outline: none; }
 .badge.brand { --face: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .badge.warning { --face: oklch(0.565 0.13 62); --lip-color: oklch(0.41 0.1 52); border-color: var(--lip-color); color: #fff; }
 .badge.danger { --face: oklch(0.54 0.18 27); --lip-color: oklch(0.36 0.13 12); border-color: var(--lip-color); color: #fff; }
+.badge.success { --face: oklch(0.86 0.16 128); --lip-color: oklch(0.64 0.15 132); border-color: var(--lip-color); color: oklch(0.3 0.08 138); } /* a release out (owner, 2026-12-11): rice-sprout green, dark green words */
 /* A heading's badge beside its title on a wide screen, under it and flush left on a phone (owner, 2026-12-06). */
 :is(h1, h2, h3):has(> .badge) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
 @media (max-width: 599px) { :is(h1, h2, h3):has(> .badge) { flex-direction: column; align-items: flex-start; gap: 8px; } }
