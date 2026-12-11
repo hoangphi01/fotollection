@@ -1,4 +1,4 @@
-{%- comment %} A community project's own Resources page (owner, 2026-12-05: a card on the brand page opens it, so a shared link previews the project): its header, the notice, laid out full width as the index (owner, 2026-12-05: never one side empty and the other crowded): the notice and the project's warning side by side, then its install guide, closed by a button to the guide on the project's own site (`guide`'s first link, owner 2026-12-10) (none yet: only its lead, the header's button already opens the project's page, owner 2026-12-05) with one fold per camera model in the `.cards` grid, an open fold the whole row's width and only one open at a time, the downloads its steps name as buttons under what to prepare (resources.yml `get`, owner 2026-12-05) (`name`, owner 2026-12-05) (rsc_guides.<id> in i18n/<code>.yml, every step from the project's own docs named in resources.yml `guide`, each model's notes from cameras.yml `notes`), the models it runs on in a table with the firmware and the state in columns of their own (owner, 2026-12-05), or, when cameras.yml lists none (CHDK), the line to the project's own list, and the closing download call. Takes `project`, an id of resources.yml `open`. Words: rsc_*, rsc_title_p_<id>, rsc_desc_p_<id>, rsc_items.<id>. {% endcomment -%}
+{%- comment %} A community project's own Resources page (owner, 2026-12-05: a card on the brand page opens it, so a shared link previews the project): its header, the notice, laid out full width as the index (owner, 2026-12-05: never one side empty and the other crowded): the notice and the project's warning side by side (and its red alert, `danger`, owner 2026-12-11), then its install guide, closed by a button to the guide on the project's own site (`guide`'s first link, owner 2026-12-10) (none yet: only its lead, the header's button already opens the project's page, owner 2026-12-05) with one fold per camera model in the `.cards` grid, an open fold the whole row's width and only one open at a time, the downloads its steps name as buttons under what to prepare (resources.yml `get`, owner 2026-12-05) (`name`, owner 2026-12-05) (rsc_guides.<id> in i18n/<code>.yml, every step from the project's own docs named in resources.yml `guide`, each model's notes from cameras.yml `notes`), the models it runs on in a table with the firmware and the state in columns of their own (owner, 2026-12-05), or, when cameras.yml lists none (CHDK), the line to the project's own list, and the closing download call. Takes `project`, an id of resources.yml `open`. Words: rsc_*, rsc_title_p_<id>, rsc_desc_p_<id>, rsc_items.<id>. {% endcomment -%}
 {%- assign t = site.data.i18n[pg.lang] -%}
 {%- assign rsc = site.data.resources -%}
 {%- for o in rsc.open %}{% if o.id == include.project %}{% assign p = o %}{% endif %}{% endfor -%}
@@ -34,6 +34,12 @@
         <p>{{ guide.warn }}</p>
       </article>
       {%- endif %}
+      {%- if guide.danger %}
+      <article class="card rsc-notice">
+        {% include icons/circle-alert.svg %}
+        <p>{{ guide.danger }}</p>
+      </article>
+      {%- endif %}
     </div>
     {%- if guide %}
     {%- if rows > 0 %}
@@ -42,7 +48,7 @@
       {%- for g in cams.lines %}{% for c in g.models %}{% if c.projects contains p.id %}
       <details class="card perf-fold rsc-guide" name="rsc-model">
         <summary><span class="rsc-fold-model">{{ c.model }}</span><span class="rsc-aka small muted">{{ c.aka }}</span>{% if c.state %}{% include badge-state.html state=c.state %}{% endif %}</summary>
-        <div class="perf-fold-body">{% include resources-guide-steps.html project=p.id notes=c.notes[p.id] %}</div>
+        <div class="perf-fold-body">{% include resources-guide-steps.html project=p.id model=c.model notes=c.notes[p.id] %}</div>
       </details>
       {%- endif %}{% endfor %}{% endfor %}
     </div>

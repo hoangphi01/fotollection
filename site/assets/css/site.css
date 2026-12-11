@@ -438,6 +438,14 @@ html[data-os='mobile'] .cta-phone { display: flex; order: -1; }
 .rsc-guide :is(ul, ol) { margin: 0; padding-left: 1.3em; }
 .rsc-guide li + li { margin-top: 4px; }
 .rsc-guide .rsc-get { margin-top: 12px; }
+/* A guide's two tabs, First install and Update (owner, 2026-12-11): radios drawn as one segmented row, no script; the chosen tab pressed in. */
+.rsc-tab-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 0 0 16px; border-radius: 12px; background: var(--tint); }
+.rsc-tab { position: relative; padding: 6px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--ink-2); }
+.rsc-tab input { position: absolute; opacity: 0; pointer-events: none; }
+.rsc-tab:has(input:checked) { background: var(--brand); color: var(--brand-ink); box-shadow: inset 0 2px 3px color-mix(in oklch, var(--brand), var(--shade) 40%); }
+.rsc-tab:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rsc-tabs:has(.rsc-tab:first-child input:checked) > .rsc-tab-panel:last-child, .rsc-tabs:has(.rsc-tab:last-child input:checked) > .rsc-tab-panel:nth-child(2) { display: none; }
+.rsc-tab-panel > h4:first-child { margin-top: 0; }
 .rsc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
 .rsc-links .button { flex: none; }
 /* A Resources card's buttons sit at its bottom left, the same line in every card of a row however long its words

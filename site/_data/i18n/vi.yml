@@ -892,6 +892,8 @@ rsc_g_unlock: "Mở khoá vùng (nên làm)"
 rsc_g_install: "Cài đặt"
 rsc_g_first: "Dùng lần đầu"
 rsc_g_remove: "Gỡ bỏ"
+rsc_g_tab_first: "Cài lần đầu"
+rsc_g_tab_update: "Cập nhật"
 rsc_g_source: "Các bước lấy từ tài liệu của chính dự án, kiểm tra ngày 5 tháng 12 năm 2026:"
 rsc_g_open: "Xem hướng dẫn trên trang dự án"
 rsc_title_p_recipe_lab: "Recipe Lab cho Sony α6000, α7 II và RX100"
@@ -969,6 +971,7 @@ rsc_guides:
       jp-lang: "Với máy bán tại Nhật, mở khoá vùng thêm đủ danh sách ngôn ngữ."
   gx9-nova:
     warn: "Ghi EEPROM và cài firmware là hai bước không hoàn tác được, và nếu việc cài bị ngắt, máy ảnh có thể không khởi động được nữa: dùng pin đầy, không ngắt giữa chừng và không rút thẻ khi đang cập nhật. NOVAX9 chỉ dành cho GX9 (GX7 Mark III, MC282), không bao giờ dùng cho GX80, GX85 hay GX7 Mark II."
+    danger: "Nếu máy khởi động lại liên tục kèm tiếng lách cách bên trong, tháo pin và thẻ ra cùng lúc ngay, chờ khoảng 20 giây rồi chỉ lắp pin lại: tiếng lách cách là bộ chống rung bị cấp điện lặp đi lặp lại, có thể hỏng hẳn."
     need:
       - "Một máy Lumix GX9 hoặc GX7 Mark III (model MC282) chạy firmware 1.5 (menu Setup > Firmware version)."
       - "Pin đầy, một thẻ SD định dạng FAT32, đầu đọc thẻ và một máy tính có Python 3 (Windows: tải từ python.org và đánh dấu Add python.exe to PATH; macOS: chạy xcode-select --install nếu chưa có python3)."
@@ -983,12 +986,15 @@ rsc_guides:
       - "Khởi động nguội: tháo pin ra, chờ vài giây rồi lắp lại; tắt máy bình thường là chưa đủ, và đánh thức từ chế độ ngủ không nạp NOVAX9."
       - "Giữ DISP để mở menu phim: Lên và Xuống để duyệt phim, Trái và Phải để đổi nhóm phim, SET để áp dụng và quay về live view, Trash để đóng mà không áp dụng. Mục NONE ở đầu mỗi tab tắt màu phim; nhãn ở giữa phía trên live view hiện tên phim đang dùng."
       - "Lỗi đã biết: ảnh đã lưu giữ màu phim được chọn đầu tiên. Để ảnh theo phim mới, tắt máy rồi bật lại, chờ vài giây rồi mới chụp."
-      - "Để cập nhật NOVAX9, chép GX9LDR.BIN của bản mới nhất, và NOVALUTS.BIN nếu bản đó có, đè lên tệp cũ rồi khởi động nguội; tiêu đề menu phim hiện số phiên bản. Không cần cài firmware lại, không mở khoá, không vào chế độ service."
       - "Nếu máy ảnh không khởi động, rút thẻ ra, rồi tháo pin và lắp lại: máy ảnh chạy như một GX9 gốc."
-      - "Nếu máy khởi động lại liên tục kèm tiếng lách cách bên trong, tháo pin và thẻ ra cùng lúc ngay, chờ khoảng 20 giây rồi chỉ lắp pin lại: tiếng lách cách là bộ chống rung bị cấp điện lặp đi lặp lại, có thể hỏng hẳn."
     remove:
       - "Rút thẻ ra, hoặc xoá GX9LDR.BIN và NOVALUTS.BIN trên thẻ, là máy ảnh trở lại GX9 gốc; bước firmware chỉ để lại một bộ nạp nhỏ, không làm gì khi không có thẻ."
       - "Để đưa EEPROM về hẳn trạng thái gốc, ghi lại tệp GX9F.TXT gốc trong mục ROM BACKUP của menu service (SD → DSC)."
+    update:
+      - "Tải bản mới nhất từ trang phát hành của dự án."
+      - "Chép GX9LDR.BIN của bản đó, và NOVALUTS.BIN nếu bản đó có, vào thư mục gốc của thẻ, đè lên tệp cũ."
+      - "Khởi động nguội: tháo pin ra rồi lắp lại. Tiêu đề menu phim hiện số phiên bản (ví dụ NOVAX9 0.1.2)."
+      - "Không cài firmware lại, không mở khoá, không vào chế độ service: đó là các bước chỉ làm một lần. Bản nào cần cài firmware lại sẽ ghi rõ trong ghi chú phát hành."
   recipe-lab:
     need:
       - "Máy ảnh Sony có MENU → Application, pin đã sạc, thẻ nhớ và cáp USB của máy."

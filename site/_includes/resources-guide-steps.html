@@ -1,10 +1,15 @@
-{%- comment %} The steps of a Resources install guide (owner, 2026-12-05), the same in every model's fold and in the one card of a project without a camera list (CHDK): the model's notes, then what to prepare with the downloads it names as buttons (resources.yml `get`), unlock, install, first use and removal, each from rsc_guides.<id>. Takes `project`, an id of resources.yml `open`, and `notes`, the model's note keys (none for the card). {% endcomment -%}
+{%- comment %} The steps of a Resources install guide (owner, 2026-12-05), the same in every model's fold and in the one card of a project without a camera list (CHDK): the model's notes, then what to prepare with the downloads it names as buttons (resources.yml `get`), unlock, install, first use and removal, each from rsc_guides.<id>; a project with `update` steps shows them on a second tab, First install and Update, as the project's own page does (owner, 2026-12-11, NOVAX9), with its `get_update` download. Takes `project`, an id of resources.yml `open`, `model` (the fold's camera, naming its tabs), and `notes`, the model's note keys (none for the card). {% endcomment -%}
 {%- assign gt = site.data.i18n[pg.lang] -%}
 {%- for o in site.data.resources.open %}{% if o.id == include.project %}{% assign gp = o %}{% endif %}{% endfor -%}
 {%- assign gg = gt.rsc_guides[include.project] -%}
 {%- if include.notes %}
 <h4>{{ gt.rsc_g_model }}</h4>
 <ul>{% for n in include.notes %}<li>{{ gg.notes[n] }}</li>{% endfor %}</ul>
+{%- endif %}
+{%- if gg.update %}
+<div class="rsc-tabs">
+<div class="rsc-tab-bar" role="radiogroup" aria-label="{{ gt.rsc_g_title }}"><label class="rsc-tab"><input type="radio" name="rsc-tab-{{ include.project }}-{{ include.model | slugify }}" checked />{{ gt.rsc_g_tab_first }}</label><label class="rsc-tab"><input type="radio" name="rsc-tab-{{ include.project }}-{{ include.model | slugify }}" />{{ gt.rsc_g_tab_update }}</label></div>
+<div class="rsc-tab-panel">
 {%- endif %}
 {%- assign parts = "need,unlock,install,first,remove" | split: "," %}
 {%- for part in parts %}{% if gg[part] %}
@@ -15,3 +20,13 @@
 <p class="rsc-links rsc-get">{% for d in gp.get %}<a class="button primary" href="{{ d.url }}" rel="noopener">{% include icons/download.svg %}{{ gt.rsc_g_get | replace: "[name]", d.name }}</a>{% endfor %}</p>
 {%- endif %}
 {%- endif %}{% endfor %}
+{%- if gg.update %}
+</div>
+<div class="rsc-tab-panel">
+<ol>{% for s in gg.update %}<li>{{ s }}</li>{% endfor %}</ol>
+{%- if gp.get_update %}
+<p class="rsc-links rsc-get"><a class="button primary" href="{{ gp.get_update.url }}" rel="noopener">{% include icons/download.svg %}{{ gt.rsc_g_get | replace: "[name]", gp.get_update.name }}</a></p>
+{%- endif %}
+</div>
+</div>
+{%- endif %}

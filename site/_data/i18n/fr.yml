@@ -912,6 +912,8 @@ rsc_g_unlock: "Déverrouillage de région (conseillé)"
 rsc_g_install: "Installer"
 rsc_g_first: "Première utilisation"
 rsc_g_remove: "Retirer"
+rsc_g_tab_first: "Première installation"
+rsc_g_tab_update: "Mise à jour"
 rsc_g_source: "Étapes tirées de la documentation du projet, vérifiées le 5 décembre 2026 :"
 rsc_g_open: "Lire le guide sur le site du projet"
 rsc_title_p_recipe_lab: "Recipe Lab pour Sony α6000, α7 II et RX100"
@@ -989,6 +991,7 @@ rsc_guides:
       jp-lang: "Sur un boîtier japonais, le déverrouillage de région ajoute la liste complète des langues."
   gx9-nova:
     warn: "L'écriture de l'EEPROM et le flash du firmware sont irréversibles, et un flash interrompu peut empêcher l'appareil de démarrer : utilisez une batterie pleine, n'interrompez aucune des deux étapes et ne retirez jamais la carte pendant une mise à jour. NOVAX9 est réservé au GX9 (GX7 Mark III, MC282), jamais à un GX80, GX85 ou GX7 Mark II."
+    danger: "S'il redémarre sans cesse avec un cliquetis à l'intérieur, retirez immédiatement la batterie et la carte ensemble, attendez environ 20 secondes et ne remettez que la batterie : le cliquetis vient de la stabilisation alimentée encore et encore, ce qui peut l'abîmer pour de bon."
     need:
       - "Un Lumix GX9 ou GX7 Mark III (modèle MC282) avec le firmware 1.5 (menu Setup > Firmware version)."
       - "Une batterie pleine, une carte SD formatée en FAT32, un lecteur de cartes et un ordinateur avec Python 3 (Windows : depuis python.org, Add python.exe to PATH coché ; macOS : lancez xcode-select --install si python3 manque)."
@@ -1003,12 +1006,15 @@ rsc_guides:
       - "Démarrage à froid : retirez la batterie, attendez quelques secondes et remettez-la ; une extinction normale ne suffit pas, et le réveil après une mise en veille ne charge pas NOVAX9."
       - "Maintenez DISP pour ouvrir le menu des films : Haut et Bas parcourent les films, Gauche et Droite changent de famille, SET applique un film et revient à la visée, Trash ferme sans appliquer. NONE en haut de chaque onglet coupe le rendu ; l'étiquette en haut de la visée affiche le film actif."
       - "Problème connu : les photos enregistrées gardent le premier film actif. Pour qu'elles suivent un nouveau film, éteignez et rallumez l'appareil, attendez quelques secondes, puis photographiez."
-      - "Pour mettre NOVAX9 à jour, copiez le GX9LDR.BIN de la version la plus récente, et NOVALUTS.BIN si elle en a un, par-dessus les anciens fichiers et faites un démarrage à froid ; le titre du menu des films affiche la version. Ni nouveau flash, ni déverrouillage, ni mode service."
       - "Si l'appareil ne démarre pas, retirez la carte, puis retirez et remettez la batterie : il démarre comme un GX9 d'origine."
-      - "S'il redémarre sans cesse avec un cliquetis à l'intérieur, retirez immédiatement la batterie et la carte ensemble, attendez environ 20 secondes et ne remettez que la batterie : le cliquetis vient de la stabilisation alimentée encore et encore, ce qui peut l'abîmer pour de bon."
     remove:
       - "Retirez la carte, ou effacez-en GX9LDR.BIN et NOVALUTS.BIN, et l'appareil redevient un GX9 d'origine ; l'étape du firmware laisse un petit chargeur qui ne fait rien sans la carte."
       - "Pour remettre entièrement l'EEPROM d'usine, réécrivez votre GX9F.TXT d'origine depuis le ROM BACKUP du menu service (SD → DSC)."
+    update:
+      - "Téléchargez la version la plus récente depuis la page des versions du projet."
+      - "Copiez son GX9LDR.BIN, et NOVALUTS.BIN si elle en a un, à la racine de la carte, à la place des anciens fichiers."
+      - "Démarrage à froid : retirez et remettez la batterie. Le titre du menu des films affiche la version (par exemple NOVAX9 0.1.2)."
+      - "Ni nouveau flash, ni déverrouillage, ni mode service : c'étaient des étapes uniques. Une version qui exigerait un nouveau flash le dira dans ses notes."
   recipe-lab:
     need:
       - "Un appareil Sony avec MENU → Application, une batterie chargée, une carte mémoire et le câble USB de l'appareil."

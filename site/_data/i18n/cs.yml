@@ -883,6 +883,8 @@ rsc_g_unlock: "Odemčení regionu (doporučeno)"
 rsc_g_install: "Instalace"
 rsc_g_first: "První použití"
 rsc_g_remove: "Odebrání"
+rsc_g_tab_first: "První instalace"
+rsc_g_tab_update: "Aktualizace"
 rsc_g_source: "Kroky z dokumentace projektu, ověřeno 5. prosince 2026:"
 rsc_g_open: "Návod na stránce projektu"
 rsc_title_p_recipe_lab: "Recipe Lab pro Sony α6000, α7 II a RX100"
@@ -960,6 +962,7 @@ rsc_guides:
       jp-lang: "U japonského těla přidá odemčení regionu úplný seznam jazyků."
   gx9-nova:
     warn: "Zápis do EEPROM a nahrání firmwaru nelze vrátit a přerušené nahrávání může fotoaparát nechat nespustitelný: použijte plně nabitou baterii, ani jeden krok nepřerušujte a během aktualizace nevyndávejte kartu. NOVAX9 je jen pro GX9 (GX7 Mark III, MC282), nikdy pro GX80, GX85 nebo GX7 Mark II."
+    danger: "Když se stále dokola restartuje a uvnitř cvaká, vyndejte hned baterii i kartu najednou, počkejte asi 20 sekund a vraťte jen baterii: cvakání je stabilizátor napájený znovu a znovu, což ho může trvale poškodit."
     need:
       - "Lumix GX9 nebo GX7 Mark III (model MC282) s firmwarem 1.5 (menu Setup > Firmware version)."
       - "Plně nabitou baterii, SD kartu ve formátu FAT32, čtečku karet a počítač s Pythonem 3 (Windows: z python.org se zaškrtnutým Add python.exe to PATH; macOS: chybí-li python3, spusťte xcode-select --install)."
@@ -974,12 +977,15 @@ rsc_guides:
       - "Studený start: vyndejte baterii, počkejte pár sekund a vraťte ji; běžné vypnutí nestačí a probuzení ze spánku NOVAX9 nenačte."
       - "Podržením DISP otevřete filmové menu: nahoru a dolů procházíte filmy, vlevo a vpravo měníte skupinu, SET film použije a vrátí živý náhled, Trash menu zavře bez použití. NONE nahoře v každé záložce vzhled vypne; štítek nahoře v živém náhledu ukazuje název aktivního filmu."
       - "Známá chyba: uložené fotky si drží film, který byl aktivní jako první. Aby se řídily novým filmem, fotoaparát vypněte a zapněte, pár sekund počkejte a pak fotografujte."
-      - "Pro aktualizaci NOVAX9 zkopírujte GX9LDR.BIN z nejnovějšího vydání, a NOVALUTS.BIN, pokud ho má, přes staré soubory a proveďte studený start; titulek filmového menu ukazuje verzi. Žádné nové nahrávání firmwaru, odemčení ani servisní režim."
       - "Když se fotoaparát nespustí, vyndejte kartu, pak vyndejte a vraťte baterii: spustí se jako původní GX9."
-      - "Když se stále dokola restartuje a uvnitř cvaká, vyndejte hned baterii i kartu najednou, počkejte asi 20 sekund a vraťte jen baterii: cvakání je stabilizátor napájený znovu a znovu, což ho může trvale poškodit."
     remove:
       - "Vyndejte kartu nebo z ní smažte GX9LDR.BIN a NOVALUTS.BIN a fotoaparát je opět původní GX9; krok s firmwarem zanechá malý zavaděč, který bez karty nic nedělá."
       - "Pro úplný návrat EEPROM do továrního stavu zapište zpět původní GX9F.TXT v ROM BACKUP servisního menu (SD → DSC)."
+    update:
+      - "Stáhněte nejnovější vydání ze stránky vydání projektu."
+      - "Zkopírujte jeho GX9LDR.BIN, a NOVALUTS.BIN, pokud ho vydání má, do kořene karty místo starých souborů."
+      - "Studený start: vyndejte a vraťte baterii. Titulek filmového menu ukazuje verzi (například NOVAX9 0.1.2)."
+      - "Žádné nové nahrávání firmwaru, odemčení ani servisní režim: to byly jednorázové kroky. Vydání, které by nové nahrání potřebovalo, to uvede v poznámkách."
   recipe-lab:
     need:
       - "Fotoaparát Sony s MENU → Application, nabitá baterie, paměťová karta a kabel USB fotoaparátu."

@@ -915,6 +915,8 @@ rsc_g_unlock: "Region unlock (recommended)"
 rsc_g_install: "Install"
 rsc_g_first: "First use"
 rsc_g_remove: "Remove"
+rsc_g_tab_first: "First install"
+rsc_g_tab_update: "Update"
 rsc_g_source: "Steps from the project's own docs, checked on 5 December 2026:"
 rsc_g_open: "Read the guide on the project's site"
 rsc_title_p_recipe_lab: "Recipe Lab for Sony α6000, α7 II and RX100"
@@ -992,6 +994,7 @@ rsc_guides:
       jp-lang: "On a Japanese body, the region unlock adds the full language list."
   gx9-nova:
     warn: "Writing the EEPROM and flashing the firmware cannot be undone, and an interrupted flash can leave the camera unable to start: use a full battery, never interrupt either step and never take the card out during an update. NOVAX9 is only for the GX9 (GX7 Mark III, MC282), never a GX80, GX85 or GX7 Mark II."
+    danger: "If it restarts over and over with a clicking sound from inside, take the battery and the card out together at once, wait about 20 seconds and put back only the battery: the click is the stabiliser being powered again and again, which can damage it for good."
     need:
       - "A Lumix GX9 or GX7 Mark III (model MC282) with firmware 1.5 (Setup menu > Firmware version)."
       - "A full battery, an SD card formatted FAT32, a card reader and a computer with Python 3 (Windows: from python.org, with Add python.exe to PATH ticked; macOS: run xcode-select --install if python3 is missing)."
@@ -1006,12 +1009,15 @@ rsc_guides:
       - "Cold boot: take the battery out, wait a few seconds and put it back; a normal power-off is not enough, and waking from sleep does not load NOVAX9."
       - "Hold DISP to open the film menu: Up and Down browse the films, Left and Right switch the family, SET applies a film and returns to live view, Trash closes without applying. NONE at the top of each tab turns the look off; the chip at the top of live view names the active film."
       - "Known issue: saved photos keep the film that was active first. To have them follow a new film, switch the camera off and on, wait a few seconds, then shoot."
-      - "To update NOVAX9, copy the newest release's GX9LDR.BIN, and NOVALUTS.BIN when it has one, over the old files and cold boot; the film menu's title shows the version. No new flash, unlock or service mode."
       - "If the camera does not start, take the card out, then the battery out and back in: it starts as a stock GX9."
-      - "If it restarts over and over with a clicking sound from inside, take the battery and the card out together at once, wait about 20 seconds and put back only the battery: the click is the stabiliser being powered again and again, which can damage it for good."
     remove:
       - "Take the card out, or delete GX9LDR.BIN and NOVALUTS.BIN from it, and the camera is a stock GX9 again; the firmware step leaves a small loader that does nothing without the card."
       - "To return the EEPROM fully to factory, write your original GX9F.TXT back in the service menu's ROM BACKUP (SD → DSC)."
+    update:
+      - "Download the newest release from the project's releases page."
+      - "Copy its GX9LDR.BIN, and NOVALUTS.BIN when the release has one, to the root of the card, replacing the old files."
+      - "Cold boot: take the battery out and back in. The film menu's title shows the version (for example NOVAX9 0.1.2)."
+      - "No new flash, unlock or service mode: those were one-time steps. A release that ever needs a new flash will say so in its notes."
   recipe-lab:
     need:
       - "A Sony camera with MENU → Application, a charged battery, a memory card and the camera's USB cable."

@@ -881,6 +881,8 @@ rsc_g_unlock: "Regionsfreischaltung (empfohlen)"
 rsc_g_install: "Installieren"
 rsc_g_first: "Erste Nutzung"
 rsc_g_remove: "Entfernen"
+rsc_g_tab_first: "Erstinstallation"
+rsc_g_tab_update: "Aktualisierung"
 rsc_g_source: "Schritte aus der Dokumentation des Projekts, geprüft am 5. Dezember 2026:"
 rsc_g_open: "Anleitung auf der Projektseite"
 rsc_title_p_recipe_lab: "Recipe Lab für Sony α6000, α7 II und RX100"
@@ -958,6 +960,7 @@ rsc_guides:
       jp-lang: "Bei einem japanischen Gerät schaltet die Regionsfreischaltung die volle Sprachliste frei."
   gx9-nova:
     warn: "Das Schreiben des EEPROM und das Flashen der Firmware lassen sich nicht rückgängig machen, und ein unterbrochener Flash kann die Kamera startunfähig machen: Nutzen Sie einen vollen Akku, unterbrechen Sie keinen der beiden Schritte und nehmen Sie während eines Updates nie die Karte heraus. NOVAX9 ist nur für die GX9 (GX7 Mark III, MC282), nie für eine GX80, GX85 oder GX7 Mark II."
+    danger: "Startet sie immer wieder neu und klickt es innen, nehmen Sie sofort Akku und Karte zusammen heraus, warten Sie etwa 20 Sekunden und setzen Sie nur den Akku wieder ein: Das Klicken ist der Stabilisator, der immer wieder Strom bekommt, und das kann ihn dauerhaft beschädigen."
     need:
       - "Eine Lumix GX9 oder GX7 Mark III (Modell MC282) mit Firmware 1.5 (Setup-Menü > Firmware version)."
       - "Einen vollen Akku, eine SD-Karte in FAT32, ein Kartenlesegerät und einen Computer mit Python 3 (Windows: von python.org, mit angehaktem Add python.exe to PATH; macOS: fehlt python3, xcode-select --install ausführen)."
@@ -972,12 +975,15 @@ rsc_guides:
       - "Kaltstart: Nehmen Sie den Akku heraus, warten Sie einige Sekunden und setzen Sie ihn wieder ein; normales Ausschalten reicht nicht, und das Aufwachen aus dem Ruhezustand lädt NOVAX9 nicht."
       - "Halten Sie DISP, um das Filmmenü zu öffnen: Oben und Unten blättern durch die Filme, Links und Rechts wechseln die Familie, SET wendet einen Film an und kehrt zum Live-View zurück, Trash schließt ohne Anwenden. NONE oben in jedem Reiter schaltet den Look aus; das Schild oben im Live-View nennt den aktiven Film."
       - "Bekannter Fehler: Gespeicherte Fotos behalten den zuerst aktiven Film. Damit sie einem neuen Film folgen, schalten Sie die Kamera aus und wieder ein, warten einige Sekunden und fotografieren dann."
-      - "Zum Aktualisieren kopieren Sie GX9LDR.BIN der neuesten Version, und NOVALUTS.BIN, wenn sie eine hat, über die alten Dateien und machen einen Kaltstart; der Titel des Filmmenüs zeigt die Version. Kein neuer Flash, keine Entsperrung, kein Service-Modus."
       - "Startet die Kamera nicht, nehmen Sie die Karte heraus, dann den Akku heraus und wieder hinein: Sie startet als originale GX9."
-      - "Startet sie immer wieder neu und klickt es innen, nehmen Sie sofort Akku und Karte zusammen heraus, warten Sie etwa 20 Sekunden und setzen Sie nur den Akku wieder ein: Das Klicken ist der Stabilisator, der immer wieder Strom bekommt, und das kann ihn dauerhaft beschädigen."
     remove:
       - "Nehmen Sie die Karte heraus oder löschen Sie GX9LDR.BIN und NOVALUTS.BIN darauf, und die Kamera ist wieder eine originale GX9; der Firmware-Schritt hinterlässt einen kleinen Lader, der ohne Karte nichts tut."
       - "Um das EEPROM ganz in den Werkszustand zu bringen, schreiben Sie Ihre originale GX9F.TXT im ROM BACKUP des Service-Menüs zurück (SD → DSC)."
+    update:
+      - "Laden Sie die neueste Version von der Release-Seite des Projekts."
+      - "Kopieren Sie ihre GX9LDR.BIN, und NOVALUTS.BIN, wenn sie eine hat, ins Hauptverzeichnis der Karte und ersetzen Sie die alten Dateien."
+      - "Kaltstart: Akku heraus und wieder hinein. Der Titel des Filmmenüs zeigt die Version (zum Beispiel NOVAX9 0.1.2)."
+      - "Kein neuer Flash, keine Entsperrung, kein Service-Modus: Das waren einmalige Schritte. Eine Version, die je einen neuen Flash braucht, sagt es in ihren Hinweisen."
   recipe-lab:
     need:
       - "Eine Sony-Kamera mit MENU → Application, ein geladener Akku, eine Speicherkarte und das USB-Kabel der Kamera."
