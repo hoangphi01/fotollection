@@ -763,6 +763,7 @@ rsc_faq: "Najczęstsze pytania"
 rsc_docs: "Dokumentacja"
 rsc_see: "Zobacz aparaty"
 rsc_status_prerelease: "Wersja przedpremierowa"
+rsc_status_beta: "Wydana wersja testowa"
 rsc_status_wip: "W trakcie prac"
 rsc_status_dormant: "Nieaktualizowany"
 rsc_status_unconfirmed: "Jeszcze niepotwierdzone"
@@ -960,7 +961,7 @@ rsc_guides:
     need:
       - "Lumix GX9 lub GX7 Mark III (model MC282) z firmware 1.5 (menu Setup > Firmware version)."
       - "Pełną baterię, kartę SD sformatowaną w FAT32, czytnik kart i komputer z Pythonem 3 (Windows: z python.org z zaznaczonym Add python.exe to PATH; macOS: jeśli brak python3, uruchom xcode-select --install)."
-      - "Pliki wydania 0.1.0: GX9__V15.bin (firmware NOVAX9, nie oryginalny od Panasonica: wgraj go dopiero po odblokowaniu), GX9LDR.BIN (środowisko uruchomieniowe), NOVALUTS.BIN (pakiet filmów) i gx9_setpolicy.py (narzędzie do odblokowania), każdy sprawdzony z SHA256SUMS; nigdy nie wgrywaj pliku, którego suma się nie zgadza. Pobrany wcześniej MC282.upd lub MC282e.upd to ten sam firmware: zmień jego nazwę na GX9__V15.bin."
+      - "Z wydania 0.1.0 pliki jednorazowe: GX9__V15.bin (firmware NOVAX9, z dwoma podkreśleniami; nie oryginalny od Panasonica, wgraj go dopiero po odblokowaniu) i gx9_setpolicy.py (narzędzie do odblokowania). Z najnowszego wydania pliki na kartę: GX9LDR.BIN (środowisko uruchomieniowe) i NOVALUTS.BIN (pakiet filmów). Sprawdź każdy z SHA256SUMS i nigdy nie wgrywaj pliku, którego suma się nie zgadza; pobrany wcześniej MC282.upd lub MC282e.upd to ten sam firmware, ze zmienioną nazwą na GX9__V15.bin."
     install:
       - "Kopia w trybie serwisowym: z kartą SD w aparacie (bez pliku .upd), trybem migawki Single i pokrętłem na P przytrzymaj przy włączaniu w prawo (WB) + Playback + AF, potem naciśnij AF + MENU/SET + w lewo. Uruchom ROM BACKUP (DSC → SD), następnie skopiuj GX9F.TXT, GX9A.TXT i GX9U.TXT na komputer i trzymaj wszystkie trzy poza kartą: to jedyna droga powrotu do własnych ustawień aparatu."
       - "Umieść GX9F.TXT i gx9_setpolicy.py w jednym folderze, otwórz w nim terminal i uruchom python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (w Windows python zamiast python3). Powstanie GX9F_policy1.txt, twój zrzut z jednym zmienionym bajtem policy."
@@ -970,6 +971,8 @@ rsc_guides:
     first:
       - "Zimny start: wyjmij baterię, odczekaj kilka sekund i włóż ją z powrotem; zwykłe wyłączenie nie wystarczy, a wybudzenie z uśpienia nie wczytuje NOVAX9."
       - "Przytrzymaj DISP, by otworzyć menu filmów: w górę i w dół przeglądasz filmy, w lewo i w prawo zmieniasz rodzinę, SET stosuje film i wraca do podglądu, Trash zamyka bez zmian. NONE na górze każdej karty wyłącza wygląd; etykieta u góry podglądu pokazuje aktywny film."
+      - "Znany problem: zapisane zdjęcia zachowują film aktywny jako pierwszy. By szły za nowym filmem, wyłącz i włącz aparat, odczekaj kilka sekund i dopiero fotografuj."
+      - "By zaktualizować NOVAX9, skopiuj GX9LDR.BIN z najnowszego wydania, a NOVALUTS.BIN, jeśli je ma, w miejsce starych plików i zrób zimny start; tytuł menu filmów pokazuje wersję. Bez nowego wgrywania, odblokowania i trybu serwisowego."
       - "Jeśli aparat się nie uruchamia, wyjmij kartę, potem wyjmij i włóż baterię: uruchomi się jako fabryczny GX9."
       - "Jeśli restartuje się raz po raz i w środku słychać klikanie, od razu wyjmij razem baterię i kartę, odczekaj około 20 sekund i włóż tylko baterię: klikanie to stabilizator zasilany raz za razem, co może go trwale uszkodzić."
     remove:

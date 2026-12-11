@@ -765,6 +765,7 @@ rsc_faq: "Časté dotazy"
 rsc_docs: "Dokumentace"
 rsc_see: "Zobrazit fotoaparáty"
 rsc_status_prerelease: "Předběžná verze"
+rsc_status_beta: "Vydána testovací verze"
 rsc_status_wip: "Ve vývoji"
 rsc_status_dormant: "Už se neaktualizuje"
 rsc_status_unconfirmed: "Zatím nepotvrzeno"
@@ -962,7 +963,7 @@ rsc_guides:
     need:
       - "Lumix GX9 nebo GX7 Mark III (model MC282) s firmwarem 1.5 (menu Setup > Firmware version)."
       - "Plně nabitou baterii, SD kartu ve formátu FAT32, čtečku karet a počítač s Pythonem 3 (Windows: z python.org se zaškrtnutým Add python.exe to PATH; macOS: chybí-li python3, spusťte xcode-select --install)."
-      - "Soubory vydání 0.1.0: GX9__V15.bin (firmware NOVAX9, ne původní od Panasonicu: nahrajte ho až po odemčení), GX9LDR.BIN (běhové prostředí), NOVALUTS.BIN (balíček filmů) a gx9_setpolicy.py (nástroj k odemčení), každý ověřený podle SHA256SUMS; soubor s nesouhlasným součtem nikdy nenahrávejte. Dříve stažený MC282.upd nebo MC282e.upd je stejný firmware: přejmenujte ho na GX9__V15.bin."
+      - "Z vydání 0.1.0 jednorázové soubory: GX9__V15.bin (firmware NOVAX9 se dvěma podtržítky; není původní od Panasonicu, nahrajte ho až po odemčení) a gx9_setpolicy.py (nástroj k odemčení). Z nejnovějšího vydání soubory na kartu: GX9LDR.BIN (běhové prostředí) a NOVALUTS.BIN (balíček filmů). Každý ověřte podle SHA256SUMS a soubor s nesouhlasným součtem nikdy nenahrávejte; dříve stažený MC282.upd nebo MC282e.upd je stejný firmware, přejmenovaný na GX9__V15.bin."
     install:
       - "Zálohujte v servisním režimu: s SD kartou ve fotoaparátu (bez souboru .upd), režimem závěrky Single a voličem na P podržte při zapnutí vpravo (WB) + Playback + AF, pak stiskněte AF + MENU/SET + vlevo. Spusťte ROM BACKUP (DSC → SD), pak zkopírujte GX9F.TXT, GX9A.TXT a GX9U.TXT do počítače a všechny tři mějte mimo kartu: jsou jedinou cestou zpět k vlastnímu nastavení fotoaparátu."
       - "Dejte GX9F.TXT a gx9_setpolicy.py do jedné složky, otevřete v ní terminál a spusťte python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (ve Windows python místo python3). Vznikne GX9F_policy1.txt, váš výpis se změněným jedním bajtem policy."
@@ -972,6 +973,8 @@ rsc_guides:
     first:
       - "Studený start: vyndejte baterii, počkejte pár sekund a vraťte ji; běžné vypnutí nestačí a probuzení ze spánku NOVAX9 nenačte."
       - "Podržením DISP otevřete filmové menu: nahoru a dolů procházíte filmy, vlevo a vpravo měníte skupinu, SET film použije a vrátí živý náhled, Trash menu zavře bez použití. NONE nahoře v každé záložce vzhled vypne; štítek nahoře v živém náhledu ukazuje název aktivního filmu."
+      - "Známá chyba: uložené fotky si drží film, který byl aktivní jako první. Aby se řídily novým filmem, fotoaparát vypněte a zapněte, pár sekund počkejte a pak fotografujte."
+      - "Pro aktualizaci NOVAX9 zkopírujte GX9LDR.BIN z nejnovějšího vydání, a NOVALUTS.BIN, pokud ho má, přes staré soubory a proveďte studený start; titulek filmového menu ukazuje verzi. Žádné nové nahrávání firmwaru, odemčení ani servisní režim."
       - "Když se fotoaparát nespustí, vyndejte kartu, pak vyndejte a vraťte baterii: spustí se jako původní GX9."
       - "Když se stále dokola restartuje a uvnitř cvaká, vyndejte hned baterii i kartu najednou, počkejte asi 20 sekund a vraťte jen baterii: cvakání je stabilizátor napájený znovu a znovu, což ho může trvale poškodit."
     remove:

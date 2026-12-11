@@ -46,10 +46,10 @@ open:
     repo: https://github.com/hoangphi01/novax9
     docs: https://hoangphi01.github.io/novax9/documentation.html
     faq: https://hoangphi01.github.io/novax9/faq.html
-    guide: [https://hoangphi01.github.io/novax9/install.html, https://github.com/hoangphi01/novax9/releases/tag/v0.1.0]
-    get: [{ name: NOVAX9, url: "https://github.com/hoangphi01/novax9/releases/latest" }]
+    guide: [https://hoangphi01.github.io/novax9/install.html, https://github.com/hoangphi01/novax9/releases]
+    get: [{ name: NOVAX9 0.1.0, url: "https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" }, { name: GX9LDR.BIN, url: "https://github.com/hoangphi01/novax9/releases" }]
     licence: MIT + Commons Clause
-    status: prerelease
+    status: beta
   - id: openmemories
     name: OpenMemories-Tweak
     url: https://github.com/ma1co/OpenMemories-Tweak

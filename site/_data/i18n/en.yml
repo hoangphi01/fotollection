@@ -797,6 +797,7 @@ rsc_faq: "Read the FAQ"
 rsc_docs: "Read the docs"
 rsc_see: "See the cameras"
 rsc_status_prerelease: "Pre-release"
+rsc_status_beta: "Test release out"
 rsc_status_wip: "In progress"
 rsc_status_dormant: "No longer updated"
 rsc_status_unconfirmed: "Not confirmed yet"
@@ -994,7 +995,7 @@ rsc_guides:
     need:
       - "A Lumix GX9 or GX7 Mark III (model MC282) with firmware 1.5 (Setup menu > Firmware version)."
       - "A full battery, an SD card formatted FAT32, a card reader and a computer with Python 3 (Windows: from python.org, with Add python.exe to PATH ticked; macOS: run xcode-select --install if python3 is missing)."
-      - "The 0.1.0 release files: GX9__V15.bin (the NOVAX9 firmware, not Panasonic's own: flash it only after the unlock), GX9LDR.BIN (the runtime), NOVALUTS.BIN (the film pack) and gx9_setpolicy.py (the unlock tool), each checked against SHA256SUMS; never flash a file whose checksum does not match. An MC282.upd or MC282e.upd downloaded earlier is the same firmware: rename it to GX9__V15.bin."
+      - "From the 0.1.0 release, the one-time files: GX9__V15.bin (the NOVAX9 firmware, with two underscores; not Panasonic's own, flash it only after the unlock) and gx9_setpolicy.py (the unlock tool). From the newest release, the card files: GX9LDR.BIN (the runtime) and NOVALUTS.BIN (the film pack). Check each against SHA256SUMS and never flash a file whose checksum does not match; an MC282.upd or MC282e.upd downloaded earlier is the same firmware, renamed GX9__V15.bin."
     install:
       - "Back up in service mode: with the SD card in the camera (no .upd file on it), the drive mode on Single and the mode dial on P, hold Right (WB) + Playback + AF while you switch on, then press AF + MENU/SET + Left. Run ROM BACKUP (DSC → SD), then copy GX9F.TXT, GX9A.TXT and GX9U.TXT to the computer and keep all three off the card: they are the only way back to the camera's own settings."
       - "Put GX9F.TXT and gx9_setpolicy.py in one folder, open a terminal there and run python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (on Windows, python instead of python3). It writes GX9F_policy1.txt, your dump with one policy byte changed."
@@ -1004,6 +1005,8 @@ rsc_guides:
     first:
       - "Cold boot: take the battery out, wait a few seconds and put it back; a normal power-off is not enough, and waking from sleep does not load NOVAX9."
       - "Hold DISP to open the film menu: Up and Down browse the films, Left and Right switch the family, SET applies a film and returns to live view, Trash closes without applying. NONE at the top of each tab turns the look off; the chip at the top of live view names the active film."
+      - "Known issue: saved photos keep the film that was active first. To have them follow a new film, switch the camera off and on, wait a few seconds, then shoot."
+      - "To update NOVAX9, copy the newest release's GX9LDR.BIN, and NOVALUTS.BIN when it has one, over the old files and cold boot; the film menu's title shows the version. No new flash, unlock or service mode."
       - "If the camera does not start, take the card out, then the battery out and back in: it starts as a stock GX9."
       - "If it restarts over and over with a clicking sound from inside, take the battery and the card out together at once, wait about 20 seconds and put back only the battery: the click is the stabiliser being powered again and again, which can damage it for good."
     remove:

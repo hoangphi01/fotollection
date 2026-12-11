@@ -763,6 +763,7 @@ rsc_faq: "Gyakori kérdések"
 rsc_docs: "Dokumentáció"
 rsc_see: "A gépek listája"
 rsc_status_prerelease: "Előzetes kiadás"
+rsc_status_beta: "Tesztverzió megjelent"
 rsc_status_wip: "Fejlesztés alatt"
 rsc_status_dormant: "Már nem frissül"
 rsc_status_unconfirmed: "Még nincs megerősítve"
@@ -960,7 +961,7 @@ rsc_guides:
     need:
       - "Egy Lumix GX9 vagy GX7 Mark III (MC282-es modell) 1.5-ös firmware-rel (Setup menü > Firmware version)."
       - "Teljesen feltöltött akku, FAT32-re formázott SD-kártya, kártyaolvasó és egy számítógép Python 3-mal (Windows: a python.org-ról, bejelölt Add python.exe to PATH opcióval; macOS: ha nincs python3, futtassa az xcode-select --install parancsot)."
-      - "A 0.1.0-s kiadás fájljai: GX9__V15.bin (a NOVAX9 firmware, nem a Panasonic sajátja: csak a feloldás után írja fel), GX9LDR.BIN (a futtatókörnyezet), NOVALUTS.BIN (a filmcsomag) és gx9_setpolicy.py (a feloldó eszköz), mindegyik a SHA256SUMS alapján ellenőrizve; soha ne írjon fel olyan fájlt, amelynek ellenőrzőösszege nem egyezik. A korábban letöltött MC282.upd vagy MC282e.upd ugyanez a firmware: nevezze át GX9__V15.bin-re."
+      - "A 0.1.0-s kiadásból az egyszeri fájlok: GX9__V15.bin (a NOVAX9 firmware, két aláhúzással; nem a Panasonic sajátja, csak a feloldás után írja fel) és gx9_setpolicy.py (a feloldó eszköz). A legújabb kiadásból a kártyafájlok: GX9LDR.BIN (a futtatókörnyezet) és NOVALUTS.BIN (a filmcsomag). Mindegyiket ellenőrizze a SHA256SUMS alapján, és soha ne írjon fel nem egyező ellenőrzőösszegű fájlt; a korábban letöltött MC282.upd vagy MC282e.upd ugyanez a firmware, GX9__V15.bin-re átnevezve."
     install:
       - "Mentés szervizmódban: az SD-kártyával a gépben (.upd fájl nélkül), Single felvételi módban és P állású módválasztóval tartsa nyomva bekapcsoláskor a Jobb (WB) + Playback + AF gombot, majd nyomja meg az AF + MENU/SET + Bal gombot. Futtassa a ROM BACKUP (DSC → SD) mentést, majd másolja a GX9F.TXT, GX9A.TXT és GX9U.TXT fájlt a számítógépre, és mindhármat a kártyán kívül tartsa: csak ezekkel lehet visszaállni a gép saját beállításaira."
       - "Tegye a GX9F.TXT és a gx9_setpolicy.py fájlt egy mappába, nyisson ott terminált, és futtassa: python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (Windowson python3 helyett python). Ez létrehozza a GX9F_policy1.txt fájlt, a mentését egy megváltoztatott policy-bájttal."
@@ -970,6 +971,8 @@ rsc_guides:
     first:
       - "Hidegindítás: vegye ki az akkut, várjon néhány másodpercet, és tegye vissza; a szokásos kikapcsolás nem elég, és az alvásból ébredés nem tölti be a NOVAX9-et."
       - "A DISP nyomva tartásával nyílik a filmmenü: a Fel és Le gomb lapoz a filmek közt, a Bal és Jobb gomb a családot váltja, a SET alkalmazza a filmet és visszatér az élőképhez, a Trash alkalmazás nélkül zár. Az egyes fülek tetején a NONE kikapcsolja a megjelenést; az élőkép tetején a címke mutatja az aktív filmet."
+      - "Ismert hiba: a mentett képek az elsőként aktív filmet tartják meg. Hogy az új filmet kövessék, kapcsolja ki és be a gépet, várjon néhány másodpercet, majd fényképezzen."
+      - "A NOVAX9 frissítéséhez másolja a legújabb kiadás GX9LDR.BIN fájlját, és ha van, a NOVALUTS.BIN fájlt a régiek helyére, majd hidegindítson; a filmmenü címe mutatja a verziót. Nincs új felírás, feloldás és szervizmód."
       - "Ha a gép nem indul, vegye ki a kártyát, majd vegye ki és tegye vissza az akkut: gyári GX9-ként indul."
       - "Ha újra és újra újraindul, és belül kattog, azonnal vegye ki együtt az akkut és a kártyát, várjon kb. 20 másodpercet, és csak az akkut tegye vissza: a kattogás a stabilizátor, amely újra és újra áramot kap, és ez véglegesen károsíthatja."
     remove:

@@ -774,6 +774,7 @@ rsc_faq: "Đọc câu hỏi thường gặp"
 rsc_docs: "Đọc tài liệu"
 rsc_see: "Xem các đời máy"
 rsc_status_prerelease: "Bản thử trước khi phát hành"
+rsc_status_beta: "Đã phát hành bản thử nghiệm"
 rsc_status_wip: "Đang trong quá trình phát triển"
 rsc_status_dormant: "Không còn cập nhật"
 rsc_status_unconfirmed: "Chưa xác nhận"
@@ -971,7 +972,7 @@ rsc_guides:
     need:
       - "Một máy Lumix GX9 hoặc GX7 Mark III (model MC282) chạy firmware 1.5 (menu Setup > Firmware version)."
       - "Pin đầy, một thẻ SD định dạng FAT32, đầu đọc thẻ và một máy tính có Python 3 (Windows: tải từ python.org và đánh dấu Add python.exe to PATH; macOS: chạy xcode-select --install nếu chưa có python3)."
-      - "Các tệp của bản 0.1.0: GX9__V15.bin (firmware NOVAX9, không phải firmware gốc của Panasonic: chỉ cài sau bước mở khoá), GX9LDR.BIN (phần chạy trên thẻ), NOVALUTS.BIN (gói phim) và gx9_setpolicy.py (công cụ mở khoá), mỗi tệp đối chiếu với SHA256SUMS; không bao giờ cài tệp có checksum không khớp. Tệp MC282.upd hoặc MC282e.upd đã tải trước đó là cùng firmware: chỉ cần đổi tên thành GX9__V15.bin."
+      - "Từ bản 0.1.0, các tệp dùng một lần: GX9__V15.bin (firmware NOVAX9, có hai dấu gạch dưới; không phải firmware gốc của Panasonic, chỉ cài sau bước mở khoá) và gx9_setpolicy.py (công cụ mở khoá). Từ bản mới nhất, các tệp trên thẻ: GX9LDR.BIN (phần chạy trên thẻ) và NOVALUTS.BIN (gói phim). Đối chiếu từng tệp với SHA256SUMS và không bao giờ cài tệp có checksum không khớp; tệp MC282.upd hoặc MC282e.upd đã tải trước đó là cùng firmware, chỉ cần đổi tên thành GX9__V15.bin."
     install:
       - "Sao lưu trong chế độ service: để thẻ SD trong máy ảnh (không có tệp .upd), chế độ chụp đơn (Single) và vòng chế độ ở P, giữ Phải (WB) + Playback + AF trong lúc bật máy, rồi bấm AF + MENU/SET + Trái. Chạy ROM BACKUP (DSC → SD), sau đó chép GX9F.TXT, GX9A.TXT và GX9U.TXT sang máy tính và giữ cả ba ngoài thẻ: đây là cách duy nhất để đưa máy ảnh về cài đặt gốc."
       - "Đặt GX9F.TXT và gx9_setpolicy.py vào cùng một thư mục, mở terminal ở đó và chạy python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt (trên Windows dùng python thay cho python3). Lệnh này tạo GX9F_policy1.txt, bản dump với một byte policy đã đổi."
@@ -981,6 +982,8 @@ rsc_guides:
     first:
       - "Khởi động nguội: tháo pin ra, chờ vài giây rồi lắp lại; tắt máy bình thường là chưa đủ, và đánh thức từ chế độ ngủ không nạp NOVAX9."
       - "Giữ DISP để mở menu phim: Lên và Xuống để duyệt phim, Trái và Phải để đổi nhóm phim, SET để áp dụng và quay về live view, Trash để đóng mà không áp dụng. Mục NONE ở đầu mỗi tab tắt màu phim; nhãn ở giữa phía trên live view hiện tên phim đang dùng."
+      - "Lỗi đã biết: ảnh đã lưu giữ màu phim được chọn đầu tiên. Để ảnh theo phim mới, tắt máy rồi bật lại, chờ vài giây rồi mới chụp."
+      - "Để cập nhật NOVAX9, chép GX9LDR.BIN của bản mới nhất, và NOVALUTS.BIN nếu bản đó có, đè lên tệp cũ rồi khởi động nguội; tiêu đề menu phim hiện số phiên bản. Không cần cài firmware lại, không mở khoá, không vào chế độ service."
       - "Nếu máy ảnh không khởi động, rút thẻ ra, rồi tháo pin và lắp lại: máy ảnh chạy như một GX9 gốc."
       - "Nếu máy khởi động lại liên tục kèm tiếng lách cách bên trong, tháo pin và thẻ ra cùng lúc ngay, chờ khoảng 20 giây rồi chỉ lắp pin lại: tiếng lách cách là bộ chống rung bị cấp điện lặp đi lặp lại, có thể hỏng hẳn."
     remove:

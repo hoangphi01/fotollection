@@ -770,6 +770,7 @@ rsc_faq: "자주 묻는 질문 보기"
 rsc_docs: "문서 보기"
 rsc_see: "지원 기종 보기"
 rsc_status_prerelease: "사전 출시"
+rsc_status_beta: "테스트 버전 출시됨"
 rsc_status_wip: "개발 중"
 rsc_status_dormant: "업데이트 중단"
 rsc_status_unconfirmed: "아직 확인되지 않음"
@@ -967,7 +968,7 @@ rsc_guides:
     need:
       - "펌웨어 1.5의 Lumix GX9 또는 GX7 Mark III(모델 MC282)(Setup 메뉴 > Firmware version)."
       - "완전히 충전한 배터리, FAT32로 포맷한 SD 카드, 카드 리더, Python 3가 있는 컴퓨터(Windows: python.org에서 설치하며 Add python.exe to PATH 체크, macOS: python3가 없으면 xcode-select --install 실행)."
-      - "0.1.0 릴리스 파일: GX9__V15.bin(NOVAX9 펌웨어이며 Panasonic 순정이 아니므로 잠금 해제 후에만 플래시), GX9LDR.BIN(런타임), NOVALUTS.BIN(필름 팩), gx9_setpolicy.py(잠금 해제 도구). 각각 SHA256SUMS로 확인하며, 체크섬이 맞지 않는 파일은 절대 플래시하지 마십시오. 이전에 받은 MC282.upd나 MC282e.upd는 같은 펌웨어이므로 이름만 GX9__V15.bin으로 바꾸면 됩니다."
+      - "0.1.0 릴리스에서 한 번만 쓰는 파일: GX9__V15.bin(NOVAX9 펌웨어, 밑줄 두 개. Panasonic 순정이 아니므로 잠금 해제 후에만 플래시)과 gx9_setpolicy.py(잠금 해제 도구). 최신 릴리스에서 카드 파일: GX9LDR.BIN(런타임)과 NOVALUTS.BIN(필름 팩). 각각 SHA256SUMS로 확인하고 체크섬이 맞지 않는 파일은 절대 플래시하지 마십시오. 이전에 받은 MC282.upd나 MC282e.upd는 같은 펌웨어이므로 이름을 GX9__V15.bin으로 바꾸면 됩니다."
     install:
       - "서비스 모드에서 백업: SD 카드를 카메라에 넣고(.upd 파일 없이) 드라이브 모드를 Single, 모드 다이얼을 P에 둔 채 오른쪽(WB) + Playback + AF를 누르고 전원을 켠 다음 AF + MENU/SET + 왼쪽을 누릅니다. ROM BACKUP(DSC → SD)을 실행하고 GX9F.TXT, GX9A.TXT, GX9U.TXT를 컴퓨터로 복사해 세 파일 모두 카드가 아닌 곳에 보관합니다. 카메라 자체 설정으로 돌아갈 유일한 방법입니다."
       - "GX9F.TXT와 gx9_setpolicy.py를 한 폴더에 넣고 그 폴더에서 터미널을 열어 python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt를 실행합니다(Windows에서는 python3 대신 python). 정책 바이트 하나가 바뀐 덤프인 GX9F_policy1.txt가 만들어집니다."
@@ -977,6 +978,8 @@ rsc_guides:
     first:
       - "콜드 부팅: 배터리를 빼고 몇 초 기다린 뒤 다시 넣습니다. 보통의 전원 끄기로는 부족하며, 절전에서 깨어나는 것으로는 NOVAX9가 불러와지지 않습니다."
       - "DISP를 길게 눌러 필름 메뉴를 엽니다. 위아래로 필름을 고르고, 좌우로 필름 계열을 바꾸고, SET으로 적용해 라이브 뷰로 돌아가며, Trash로 적용하지 않고 닫습니다. 각 탭 맨 위의 NONE은 룩을 끄고, 라이브 뷰 위쪽 가운데 표시가 현재 필름 이름을 보여 줍니다."
+      - "알려진 문제: 저장된 사진은 처음 적용한 필름을 유지합니다. 새 필름을 따르게 하려면 카메라를 껐다 켜고 몇 초 기다린 뒤 촬영하십시오."
+      - "NOVAX9를 업데이트하려면 최신 릴리스의 GX9LDR.BIN과, 있다면 NOVALUTS.BIN을 기존 파일 위에 복사하고 콜드 부팅합니다. 필름 메뉴 제목에 버전이 표시됩니다. 다시 플래시하거나 잠금 해제하거나 서비스 모드에 들어갈 필요가 없습니다."
       - "카메라가 켜지지 않으면 카드를 빼고, 배터리를 뺐다 다시 넣으십시오. 순정 GX9로 켜집니다."
       - "계속 다시 시작되며 안에서 딸깍거리는 소리가 나면 즉시 배터리와 카드를 함께 빼고, 약 20초 기다린 뒤 배터리만 다시 넣으십시오. 딸깍 소리는 손떨림 보정 장치에 전원이 반복해서 들어가는 소리로, 영구 손상될 수 있습니다."
     remove:
